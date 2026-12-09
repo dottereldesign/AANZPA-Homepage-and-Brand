@@ -1,0 +1,85 @@
+const header = document.querySelector(".site-header");
+const site = "https://aanzpa.org/";
+const link = (label, path, cls = "") =>
+  `<a class="${cls}" href="${site}${path}">${label}</a>`;
+
+function submenu(title, entries) {
+  return `<details class="subnav"><summary>${title}</summary><div class="nav-panel">
+    ${entries.map(([label, path]) => link(label, path)).join("\n")}
+  </div></details>`;
+}
+
+const about = submenu("About", [
+  ["About AANZPA", "about/"], ["Objects", "about/objects/"], ["Events", "events/"],
+  ["Ethics", "about/ethics/"], ["Board of Examiners", "about/board-of-examiners/"],
+  ["Executive", "about/executive/"], ["Membership", "about/membership/"],
+  ["Community Network", "about/communbity-network/"], ["Ohomairaki", "about/ohomairaki/"],
+  ["Regions", "about/regions/"], ["Research", "about/research/"]
+]);
+const methods = submenu("Psychodrama", [
+  ["About Psychodrama", "about-psychodrama/"],
+  ...[["Psychodrama","psychodrama"],["Sociodrama","sociodrama"],["Sociometry","sociometry"],["Role Training","role-training"]]
+    .map(([label, slug]) => [label, "about-psychodrama/" + slug + "/"])
+]);
+const localHome = location.pathname.split("/").pop();
+header.innerHTML = `
+  <div class="head-inner">
+    <a class="mast-logo" href="${localHome}" aria-label="AANZPA home">
+      <img src="assets/encounter-blue.svg" alt=""><span>AANZPA</span>
+    </a>
+    <span class="mast-name">Australian and Aotearoa New Zealand<br>Psychodrama Association</span>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="header-navigation">Menu <span aria-hidden="true">☰</span></button>
+    <div class="nav-shell" id="header-navigation">
+      <nav class="utility" aria-label="Member and contact links">
+        ${link("Contact","contact/")} ${link("Member login","wp-login.php")}
+        <details class="search-nav"><summary>Search</summary>
+          <form class="nav-search" action="${site}" role="search">
+            <input type="search" name="s" aria-label="Search AANZPA" placeholder="Search AANZPA" required>
+            <button type="submit">Search</button>
+          </form>
+        </details>
+      </nav>
+      <nav class="primary" aria-label="Main navigation">
+        <a href="${localHome}" aria-current="page">Home</a>
+        ${about} ${methods} ${link("Training","training/")}
+        ${link("Conferences","aanzpa-conferences/")} ${link("Publications","publications/")}
+        ${link("Join us","membership-join/","nav-join")}
+      </nav>
+    </div>
+  </div>`;
+
+const toggle = header.querySelector(".nav-toggle");
+function closePanels(except) {
+  header.querySelectorAll("details[open]").forEach(panel => {
+    if (panel !== except) panel.open = false;
+  });
+}
+function closeMenu() {
+  closePanels();
+  toggle.setAttribute("aria-expanded", "false");
+}
+toggle.addEventListener("click", () => {
+  closePanels();
+  toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+});
+header.addEventListener("toggle", event => {
+  if (event.target.open) closePanels(event.target);
+}, true);
+document.addEventListener("click", event => {
+  if (!header.contains(event.target)) closeMenu();
+});
+header.addEventListener("focusout", event => {
+  if (!header.contains(event.relatedTarget)) closeMenu();
+  else closePanels(event.relatedTarget.closest("details"));
+});
+header.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const panel = header.querySelector("details[open]");
+  if (panel) {
+    panel.open = false;
+    panel.querySelector("summary").focus();
+  } else if (toggle.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    toggle.focus();
+  }
+});
