@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AANZPA | Notes</title>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const deckMode = params.get('view') === 'presentation';
+    document.documentElement.classList.toggle('deck-mode', deckMode);
+    const heroVersion = deckMode ? '3' : params.get('hero') || '3';
+    if (['3','4'].includes(heroVersion)) document.documentElement.dataset.lighting = heroVersion;
+    if (heroVersion === '2') {
+      document.documentElement.classList.add('reference-hero');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/inter.css"><style>
+    :root { color-scheme: light; font: 18px/1.65 Inter,sans-serif; color: #242424; background: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main, footer { max-width: 980px; margin: auto; padding: 0 32px; }
+    header { padding-top: 42px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .name { font-size: 18px; font-weight: 750; letter-spacing: .06em; }
+    .muted { color: #666; font-size: 14px; }
+    main { padding-top: 90px; padding-bottom: 90px; }
+    h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.08; font-weight: 550; letter-spacing: -.045em; margin: 0 0 30px; }
+    h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.12; font-weight: 600; letter-spacing: -.045em; margin: 0 0 18px; }
+    p { margin: 0 0 18px; max-width: 700px; }
+    section { margin-top: 68px; }
+    .people { color: #666; }
+    .statement { font-size: clamp(25px, 4vw, 38px); line-height: 1.35; letter-spacing: -.025em; max-width: 680px; margin-top: 32px; }
+    .resources { display: grid; gap: 28px; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    a:hover { color: #13406f; }
+    a:focus-visible { outline: 2px solid #13406f; outline-offset: 5px; }
+    .resources p { margin: 5px 0 0; color: #666; font-size: 16px; }
+    footer { padding-bottom: 28px; color: #666; font-size: 14px; }
+    @media (max-width: 600px) { header, main, footer { padding-left: 24px; padding-right: 24px; } main { padding-top: 65px; } header { align-items: baseline; } }
+
+    .brand-notes {color:white;background:#2D334B; padding:clamp(24px,5vw,56px); margin-inline:clamp(-24px,-2vw,-12px);}
+    .brand-notes figure {margin:30px 0;}
+    .brand-notes blockquote {margin:0 0 7px;font:1.35rem/1.4 Inter,sans-serif;}
+    .brand-notes figcaption {font-size:.85rem;}
+    .brand-notes a:hover,.brand-notes a:focus-visible {color:white;outline-color:white;}
+    .brand-notes dl {margin:1rem 0 2rem;}
+    .brand-notes dt {font-weight:700;margin-top:.8rem;}
+    .brand-notes dd {margin:0;}
+  header,header nav{flex-wrap:wrap}header nav{display:flex;gap:8px 18px}header nav a{font-size:16px}
+    main {padding-top:48px}
+    .encounter-hero {margin:0;display:grid;place-items:center;background:#2D334B;padding:24px;min-height:clamp(280px,37vw,420px)}
+    .formation {width:min(100%,450px);display:block}
+    .rings > g {transform-origin:0 0;animation:form var(--logo-duration) cubic-bezier(.45,0,.25,1) both}
+    .above {--start:42px;--meet:26px}
+    .below {--start:264px;--meet:280px}
+    .rings circle {fill:none;stroke:white;stroke-width:40;stroke-linecap:butt;animation:open-ring var(--logo-duration) ease-in-out both}
+    .crossing-cut {animation:cut var(--logo-duration) ease-in-out both}
+    @keyframes form {
+      0%,16% {transform:translate(280px,var(--start)) scale(.25)}
+      46% {transform:translate(280px,var(--start)) scale(.39)}
+      83%,100% {transform:translate(280px,var(--meet)) scale(1)}
+    }
+    @keyframes open-ring {0%,16% {stroke-dasharray:100 100} 46%,100% {stroke-dasharray:50 100}}
+    /* At landing, a 40-unit mask matches the crossing stroke exactly.
+       Only the expansion beyond that width creates visible negative space. */
+    @keyframes cut {
+      0% {stroke-width:0;animation-timing-function:step-end}
+      83% {stroke-width:40;animation-timing-function:cubic-bezier(.18,.65,.35,1)}
+      100% {stroke-width:72}
+    }
+    .source-section {display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .journal {margin:0;max-width:165px;font-size:14px}.journal img {display:block;width:100%;margin-bottom:8px}
+    @media(max-width:640px){.source-section{flex-direction:column;align-items:start}.journal{max-width:140px}}
+    @media(prefers-reduced-motion:reduce){.rings > g{animation:none;transform:translate(280px,var(--meet))}.rings circle{animation:none;stroke-dasharray:50 100}.crossing-cut{animation:none;stroke-width:72}}
+
+:root { --page-width: 1440px; --gutter: clamp(20px, 4vw, 64px); }
+
+header, main, footer { max-width: calc(var(--page-width) + 2 * var(--gutter)); margin-inline:auto; padding-inline:var(--gutter); }
+
+main { max-width:none; padding-inline:0; }
+main > section { width:min(var(--page-width), calc(100% - 2 * var(--gutter))); margin-inline:auto; }
+main > .encounter-hero, main > .brand-notes { width:100%; margin-inline:0; }
+main > .brand-notes { padding-inline:max(var(--gutter), calc((100% - var(--page-width)) / 2)); }
+.brand-notes dl, .brand-notes figure { max-width:72ch; }
+.encounter-hero { min-height:clamp(300px, 37vw, 510px); }
+.formation { width:min(100%, 510px); }
+a:any-link { text-decoration: none; } a:any-link:hover, a:any-link:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+
+.first-screen {height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.first-screen header {width:100%;margin-block:0;padding-block:clamp(12px,2.5vh,28px)}
+.first-screen .encounter-hero {min-height:0;padding:clamp(8px,2vh,24px);grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.first-screen .formation {width:min(100%,510px);height:100%;max-height:100%}
+main {padding-top:0}
+.site-brand{display:inline-flex;align-items:center;gap:.55em}.brand-symbol{display:block;width:clamp(50px,5vw,68px);height:auto;flex:none}
+
+
+.first-screen .encounter-hero {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(30px,6vw,100px);
+  padding-inline:max(var(--gutter),calc((100% - var(--page-width))/2));
+  color:#fff;
+}
+.cover-copy {justify-self:start;width:100%;max-width:32rem}
+.cover-copy h1 {margin:0;font-size:clamp(38px,4.8vw,76px);line-height:1.04;letter-spacing:-.055em}
+.cover-copy p {margin:12px 0 0}
+.cover-copy nav {margin-top:clamp(24px,5vh,55px)}
+.cover-copy ul {list-style:none;margin:0;padding:0}
+.cover-copy li {animation:contents-in .65s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--logo-duration) + .16s + var(--order)*.14s)}
+.cover-copy a {display:inline-block;padding:4px 0;color:#fff}
+.cover-copy a:focus-visible {outline-color:white}
+@keyframes contents-in {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+  .first-screen {height:auto;min-height:100dvh;grid-template-rows:auto 1fr}
+  .first-screen .encounter-hero {grid-template: auto auto / minmax(0,1fr);align-content:center;gap:22px;padding-block:30px}
+  .first-screen .formation {width:min(75%,300px);height:clamp(128px,24dvh,220px)}
+  .cover-copy {justify-self:center;max-width:25rem}
+}
+@media(min-width:721px) and (max-height:680px){
+  .first-screen {height:auto;min-height:100dvh;grid-template-rows:auto 1fr}
+  .first-screen .encounter-hero {padding-block:24px}
+}
+@media(prefers-reduced-motion:reduce){.cover-copy li {animation:none}}
+
+.encounter-hero {--logo-duration:4.4s}
+@media(min-width:721px){
+  .first-screen .encounter-hero {background:linear-gradient(to right,#2D334B 50%,white 50%)}
+}
+.cover-copy,.cover-copy a {color:#252939}
+.cover-copy h2 {animation:contents-in .5s ease-out var(--logo-duration) backwards}
+.cover-copy a:focus-visible {outline-color:#2D334B}
+.cover-copy nav:focus-within li,.cover-copy nav:focus-within h2 {animation:none}
+@media(max-width:720px){
+  .first-screen .encounter-hero {padding:0;gap:0;background:white;align-content:stretch;grid-template-rows:minmax(170px,1fr) auto}
+  .first-screen .formation {background:#2D334B;width:100%;height:100%;max-height:none;padding:24px}
+  .cover-copy {padding:28px var(--gutter) 36px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.cover-copy h2 {animation:none}}
+
+.first-screen .encounter-hero {position:relative;isolation:isolate;overflow:hidden;background:white;--panel-time:1s;--title-time:calc(var(--logo-duration) + var(--panel-time));--byline-time:calc(var(--title-time) + .35s);--contents-time:calc(var(--byline-time) + .38s)}
+.logo-stage {position:absolute;inset:0 auto 0 0;z-index:1;width:50%;background:#2D334B;display:grid;place-items:center;animation:open-cover var(--panel-time) cubic-bezier(.45,0,.2,1) var(--logo-duration) both}
+.first-screen .logo-stage .formation {width:min(88%,510px);height:100%;max-height:100%;padding:16px}
+.cover-copy {grid-column:2}
+.cover-copy h1,.cover-copy > p,.cover-copy h2 {animation:contents-in .6s cubic-bezier(.22,1,.36,1) backwards}
+.cover-copy h1 {animation-delay:var(--title-time)}
+.cover-copy > p {animation-delay:var(--byline-time)}
+.cover-copy h2 {animation-delay:var(--contents-time)}
+.cover-copy li {animation-delay:calc(var(--contents-time) + .2s + var(--order)*.14s)}
+@keyframes open-cover {from{width:100%}to{width:50%}}
+@media(max-width:720px){
+  .first-screen .encounter-hero {grid-template-rows:minmax(170px,1fr) auto}
+  .logo-stage {grid-row:1;grid-column:1;position:relative;inset:auto;width:100%;height:100%;min-height:0;animation:none}
+  .first-screen .logo-stage .formation {position:absolute;width:min(80%,380px);padding:14px;background:transparent}
+  .cover-copy {grid-row:2;grid-column:1}
+  .first-screen .encounter-hero::before {content:"";position:absolute;inset:0;background:#2D334B;z-index:1;transform-origin:top;animation:mobile-panel var(--panel-time) cubic-bezier(.45,0,.2,1) var(--logo-duration) both}
+  .logo-stage {z-index:2;background:transparent}
+  .logo-stage .formation {animation:mobile-centre var(--panel-time) cubic-bezier(.45,0,.2,1) var(--logo-duration) both}
+  @keyframes mobile-panel {from{bottom:0}to{bottom:var(--copy-height,360px)}}
+  @keyframes mobile-centre {from{transform:translateY(calc(var(--copy-height,360px) / 2))}to{transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo-stage,.logo-stage .formation,.cover-copy h1,.cover-copy > p,.cover-copy h2,.cover-copy li,.first-screen .encounter-hero::before {animation:none}
+  .first-screen .encounter-hero::before {bottom:var(--copy-height,360px)}
+}
+
+.research-chapter {padding-block:clamp(1rem,3vw,3rem);scroll-margin-top:1rem}
+.research-chapter section {margin:2rem 0;max-width:960px}
+.research-chapter h3 {font-size:1.25rem;margin:0 0 .7rem}
+.question-columns {display:grid;gap:2rem}
+.question-columns ol {margin:0;padding-inline-start:2.15em}
+.question-columns li {padding-inline-start:.3em}
+.question-columns li + li {margin-block-start:1em}
+.question-columns li::marker {font-weight:600}
+@media(min-width:900px) {
+  .question-columns {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,88px)}
+}
+#meeting-notes {margin-block-start:clamp(64px,8vw,112px)}
+#meeting-notes .meeting-summary {max-width:none}
+.meeting-topics {display:grid;gap:1.4rem}
+@media(min-width:900px) {
+  .meeting-topics {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem clamp(40px,6vw,88px)}
+}
+#meeting-notes h4 {font-size:1rem;margin:0 0 .45rem}
+.meeting-topics p:last-child {margin-bottom:0}
+#meeting-notes .meeting-summary > h4 {margin-top:2rem}
+.meeting-summary ul,.original-notes ul {max-width:76ch;padding-inline-start:1.3em}
+.meeting-summary li + li,.original-notes li + li {margin-top:.5rem}
+.original-notes summary {cursor:pointer}
+#additional-meeting-notes textarea {font:inherit}
+#additional-meeting-notes label {display:block;margin-top:1rem;font-weight:600}
+#additional-meeting-notes textarea {width:100%;min-height:4.5rem;padding:.7rem}
+#psychodrama dt {font-weight:650} #psychodrama dd {margin:0 0 .75rem}
+
+html {scroll-padding-top:clamp(20px, 4vh, 48px)}
+@media (prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+
+#membership-access, .practitioner-question { text-align: center; }
+#membership-access p, .practitioner-question p { margin-inline: auto; }
+
+.practitioner-question h2 { text-wrap: balance; }
+.primer-columns {display:grid;gap:0}
+.primer-columns > div {min-width:0}
+@media(min-width:900px){
+  .primer-columns {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px);margin-top:28px}
+  .primer-columns > div > :first-child {margin-top:0}
+}
+
+#word-cloud {text-align:center;padding-block:clamp(36px,6vw,78px);background:#f4f5f8;color:#2d334b}
+.cloud-help,.cloud-definition p {margin:0 auto}
+.cloud-field {margin:2.2rem auto;max-width:1100px;padding:0 12px}
+.cloud-field ul {list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3rem clamp(12px,2vw,34px);margin:.3rem 0;padding:0}
+.cloud-field button {background:none;border:0;font-family:inherit;color:#37445c;line-height:1.13;padding:.12em .03em;cursor:pointer}
+.cloud-field button:is(:hover,:focus-visible,[aria-pressed="true"]) {color:#13406f;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.cloud-field .weight-1{font-size:clamp(1rem,1.8vw,1.45rem)}
+.cloud-field .weight-2{font-size:clamp(1.05rem,2.2vw,1.8rem)}
+.cloud-field .weight-3{font-size:clamp(1.28rem,3.2vw,2.45rem)}
+.cloud-field .weight-4{font-size:clamp(1.6rem,4.1vw,3.2rem);font-weight:560}
+.cloud-field .weight-5{font-size:clamp(1.9rem,5.5vw,4.1rem);font-weight:650;letter-spacing:-.045em}
+.cloud-field .weight-6{font-size:clamp(2.4rem,7vw,5.4rem);font-weight:700;letter-spacing:-.05em}
+.cloud-definition{padding:0 20px;margin:auto;max-width:66ch;min-height:7em}
+.cloud-definition a {font-size:.85rem}
+
+#word-cloud {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:clamp(24px,4vw,64px);width:100%;padding-inline:max(var(--gutter),calc((100% - var(--page-width))/2))}
+.cloud-copy {align-self:start;text-align:left}
+.cloud-eyebrow {margin:0 0 .5rem;font-size:.875rem;font-weight:600;letter-spacing:.08em;color:#13406f}
+.cloud-copy .cloud-definition {margin:1.6rem 0 0;padding:0}
+.cloud-copy .cloud-definition:empty {min-height:0;margin:0}
+.cloud-copy .cloud-definition p {margin:.4rem 0}
+.cloud-copy .cloud-definition strong {font-size:1.2rem}
+.cloud-field {width:100%;margin:0;padding:0}
+.cloud-field .weight-1 {color:#475067}
+.cloud-field .weight-2 {color:#673948}
+.cloud-field .weight-3 {color:#005456}
+.cloud-field .weight-4 {color:#52346d}
+.cloud-field .weight-5 {color:#13406f}
+.cloud-field .weight-6 {color:#2d334b}
+.cloud-field button:is(:hover,:focus-visible,[aria-pressed="true"]) {color:#13406f}
+.cloud-field button:focus-visible {outline:2px solid #13406f;outline-offset:3px}
+@media(max-width:850px){#word-cloud{grid-template-columns:1fr}.cloud-copy .cloud-definition{min-height:0}}
+
+/* The reference artwork keeps its native framing. The research cover follows below it. */
+.reference-hero .first-screen {display:block;height:auto;min-height:0}
+.reference-hero .first-screen .encounter-hero {display:block;padding:0;background:#fff;overflow:visible}
+.reference-hero .encounter-hero::before,.reference-hero .logo-stage {display:none}
+.reference-hero .cover-copy {max-width:var(--page-width);margin-inline:auto;padding:clamp(32px,5vw,72px) var(--gutter)}
+.reference-hero .cover-copy :is(h1,h2,p,li) {animation:none}
+.reference-stage {display:block;width:100%;height:calc(100dvh - var(--reference-header-height,80px));border:0;background:#08080c}
+#hero-playback {background:transparent;border:0;padding:0;color:inherit;font:inherit;font-size:16px;cursor:pointer}
+#hero-playback:hover,#hero-playback:focus-visible {text-decoration:underline;text-underline-offset:.2em}
+#hero-playback:focus-visible {outline:2px solid #13406f;outline-offset:5px}
+@media(max-width:720px) {
+  .reference-stage {height:auto;aspect-ratio:16/9}
+}
+
+[data-lighting] .first-screen .logo-stage {
+  isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 110%,#223659 0%,#101624 40%,#080a11 82%);
+}
+[data-lighting] .logo-stage::before,[data-lighting] .logo-stage::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+[data-lighting] .logo-stage::before {
+  background:radial-gradient(ellipse 40% 20% at 50% 107%,#a6bdff 0%,#4566a688 43%,transparent 100%);
+  animation:floor-rise var(--logo-duration) ease-out both;
+}
+[data-lighting] .formation {overflow:visible}
+[data-lighting] #encounter-rings {filter:drop-shadow(0 0 4px #e3eeff8c) drop-shadow(0 0 17px #94bbff78)}
+[data-lighting="4"] .first-screen .logo-stage {
+  background:radial-gradient(ellipse at 50% 120%,#233a64 0%,#121729 41%,#06080f 80%);
+}
+[data-lighting="4"] .logo-stage::before {
+  background:radial-gradient(ellipse 37% 13% at 52% 104%,#cbe5ff 0%,#7fa5ffb0 29%,#5878cb38 60%,transparent 100%),
+             radial-gradient(ellipse 60% 38% at 48% 110%,#4c71b999,transparent 100%);
+}
+[data-lighting="4"] .logo-stage::after {
+  background:radial-gradient(ellipse 30% 36% at 36% 46%,#73b6ff38,transparent 80%),
+             radial-gradient(ellipse 32% 44% at 65% 51%,#9e89ff33,transparent 85%);
+  animation:encounter-light var(--logo-duration) ease-in-out both;
+}
+[data-lighting="4"] .rings circle {stroke:url(#ice-rim)}
+[data-lighting="4"] #encounter-rings {
+  filter:drop-shadow(0 0 2px #f1f7ffd9) drop-shadow(-3px 3px 9px #78b5ff99) drop-shadow(4px -2px 22px #a69dff73);
+}
+@keyframes floor-rise {0%,20%{opacity:.14} 85%{opacity:1} 100%{opacity:.85}}
+@keyframes encounter-light {0%{opacity:.12;transform:scale(.55)} 55%{opacity:.62} 83%{opacity:1;transform:scale(1.08)} 100%{opacity:.7;transform:scale(1)}}
+@media(max-width:720px) {
+  [data-lighting] .first-screen .encounter-hero::before {background:#090c15}
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-lighting] .logo-stage::before,[data-lighting] .logo-stage::after {animation:none}
+}
+
+.first-screen header {position:relative;z-index:5;align-items:center;flex-wrap:nowrap}
+.header-actions {display:flex;align-items:center;gap:10px}
+.header-actions svg,.deck-controls svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.header-actions .present-link,.menu-toggle {display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:44px;padding:0 14px;border-radius:8px;font:600 15px Inter,sans-serif}
+.header-actions .present-link {background:#182437;color:white;text-decoration:none}
+.header-actions .present-link:hover {background:#304665;color:white}
+.menu-toggle {border:1px solid #cdd1d7;background:white;color:#192638;cursor:pointer}
+.mega-menu:not([hidden]) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.mega-menu[hidden] {display:none}
+.mega-menu {position:absolute;top:100%;left:var(--gutter);right:var(--gutter);background:#fff;color:#182437;padding:clamp(20px,4vw,54px);box-shadow:0 18px 40px #14213a24;border-top:1px solid #e3e6eb}
+.mega-menu strong,.mega-menu a {display:block}.mega-menu strong {font-size:14px;color:#526070;margin-bottom:8px}.mega-menu a {width:fit-content;padding:4px 0}
+@media(max-width:620px){.mega-menu:not([hidden]){grid-template-columns:1fr 1fr;gap:15px}.first-screen header{gap:6px}.header-actions{gap:6px}.header-actions .present-link,.menu-toggle{padding:0 9px}.first-screen header .site-brand{font-size:14px;letter-spacing:0}.first-screen header .brand-symbol{width:36px}}
+.deck-mode body {overflow:hidden;background:#fff}
+.deck-mode :is(.first-screen header,main,footer,.cover-copy nav){display:none}
+.deck-mode .first-screen {position:fixed;inset:0;z-index:2;display:block;height:100dvh;min-height:0}
+.deck-mode .first-screen .encounter-hero {height:100%;margin:0}
+.deck-mode .cover-copy p {padding-bottom:38px}
+.deck-mode .cover-copy h1 {font-size:clamp(38px,5.5vw,90px)}
+.deck-exit,.deck-controls button {display:inline-grid;place-items:center;border:1px solid #d4dae1;background:#fff;color:#182437;border-radius:50%;width:44px;height:44px;cursor:pointer}
+.deck-exit {position:fixed;top:16px;right:16px;z-index:5;font:24px Inter,sans-serif}
+.deck-controls {position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:clamp(14px,3vw,48px);z-index:5;text-align:right;color:#172337}
+.deck-controls small {display:table;margin:0 0 6px auto;background:white;padding:2px 9px;border-radius:12px;font:600 13px/1.5 Inter,sans-serif}
+.deck-controls button:enabled:hover,.deck-exit:any-link:hover {background:#182437;color:white;text-decoration:none}
+.deck-controls button:disabled{opacity:.54;cursor:default}
+.deck-mode :is(button,a):focus-visible {outline:3px solid #3476ab;outline-offset:3px}
+.wire-slide {position:fixed;inset:0;overflow:hidden;background:#edf1f5;text-align:center;padding:0;margin:0}
+.wire-slide h2 {position:absolute;top:7%;left:5%;width:90%;margin:0;color:#19283d;font-size:clamp(30px,5.2vw,75px);opacity:0}
+.wire-stage {position:absolute;inset:24% 0 0;isolation:isolate}
+.sheet {position:absolute;top:0;left:50%;width:min(52vw,70vh);height:143%;transform-origin:50% 80%;background:white;border:1px solid #aeb9c8;box-shadow:0 12px 50px #23364b28;translate:-50% 0;overflow:hidden}
+.sheet svg {display:block;width:100%;height:100%}
+.sheet.center {z-index:2}
+@media(max-width:650px){.sheet{width:68vw}.wire-slide h2{top:9%}}
+
+.wire-slide {background:#eeeeed}
+.wire-slide h2 {top:calc(50% - .56em);color:#202020}
+.wire-stage {inset:0;pointer-events:none;--paper-width:min(36.4vw,49vh)}
+.sheet {width:var(--paper-width);height:auto;aspect-ratio:440/683;top:auto;bottom:calc(var(--paper-width)*-.49);border-radius:clamp(7px,1vw,15px);border-color:#999;box-shadow:0 8px 26px #0002}
+.sheet img {width:100%;height:100%;display:block}
+@media(max-width:650px){.wire-stage{--paper-width:47.6vw}}
+.step-meter {position:fixed;z-index:4;top:8px;left:50%;transform:translateX(-50%);width:96px;height:12px;display:flex;align-items:flex-end;gap:5px}
+.step-meter i {flex:1;height:var(--rise);background:#c2c2c2}
+.step-meter i.on {background:#222}
+.step-meter[hidden] {display:none}
+
+.sheet.anatomy {overflow:visible;background:none;border:0;box-shadow:none}
+.paper-piece,.paper-cut {position:absolute;left:0;width:100%}
+.piece-art {width:100%;height:100%;background:white url("assets/wireframe-center.svg") center / 100% auto no-repeat;box-shadow:inset 1px 0 #aaa,inset -1px 0 #aaa}
+.paper-piece:first-child .piece-art {border-radius:10px 10px 0 0}
+.paper-piece:nth-last-of-type(1) .piece-art {border-radius:0 0 10px 10px}
+.paper-cut {z-index:1;height:2px;background:linear-gradient(to right,#ff6800 70%,transparent 70%) left / calc(100% / 24) 100% repeat-x;clip-path:inset(0 100% 0 0)}
+.piece-label {position:absolute;right:100%;top:50%;transform:translateY(-88%);display:flex;align-items:flex-start;gap:4px;color:#292929;font:600 clamp(12px,1.3vw,19px)/1.2 Inter,sans-serif}
+.piece-label span {opacity:0;transform:translateY(-35%)}
+.sheet .piece-label svg {width:clamp(16px,3vw,46px);height:18px;overflow:visible}
+.piece-label path {fill:none;stroke:#f26200;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+
+.deck-mode .reset-cover *, .deck-mode .reset-cover *::before,.deck-mode .reset-cover *::after {animation:none!important}
+.deck-mode [data-part="opening"] .cover-copy {visibility:hidden}
+.deck-mode [data-part="opening"] .logo-stage,
+.deck-mode [data-part="opening"] .encounter-hero::before,
+.deck-mode [data-part="opening"] .formation {animation-play-state:paused;animation-delay:0s}
+.deck-mode [data-part="title"] .encounter-hero {--title-time:var(--panel-time)}
+.deck-mode [data-part="title"] .logo-stage,
+.deck-mode [data-part="title"] .encounter-hero::before,
+.deck-mode [data-part="title"] .formation {animation-delay:0s}
+.deck-mode [data-part="title"] :is(.rings > g,.rings circle,.crossing-cut),
+.deck-mode [data-part="title"] .logo-stage::before {animation-delay:calc(-1 * var(--logo-duration))}
+.step-meter:has(i[hidden]) {padding:2px 5px;box-sizing:content-box;border-radius:3px;background:#ffffffdf;width:44px}
+@media(prefers-reduced-motion:reduce) and (min-width:721px){.deck-mode [data-part="opening"] .logo-stage{width:100%}}
+@media(prefers-reduced-motion:reduce) and (max-width:720px){.deck-mode [data-part="opening"] .encounter-hero{grid-template-rows:1fr 0}.deck-mode [data-part="opening"] .encounter-hero::before{bottom:0}}
+.variations-slide h2 {top:7%}
+.variations-slide .sheet {bottom:auto;top:max(25%,calc(50% - var(--paper-width)*.55))}
+@media(max-width:650px){.variations-slide .wire-stage{--paper-width:41vw}}
+
+.variations-slide {--board-width:min(24vw,27dvh);--lane:calc(var(--board-width) + min(5vw,6dvh))}
+.mix-piece {position:absolute;left:0;width:100%;background-color:white;background-repeat:no-repeat}
+.variations-slide .sheet.on-board {overflow:visible;background:transparent;border-color:transparent;box-shadow:none}
+.on-board .mix-piece {box-shadow:0 0 0 1px #bebebe}
+@font-face{font-family:Poppins;src:url("assets/Poppins-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url("assets/ArchivoBlack-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.typography-slide h2 {top:7%}
+.type-grid {position:absolute;inset:26% 5% 17%;display:grid;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,36px)}
+.type-card {container-type:inline-size;opacity:0;min-width:0;background:#fff;color:#171717;text-align:left;border-radius:12px;padding:clamp(14px,2.7vw,52px);display:flex;flex-direction:column;justify-content:space-between;min-height:min(42dvh,390px)}
+.type-card h3 {font:500 clamp(12px,1.1vw,18px) Inter,sans-serif;margin:0}
+.type-card p {margin:0}
+.type-card .type-headline {font-size:min(14cqi,80px);letter-spacing:-.045em;line-height:1.03;margin:.55em 0}
+.type-card[data-family="Poppins"] p {font-family:Poppins,sans-serif;font-weight:600}
+.type-card[data-family="Inter"] p {font-family:Inter,sans-serif;font-weight:500}
+.type-card[data-family="Archivo Black"] p {font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase}
+.type-line {font-size:clamp(12px,1.15vw,19px)}
+@media(max-width:700px) and (orientation:portrait){.type-grid{inset:20% 6% 12%;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));align-items:stretch}.type-card{min-height:0;padding:12px 18px}.type-card .type-headline{font-size:clamp(21px,7vw,40px);margin:.12em 0}.type-line{font-size:12px}}
+
+.type-card {transform-origin:top left}
+.swatch-strip {display:flex;flex:1;min-height:22px;margin-top:1.3em;border-radius:5px;overflow:hidden;border:1px solid #0001}
+.swatch-strip span {flex:1}
+.palette-card {min-height:min(29vh,260px)}
+.docked .type-grid {inset:20% 5% auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;align-items:stretch}
+.docked .type-card {min-height:0;height:clamp(42px,11dvh,112px);box-sizing:border-box;padding:clamp(5px,1vh,14px) clamp(6px,1vw,18px);justify-content:center;overflow:hidden}
+.docked .type-headline {font-size:min(7cqi,2.5vh);margin:.16em 0 0}
+.docked .type-line {display:none}
+.docked .swatch-strip {margin-top:4px;min-height:8px;max-height:3vh;flex:auto}
+.specimen-grid {position:absolute;inset:35% 5% 8%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;gap:clamp(10px,2vw,36px)}
+.specimen-page {position:relative;width:min(100%,38vh);aspect-ratio:440/683;border:1px solid #bbb;background:#fff;border-radius:8px;overflow:hidden;transform:translateY(120vh);box-shadow:0 8px 26px #0001}
+.imagery-slide .specimen-grid {inset:23% 4% 7%}
+.imagery-slide .specimen-page {width:min(100%,44vh)}
+.specimen-layer,.specimen-layer>svg {position:absolute;inset:0;width:100%;height:100%}
+.specimen-layer.treatment {opacity:0}
+.specimen-layer.typed text {font-family:var(--family),sans-serif}
+.specimen-page[data-family="Archivo Black"] .typed text {text-transform:uppercase;font-weight:400}
+
+.coloured text,.coloured g[fill="#444"] {fill:var(--p0)}
+.coloured [fill="#fdfdfd"] {fill:var(--p4)}
+.coloured [fill="#f6f6f6"] {fill:var(--p3)}
+.coloured path[stroke]:not([stroke="none"]) {stroke:var(--p1)}
+.coloured circle[fill="white"],.coloured circle[fill="#444"] {fill:var(--p2)}
+@media(max-width:700px) and (orientation:portrait){.palette-card{min-height:0}.docked .type-card h3{font-size:clamp(10px,2.8vw,15px)}.docked .type-headline{font-size:9cqi}.specimen-grid{top:37%}}
+
+.coloured .button-wash {fill:var(--p2)}
+
+/* Each preview is a window onto a complete page. Sections retain their native proportions. */
+.sheet.anatomy {top:45%;bottom:auto;aspect-ratio:auto}
+.anatomy .paper-piece,.mix-piece {position:relative;top:auto;height:auto;left:auto}
+.anatomy .piece-art,.mix-piece > svg {display:block;width:100%;height:auto;background:#fdfdfd}
+.variations-slide .sheet,.variations-slide .sheet.on-board {height:69dvh;aspect-ratio:auto;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;background:#fdfdfd;border:1px solid #bbb;pointer-events:auto}
+.variations-slide {--board-width:min(29vw,52dvh);--lane:calc(var(--board-width) + min(2vw,4dvh))}
+.on-board .mix-piece {box-shadow:none}
+.specimen-page {display:grid;align-content:start;height:100%;min-height:0;aspect-ratio:auto;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;width:100%}
+.specimen-grid {grid-template-rows:minmax(0,1fr)}
+.imagery-slide .specimen-page {width:100%}
+.specimen-layer {position:relative;grid-area:1 / 1;width:100%;height:auto}
+.specimen-layer > svg {position:static;display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+  <div class="first-screen">
+  <header><strong><a class="site-brand" href="index.html"><img class="brand-symbol" src="assets/encounter-blue.svg" alt="">AANZPA Research</a></strong><div class="header-actions"><a class="present-link" href="presentation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v12h14V4M12 16v4m-4 2 4-3 4 3"/></svg>Presentation</a><button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mega-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div><nav class="mega-menu" id="mega-menu" aria-label="Site navigation" hidden><div><strong>Research</strong><a href="#questions">Questions</a><a href="#psychodrama">What is Psychodrama?</a></div><div><strong>Transcripts</strong><a href="renee-emunah.html">Renée Emunah</a><a href="tian-dayton.html">Tian Dayton</a></div><div><strong>Hero variations</strong><a href="?hero=1">Hero (Original)</a><a href="?hero=2">Hero 2</a><a href="?hero=3">Hero 3</a><a href="?hero=4">Hero 4</a><button id="hero-playback" type="button" hidden disabled>Play animation</button></div><div><strong>Homepage Variations</strong><a href="homepage-1.html">Homepage #1</a><a href="homepage-2.html">Homepage #2</a><a href="homepage-3.html">Homepage #3</a></div></nav></header>
+
+    <section class="encounter-hero" aria-label="Research cover">
+      <div class="logo-stage"><svg class="formation" viewBox="-40 -70 640 446" role="img" aria-label="Two circles open into arcs and meet to form AANZPA’s encounter symbol">
+        <defs>
+          <mask id="lower-cut" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600">
+            <rect x="-300" y="-300" width="600" height="600" fill="white"/>
+            <path class="crossing-cut" d="M260 -254 A260 260 0 0 1 0 6" fill="none" stroke="black"/>
+          </mask>
+          <mask id="upper-cut" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600">
+            <rect x="-300" y="-300" width="600" height="600" fill="white"/>
+            <path class="crossing-cut" d="M-260 254 A260 260 0 0 1 0 -6" fill="none" stroke="black"/>
+          </mask>
+        </defs>
+        <defs>
+          <linearGradient id="ice-rim" gradientUnits="userSpaceOnUse" x1="-230" y1="180" x2="210" y2="-160">
+            <stop stop-color="#76b9ff"/><stop offset=".25" stop-color="#d6efff"><animate attributeName="offset" begin="indefinite" dur="1.32s" from=".25" to=".60" fill="freeze"/></stop><stop offset=".55" stop-color="#fff"><animate attributeName="offset" begin="indefinite" dur="1.32s" from=".55" to=".80" fill="freeze"/></stop><stop offset=".82" stop-color="#e1dfff"><animate attributeName="offset" begin="indefinite" dur="1.32s" from=".82" to=".96" fill="freeze"/></stop><stop offset="1" stop-color="#a6acff"/>
+          </linearGradient>
+        </defs>
+        <g class="rings" id="encounter-rings">
+          <g class="above"><g mask="url(#upper-cut)"><circle r="260" pathLength="100"/></g></g>
+          <g class="below"><g mask="url(#lower-cut)"><circle r="260" pathLength="100" transform="rotate(180)"/></g></g>
+        </g>
+      </svg></div>
+      <div class="cover-copy">
+        <h1>AANZPA Research</h1><p>by Jamie Wilson</p>
+        <nav aria-labelledby="cover-contents"><h2 id="cover-contents">Table of contents</h2>
+          <ul><li style="--order:0"><a href="#membership-access">Request Membership Access <span style="color:#187638" role="img" aria-label="Complete">&#10003;</span></a></li><li style="--order:1"><a href="#word-cloud">Psychodrama word cloud</a></li><li style="--order:2"><a href="#psychodrama">What is Psychodrama?</a></li><li style="--order:3"><a href="#questions">Questions</a></li><li style="--order:4"><a href="#meeting-notes">Meeting Notes</a></li><li style="--order:5"><a href="#notes">Notes &amp; ideas</a></li><li style="--order:6"><a href="renee-emunah.html">Renée Emunah transcript</a></li><li style="--order:7"><a href="tian-dayton.html">Tian Dayton transcript</a></li></ul>
+        </nav>
+      </div>
+    </section>
+  </div>
+  <main>
+<section id="membership-access"><h2>Request Membership Access</h2><p>I asked Simon about membership access and have now received an email with instructions.</p></section>
+<section id="word-cloud" aria-labelledby="cloud-heading"><div class="cloud-copy"><p class="cloud-eyebrow">Psychodrama</p><h2 id="cloud-heading">Word Cloud</h2><p class="cloud-help">Select a word to explore its meaning.</p><div class="cloud-definition" aria-live="polite" aria-atomic="true"></div></div><div class="cloud-field"><ul><li><button type="button" class="weight-1" aria-pressed="false" data-meaning="Activities that help people settle into the group and find a scene they want to explore." data-source="ASGPP · What is psychodrama?" data-url="https://asgpp.org/what-is-psychodrama/">Warm-up</button></li><li><button type="button" class="weight-3" aria-pressed="false" data-meaning="A person can bring someone absent or a moment they wish had happened into a scene." data-source="Ali Watersong · Surplus reality, p. 18" data-url="https://aanzpa.org/wp-content/uploads/ANZPA_Psychodrama_Jrnl_20.pdf#page=20">Imagination</button></li><li><button type="button" class="weight-2" aria-pressed="false" data-meaning="Trying out a new way of being or responding within a relationship." data-source="AANZPA · About psychodrama" data-url="https://aanzpa.org/about-psychodrama/">Role creation</button></li></ul><ul><li><button type="button" class="weight-3" aria-pressed="false" data-meaning="Someone offers words for what the person in the scene might be feeling. The person can accept, change or reject those words." data-source="Psychodrama Australia · The bare bones" data-url="https://www.psychodramaaustralia.edu.au/psychodrama-bare-bones-0">Doubling</button></li><li><button type="button" class="weight-5" aria-pressed="false" data-meaning="Meeting another person with enough openness to take their point of view seriously." data-source="Adam Blatner · Psychodrama" data-url="https://www.psychodramaaustralia.edu.au/adam-blatners-chapter-psychodrama-general-text">Encounter</button></li><li><button type="button" class="weight-2" aria-pressed="false" data-meaning="After the action, group members tell the protagonist what the scene brought up in their own lives." data-source="ASGPP · What is psychodrama?" data-url="https://asgpp.org/what-is-psychodrama/">Sharing</button></li></ul><ul><li><button type="button" class="weight-1" aria-pressed="false" data-meaning="A picture of the people who matter in someone’s life and the ties between them." data-source="ASGPP · Sociometry" data-url="https://asgpp.org/what-is-sociometry/">Social atom</button></li><li><button type="button" class="weight-6" aria-pressed="false" data-meaning="Finding a fresh response to a familiar moment, or a fitting response to a new one." data-source="Adam Blatner · Psychodrama" data-url="https://www.psychodramaaustralia.edu.au/adam-blatners-chapter-psychodrama-general-text">Spontaneity</button></li><li><button type="button" class="weight-3" aria-pressed="false" data-meaning="Someone steps outside the scene and watches another person play their part." data-source="Psychodrama Australia · The bare bones" data-url="https://www.psychodramaaustralia.edu.au/psychodrama-bare-bones-0">Mirroring</button></li></ul><ul><li><button type="button" class="weight-4" aria-pressed="false" data-meaning="Putting a situation on its feet so people can explore what happens in it." data-source="Psychodrama Australia · The bare bones" data-url="https://www.psychodramaaustralia.edu.au/psychodrama-bare-bones-0">Enactment</button></li><li><button type="button" class="weight-5" aria-pressed="false" data-meaning="Exchanging places in a scene and speaking or acting from the other position." data-source="Psychodrama Australia · The bare bones" data-url="https://www.psychodramaaustralia.edu.au/psychodrama-bare-bones-0">Role reversal</button></li><li><button type="button" class="weight-2" aria-pressed="false" data-meaning="Trying out roles and possibilities in an imagined situation." data-source="Adam Blatner · Psychodrama" data-url="https://www.psychodramaaustralia.edu.au/adam-blatners-chapter-psychodrama-general-text">Play</button></li></ul><ul><li><button type="button" class="weight-1" aria-pressed="false" data-meaning="Saying aloud the thoughts that usually stay inside during a scene." data-source="Psychodrama Australia · Training vocabulary" data-url="https://www.psychodramaaustralia.edu.au/events/perth/may-2021-training-workshop-no-4">Soliloquy</button></li><li><button type="button" class="weight-3" aria-pressed="false" data-meaning="Making room on stage for an experience that ordinary life cannot offer, such as a conversation that never happened." data-source="Ali Watersong · Surplus reality, p. 18" data-url="https://aanzpa.org/wp-content/uploads/ANZPA_Psychodrama_Jrnl_20.pdf#page=20">Surplus reality</button></li><li><button type="button" class="weight-4" aria-pressed="false" data-meaning="Giving a new response a form others can see, hear or join." data-source="Adam Blatner · Psychodrama" data-url="https://www.psychodramaaustralia.edu.au/adam-blatners-chapter-psychodrama-general-text">Creativity</button></li></ul><ul><li><button type="button" class="weight-2" aria-pressed="false" data-meaning="Giving an idea or feeling a physical form, such as using a chair to stand for a barrier." data-source="Psychodrama Australia · The bare bones" data-url="https://www.psychodramaaustralia.edu.au/psychodrama-bare-bones-0">Concretisation</button></li><li><button type="button" class="weight-1" aria-pressed="false" data-meaning="A participant who takes a role in someone else’s scene." data-source="ASGPP · What is psychodrama?" data-url="https://asgpp.org/what-is-psychodrama/">Auxiliary ego</button></li><li><button type="button" class="weight-2" aria-pressed="false" data-meaning="Exploring choices and connections within a group." data-source="ASGPP · Sociometry" data-url="https://asgpp.org/what-is-sociometry/">Sociometry</button></li></ul></div></section>
+<section id="psychodrama" class="research-chapter"><h2>What is Psychodrama?</h2><div class="primer-columns"><div>
+<p>Psychodrama is a way to explore something from your life by acting it out with guidance from a trained practitioner. You might revisit a conversation or try one you haven’t had yet. In a group, others can take a role or watch the scene unfold.</p>
+<p><strong>Vienna, 1921.</strong> On 1 April, Jacob Levy Moreno invited an audience to participate in an improvised theatre event. He later identified it as a starting point for psychodrama. The method took shape over years of work in Vienna and the United States. Zerka Moreno later helped develop the practice, wrote about its methods and trained practitioners internationally.</p>
+<section><h3>Why act out a moment?</h3><p>Sometimes you know exactly what you wish you’d said, but only after the conversation is over. Moreno’s idea was to bring a situation into the room and let people explore it as it happens. A pause, a gesture or the chance to speak from someone else’s position can give you another way into a familiar problem. <a href="https://aanzpa.org/about-psychodrama/psychodrama/">AANZPA’s explanation</a></p></section>
+<section><h3>Where is it used?</h3><p>Practitioners use psychodrama in therapy, personal development groups and professional training. For example, a trainee might practise giving difficult feedback and then swap roles to hear how their words land. <a href="https://www.psychodramaaustralia.edu.au/psychodrama-bare-bones-0">Psychodrama Australia</a></p></section>
+</div><div><section><h3>One possible session</h3><p>Imagine Maia wants to tell a colleague she can’t cover another shift. The practitioner leads a warm-up. Maia volunteers to explore that conversation and chooses someone to play her colleague. She sets two chairs by an imaginary staffroom door and shows the group where each person stands.</p>
+<p>They play the scene. Maia laughs and agrees to the shift. The practitioner invites them to swap places. Playing her colleague, Maia hears how readily her own answer sounds like a yes. She returns to her chair and tries the words she actually means. Afterwards everyone steps out of role. Group members share moments from their own lives that the scene brought to mind. <a href="https://www.cambridge.org/core/elements/psychodrama/B56599E1E919B6B112B2833A2E2A7C1F">Session phases</a></p></section>
+<section><h3>What might change?</h3><p>Maia can hear the gap between her words and her intention. Swapping places gives her one possible reading of the exchange. Practising a clearer answer gives her something concrete to try next time. In psychodrama, that ability to find a fresh response that fits the moment is called <strong>spontaneity</strong>.</p></section>
+<section><h3>See role reversal in action</h3><p>In <a href="tian-dayton.html#at-0-34">Tian Dayton’s psychodrama session</a>, Bob asks his mother a question and then takes her role. He answers as he imagines she might.</p></section>
+</div></div></section>
+<section class="practitioner-question" aria-labelledby="practitioner-recommendations">
+  <h2 id="practitioner-recommendations">Whose work would you point me to for a good example of psychodrama in practice?</h2>
+  <p>It could be a practitioner or an organisation, within AANZPA or elsewhere. What do you think they do particularly well?</p>
+</section>
+<section id="questions" class="research-chapter" aria-labelledby="questions-heading">
+  <h2 id="questions-heading">Questions</h2>
+  <div class="question-columns">
+    <div>
+      <h3>What brings people to AANZPA</h3>
+      <ol>
+        <li>How would each of you explain psychodrama to someone who hasn’t heard of it before?</li>
+        <li>I live in Christchurch and want to find a psychodrama practitioner near me. Should I be able to do that from the homepage? If so, where should the link take me?</li>
+        <li>Think of the last person who contacted you after visiting the website. What brought them there, and where did you point them?</li>
+        <li>I’d like to try psychodrama for the first time. Where should the homepage send me, and how can I tell which groups welcome beginners?</li>
+        <li>I’d like to train as a psychodrama practitioner. Where should I go first?</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Homepage priorities and voice</h3>
+      <ol start="6">
+        <li>What should an existing member be able to reach in one click?</li>
+        <li>What do newcomers sometimes misunderstand about psychodrama? What could we show or say on the homepage to give them a clearer picture?</li>
+        <li>Are there any claims about what psychodrama can achieve that you’d want us to avoid?</li>
+        <li>Should the homepage feel like an invitation to newcomers, the home of a professional association, or both? What would give it that feel?</li>
+        <li>If someone reads only the first screen of the homepage, what’s the one thing you want them to understand?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section id="meeting-notes" class="research-chapter" aria-labelledby="meeting-heading">
+  <h2 id="meeting-heading">Meeting Notes</h2>
+  <section class="meeting-summary" aria-labelledby="summary-heading">
+    <h3 id="summary-heading">Meeting summary</h3>
+    <div class="meeting-topics">
+      <div>
+        <h4>The encounter symbol and visual identity</h4>
+        <p>Keep the encounter symbol. The group described two people meeting eye to eye and a feeling of belonging to a wider movement. Preserve that recognition as the identity evolves. Dimitrios liked the animation.</p>
+        <p>Explore colours beyond blue. Cissy felt the sunset and landscape imagery dated the site. The meeting notes call for six different subheader images.</p>
+      </div>
+      <div>
+        <h4>How to explain psychodrama</h4>
+        <p>Simon placed spontaneity and creativity at the centre. Show what that means through an action someone can picture, such as revisiting a conversation and trying the response they wish they’d had at the time. Thinking, feeling and acting all have a part.</p>
+        <p>Cissy wants group work to lead the explanation. One-to-one work is also possible. She connected the ability to respond differently with how people meet one another and with the wider aim of healing society.</p>
+      </div>
+      <div>
+        <h4>Who the homepage serves</h4>
+        <p>Members are the main audience. Prospective members, trainees and newcomers also need a way in. Help visitors understand what practitioners do, find someone near them and see what’s happening in their region. The group said the existing regions section is easy to miss.</p>
+        <p>Use language broad enough to include the disciplines members practise. Cissy described herself as a sociodramatist. Keep descriptions of psychodrama distinct from drama therapy and Play of Life.</p>
+      </div>
+      <div>
+        <h4>Language and examples for the guide</h4>
+        <p>The group kept coming back to spontaneity and creativity. Other words to draw on for the guide include encounter, warm-up, novelty, vitality and coming alive. Check the word cloud for a repeated “social atom” entry.</p>
+        <p>The group pointed to Max Clayton’s influence, role theory and the rigour of local training as part of AANZPA’s story. Ask for an example that brings that tradition to life.</p>
+      </div>
+    </div>
+    <h4>Follow-up</h4>
+    <ul>
+      <li>Read the constitution for AANZPA’s objects and check the membership list. Confirm how visitors should find a practitioner and who would keep that information current.</li>
+      <li>Ask which five videos the practitioners recommend. The notes mention a TED talk and the Theatre of Spontaneity. Renée Emunah and Tian Dayton are also in the research material.</li>
+      <li>Ask who should guide an Acknowledgement of Country in Australia and Māori representation in Aotearoa New Zealand.</li>
+      <li>Check the certification timeframe before publishing a figure. Five and ten years both came up. Confirm the practitioner’s name recorded as “Shamanie Winslow” and the reference written as “Distalt”.</li>
+      <li>Confirm the next meeting. Jamie recorded Friday the 11th at 3 pm. The month and time zone are still to check.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="original-notes-heading">
+    <h3 id="original-notes-heading">Original meeting notes</h3>
+    <details class="original-notes">
+      <summary>Read Jamie’s notes as written</summary>
+      <ul>
+          <li>renee emunah</li>
+          <li>tian dayton</li>
+          <li>We like the encounter logo we feel like part of a bigger movement.</li>
+          <li>dont want to lose the branding gains.</li>
+          <li>Dimitrious loves the animation.</li>
+          <li>meeting eye to eye.</li>
+          <li>Spontaniety, encounter, creatvity, warm-up, novelty, vitality, coming to life, rising to live, coming alive.</li>
+          <li>remove social atom repeat,</li>
+          <li>the idea of spontaneity that includes the creative process, has attributes to being flexible and creative that we need to convey as part of the light of what we do. If we work around spontenaiety and cretivity. -Simon</li>
+          <li>When we differentiate psychodrama from other approach, action methods, we dont just talk about things, we act them. Heal through exprience. Thinking, feeling, acting.</li>
+          <li>Drama therapy is not psychodrama.</li>
+          <li>Distalt is differnet work.</li>
+          <li>Play of Life is not psychodrama.</li>
+          <li>YOu are looking at what repair work they wish they said. Generate a new repsonse to.</li>
+          <li>10 years to become certified.</li>
+          <li>No one has done it less than 5 years.</li>
+          <li>Can be one on one and group. but we do say its a group method. i wouldnt want you to think that applying it to 1 to 1 is our main. -cissy</li>
+          <li>Can be acted and demonstrated on the palm.</li>
+          <li>The body keep a score, its a slow gun.</li>
+          <li>Someties u know exactly what u said, sometimes u dont knwo but the body does know.</li>
+          <li>What is the purpose? eeverything exists to generate new response. for us to bee free in the world, for us to meet each other an take each other in , we are about the healing of soeciety - cissy.</li>
+          <li>Spontanetiy and creativty is at the heart of what our method is supposed to do</li>
+          <li>Oceania/Australia.</li>
+          <li>The people. Our understanding of role therapy and role theory. Max Clayton. CQUite unique and different from elsewhere. The training standards are higher reading, writing, not academi but rigourous. anspar trained people. if you go overseas anspar. AANZPA.</li>
+          <li>Shamanie winslow.</li>
+          <li>Competitive.</li>
+          <li>There i great stuff in ur journey.</li>
+          <li>ted talk psychodrama.</li>
+          <li>Theretre of spontenitiy.</li>
+          <li>Largely speaking to the membership.</li>
+          <li>want to promtoe practioners.</li>
+          <li>These our roles , there our objects.</li>
+          <li>membership list, look up constitution.</li>
+          <li>What do they do, what is it about, find a practioner, whats happening in the world.</li>
+          <li>Know the audience.</li>
+          <li>5 videos of psychodrama.</li>
+          <li>Cissy and Dimitros are into marketing.</li>
+          <li>Find a practioner.</li>
+          <li>Members, potential members, traininee, naive person, Practioner, or someone that wants to know about psychodrama. Ordinary members</li>
+          <li>Regional section. we are not all therapist. Cissy is a sociodramatist.</li>
+          <li>nobody knows the regions section.</li>
+          <li>Cant stand that its all blue.</li>
+          <li>cissy hates the imergy os funsets and enviroment etc dates us.</li>
+          <li>a lot of website acknolwege country</li>
+          <li>Maori</li>
+          <li>3pm Friday 11th.</li>
+          <li>6 differnet images for subheaders</li>
+      </ul>
+    </details>
+  </section>
+  <section id="additional-meeting-notes"><h3>Additional notes</h3><small>Saved in this browser.</small><label for="note0">Agreed priorities</label><textarea id="note0"></textarea><label for="note1">Exact phrases worth keeping</label><textarea id="note1"></textarea><label for="note2">Points of disagreement</label><textarea id="note2"></textarea><label for="note3">Who supplies or approves what</label><textarea id="note3"></textarea></section><p id="storage" hidden>Browser storage is unavailable. Copy your notes before closing.</p></section>
+<section aria-labelledby="notes">
+      <h2 id="notes">Notes &amp; ideas</h2>
+      <p>A common misunderstanding is that psychodrama is only aimed at extroverts. It can help introverted people discover and access new expressions, possibilities, and forms of communication.</p>
+      <p class="statement">Liberation from confinement.</p>
+      <p>The experiences are magnified.</p>
+      <p>Creating a safe space.</p>
+    </section>
+<section class="source-section" aria-labelledby="home-title"><div>
+      <h2 id="home-title">Psychodrama</h2>
+      <p class="people">Jacob and Zerka Moreno<br>Renée Emunah</p></div>
+      <figure class="journal"><a href="assets/mandorla.pdf"><img src="assets/mandorla.png" alt="Journal illustration showing the circles and arcs that form the mandorla"><span>The Mandorla<br>ANZPA Journal · 1993</span></a></figure>
+    </section>
+<section class="brand-notes" aria-labelledby="brand-title">
+      <h2 id="brand-title">Understanding psychodrama</h2>
+      <p>In psychodrama, a person acts out a moment from their life with a practitioner and other participants. In Dayton’s session, Bob asks his mother a question, then steps into her role to explore how he imagines she might answer. That change of position is called role reversal.</p>
+<figure><blockquote>“He will need to reverse roles in order to answer it.”</blockquote><figcaption><a href="tian-dayton.html#at-0-34">Narration in Tian Dayton’s psychodrama session · 0:34</a></figcaption></figure>
+<figure><blockquote>“help access new possibilities and expression and communication.”</blockquote><figcaption><a href="renee-emunah.html#at-1-05">Renée Emunah on working with introverted people · 1:05</a></figcaption></figure>
+      <h3>Words for the brand brief</h3>
+      <dl><dt>Enactment</dt><dd>Giving a remembered conversation a voice, a place and a person to speak to.</dd>
+      <dt>Perspective</dt><dd>Trying another role and discovering how the same scene feels from there.</dd>
+      <dt>Encounter</dt><dd>The relationship between two people. AANZPA already carries this idea in the space where its two arcs meet.</dd>
+      <dt>Possibility</dt><dd>Finding a response or a way of expressing yourself that you hadn’t tried before.</dd></dl>
+      <h3>From notes to design</h3>
+      <p><strong>Logo.</strong> Try two open arcs facing each other. Change the space between them and see when the encounter symbol reads most clearly at favicon size.</p>
+      <p><strong>Homepage.</strong> Give a first-time visitor a scene they can picture. For example, “Imagine asking someone a question, then stepping into their role to explore an answer.” Follow it with a link explaining what happens in a session.</p>
+    </section>
+<section aria-labelledby="watch">
+      <h2 id="watch">Watch</h2>
+      <div class="resources">
+        <div><a href="https://www.youtube.com/watch?v=VOqF6w9zMk4" target="_blank" rel="noopener noreferrer">Renée Emunah · Interview on expression and communication</a><p>CIIS · YouTube</p></div>
+        <div><a href="https://www.youtube.com/watch?v=p925dlpPIfw" target="_blank" rel="noopener noreferrer">Tian Dayton · Healing Childhood Abuse through Psychodrama</a><p>YouTube</p></div>
+      </div>
+    </section>
+</main>
+  <footer>Personal notes · AANZPA</footer>
+<script>
+if (document.documentElement.dataset.lighting === '4' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('#ice-rim animate').forEach(light => light.beginElementAt(3.08));
+}
+const coverCopy = document.querySelector('.cover-copy');
+const hero = document.querySelector('.encounter-hero');
+function measureCover() {
+  hero.style.setProperty('--copy-height', coverCopy.offsetHeight + 'px');
+}
+if (document.documentElement.classList.contains('reference-hero')) {
+  const header = document.querySelector('.first-screen header');
+  const button = document.getElementById('hero-playback');
+  const art = document.createElement('iframe');
+  art.className = 'reference-stage';
+  art.title = 'Hero variation 2: animated geometric mark';
+  art.tabIndex = -1;
+  let playback = 'loading';
+
+  button.hidden = false;
+  function measureHeader() {
+    hero.style.setProperty('--reference-header-height', header.offsetHeight + 'px');
+  }
+  new ResizeObserver(measureHeader).observe(header);
+  measureHeader();
+
+  const actions = { playing: 'pause', paused: 'resume', finished: 'replay' };
+  const labels = { playing: 'Pause animation', paused: 'Resume animation', finished: 'Replay animation' };
+  window.addEventListener('message', event => {
+    if (event.source !== art.contentWindow || event.data?.source !== 'aanzpa-hero-2') return;
+    const state = event.data.state;
+    if (!Object.hasOwn(actions, state)) return;
+    playback = state;
+    button.textContent = labels[state];
+    button.disabled = false;
+  });
+  button.addEventListener('click', () => {
+    art.contentWindow.postMessage({ source: 'aanzpa-hero-controls', action: actions[playback] }, '*');
+  });
+  art.src = 'assets/hero-2.svg';
+  hero.querySelector('.logo-stage').replaceWith(art);
+} else {
+  measureCover();
+  new ResizeObserver(measureCover).observe(coverCopy);
+}
+</script>
+<script>
+function save(key,value){try{localStorage.setItem('aanzpa-meeting-'+key,value)}catch{document.querySelector('#storage').hidden=false}}
+function load(key){try{return localStorage.getItem('aanzpa-meeting-'+key)}catch{return null}}
+for(const note of document.querySelectorAll('textarea')){note.value=load(note.id)||'';note.oninput=()=>save(note.id,note.value)}
+</script><script>
+const cloud = document.querySelector('.cloud-field');
+const definition = document.querySelector('.cloud-definition');
+cloud.addEventListener('click', event => {
+  const word = event.target.closest('button');
+  if (!word) return;
+  cloud.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+  word.setAttribute('aria-pressed', 'true');
+  const term = document.createElement('strong');
+  term.textContent = word.textContent;
+  const meaning = document.createElement('p');
+  meaning.textContent = word.dataset.meaning;
+  const source = document.createElement('a');
+  source.href = word.dataset.url;
+  source.textContent = word.dataset.source;
+  definition.replaceChildren(term, meaning, source);
+});
+</script><script src="assets/presentation.js"></script></body>
+</html>

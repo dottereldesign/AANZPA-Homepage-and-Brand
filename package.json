@@ -1,0 +1,10 @@
+{
+  "name": "aanzpa-homepage-and-brand",
+  "private": true,
+  "scripts": {
+    "dev": "browser-sync start --server --files \"*.html,assets/**/*\" --host 127.0.0.1 --listen 127.0.0.1 --port 5173 --no-ui --no-open --no-notify"
+  },
+  "devDependencies": {
+    "browser-sync": "3.0.4"
+  }
+}
