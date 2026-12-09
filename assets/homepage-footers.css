@@ -1,0 +1,53 @@
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; font: 400 15px/1.55 Inter, Arial, sans-serif; color: #f5f5f2 }
+footer { background: #111210 }
+.wrap { max-width: 1440px; margin: auto; padding-inline: clamp(24px, 4vw, 72px) }
+.columns { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: clamp(18px,3vw,64px); padding-block: clamp(40px,5vw,84px) }
+h2, label { margin: 0 0 16px; font-size: 1rem; font-weight: 650 }
+ul { margin: 0; padding: 0; list-style: none }
+li + li { margin-top: 6px }
+a { color: inherit; text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: .22em }
+a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+li a { color: #c3c5c1; display: inline-block; padding-block: 2px }
+.base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; padding-block: 20px; font-size: .83rem }
+small { font-size: inherit }
+.wordmark footer { overflow: hidden }
+.giant { font-size: min(26vw,370px); letter-spacing: -.087em; font-weight: 780; line-height: .82; text-align: center; color: #555652; margin: .09em -.15em -.075em; user-select: none }
+.brand { display: inline-flex; align-items: center; gap: .36em; font-size: clamp(23px,2.4vw,35px); font-weight: 710; letter-spacing: -.06em }
+.brand img { width: 1.3em }
+.identity p { max-width: 25ch; margin: 16px 0 25px }
+.actions { display: grid; justify-items: start; gap: 12px; font-weight: 550 }
+.stack nav + nav { margin-top: 26px }
+.directory footer { background: #0a1015 }
+.directory .columns, .garden .columns { grid-template-columns: 1.55fr repeat(4,minmax(0,1fr)) }
+.directory .columns { gap: 0; padding: 0; border-right: 1px solid #30373c }
+.directory .columns > * { border-left: 1px solid #30373c; padding: 46px clamp(12px,2vw,35px) 60px }
+.directory .brand img { filter: brightness(0) invert(1) }
+.directory .identity p { color: #c3c5c1 }
+.directory .base { border-top: 1px solid #30373c }
+.garden { background: #fafbf7; color: #1a3021; padding: clamp(10px,1.5vw,24px) }
+.garden footer { background: #e5f2dc; border-radius: 28px }
+.garden .columns { padding-bottom: 28px }
+.garden li a { color: #314838 }
+.garden .brand img { filter: brightness(.55) }
+.garden form { width: min(100%,410px); margin: 0 0 36px auto }
+.garden label { display: block; margin-bottom: 8px }
+.search-box { display:flex; padding: 4px; border: 1px solid #81977d; background:#f6faf1; border-radius: 40px }
+input, button { font: inherit; color: inherit }
+input { min-width: 0; flex:1; padding: 8px 14px; background: transparent; border: 0; border-radius: 32px }
+button { border: 0; background: #21452b; color: white; padding: 9px 18px; border-radius: 32px; cursor: pointer }
+button:hover { background: #132e1a }
+.garden .base { border-top: 1px solid #b7cbb0 }
+@media (max-width: 820px) {
+  .columns,.directory .columns,.garden .columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px }
+  .identity { grid-column: 1/-1 }
+  .directory .columns { border:0; padding-block:36px }
+  .directory .columns > * { border:0; padding:0 }
+  .garden form { margin-inline: 0 }
+}
+@media (max-width: 480px) {
+  .base { align-items:flex-start; gap:8px 20px }
+  .base small { width:100%; order:1 }
+  .garden .wrap { padding-inline:20px }
+}
