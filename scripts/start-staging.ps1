@@ -16,7 +16,7 @@ function Get-PreviewState([int]$port) {
     }
 
     # An open port might belong to a different development server.
-    $request = [Net.HttpWebRequest]::Create("http://127.0.0.1:$port/homepage-1.html")
+    $request = [Net.HttpWebRequest]::Create("http://127.0.0.1:$port/index.html")
     $request.Proxy = $null
     $request.Timeout = 2000
     $request.ReadWriteTimeout = 2000
@@ -25,7 +25,7 @@ function Get-PreviewState([int]$port) {
     try {
         $response = $request.GetResponse()
         $reader = New-Object IO.StreamReader($response.GetResponseStream())
-        if ($reader.ReadToEnd().Contains('<title>Homepage #1 | AANZPA</title>')) { return 'ready' }
+        if ($reader.ReadToEnd().Contains('<title>AANZPA | Notes</title>')) { return 'ready' }
     } catch [Net.WebException] {
         # The listener answered with an error or does not serve this site.
     } finally {
@@ -39,7 +39,7 @@ function Start-AanzpaPreview([int[]]$ports) {
     $available = $null
     foreach ($port in $ports) {
         $state = Get-PreviewState $port
-        if ($state -eq 'ready') { return "http://127.0.0.1:$port/homepage-1.html" }
+        if ($state -eq 'ready') { return "http://127.0.0.1:$port/index.html" }
         if ($state -eq 'available' -and $null -eq $available) { $available = $port }
     }
     if ($null -eq $available) { throw "No free staging port in the range $($ports[0]) to $($ports[-1])." }
@@ -53,7 +53,7 @@ function Start-AanzpaPreview([int[]]$ports) {
     $deadline = (Get-Date).AddSeconds(25)
     do {
         Start-Sleep -Milliseconds 200
-        if ((Get-PreviewState $available) -eq 'ready') { return "http://127.0.0.1:$available/homepage-1.html" }
+        if ((Get-PreviewState $available) -eq 'ready') { return "http://127.0.0.1:$available/index.html" }
     } until ($server.HasExited -or (Get-Date) -gt $deadline)
     throw 'The local preview server did not start.'
 }
