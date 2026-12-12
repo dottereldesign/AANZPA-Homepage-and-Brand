@@ -1,0 +1,248 @@
+/* The image picker sits opposite the existing Pages menu. */
+.art-picker {
+  position: fixed;
+  z-index: 99;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: #202638;
+  box-shadow: 0 4px 18px #10172336, inset 0 0 0 1px #ffffff38;
+  color: white;
+  font: 530 14px/1.35 Inter, sans-serif;
+}
+.art-picker svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-picker .art-section {
+  display: flex;
+  position: relative;
+  margin: 0;
+  font: inherit;
+}
+.art-section select, .art-options button {
+  height: 44px;
+  background: none;
+  color: inherit;
+  border-radius: 8px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.art-section select {
+  appearance: none;
+  padding: 0 34px 0 14px;
+  width: 132px;
+}
+.art-section option { color: #202638; background: white }
+.art-section svg { position: absolute; right: 10px; top: 13px; pointer-events: none }
+.art-options {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.art-options::before {
+  content: "";
+  position: absolute;
+  height: 23px;
+  border-left: 1px solid #ffffff45;
+}
+.art-options button { display: grid; place-items: center; width: 44px; padding: 0 }
+.art-picker :is(button,select):hover { background: #ffffff18 }
+.art-picker :is(button,select):focus-visible { outline: 2px solid white; outline-offset: -3px }
+.art-options output { width: 83px; text-align: center }
+:is(.directory,.garden) footer .base { padding-bottom: 64px }
+@media (max-width: 545px) {
+  .page-switcher.is-open ~ .art-picker { visibility: hidden }
+}
+@media (max-width: 435px) {
+  .art-picker { font-size: 12px }
+  .art-section select { padding: 0 21px 0 8px; width: 103px }
+  .art-section svg { right: 4px; width: 14px }
+  .art-options output { width: 68px }
+  .art-options button { width: 36px }
+}
+@media (max-width: 366px) {
+  .art-picker { flex-direction: column }
+  .art-section select { width: 140px; padding-left: 12px }
+  .art-section svg { right: 10px }
+  .art-options { border-top: 1px solid #ffffff38 }
+  .art-options::before { display: none }
+  footer .base { padding-bottom: 104px }
+}
+
+/* Only sections with an active study get image treatments. */
+.site-header[data-study] {
+  --veil: #0a0e12c9;
+  background: linear-gradient(var(--veil),var(--veil)), var(--artwork) center / cover;
+}
+.garden .site-header[data-study] { --veil: #e5f2dcd9 }
+.concept [data-study] .photo { background: var(--artwork) center / cover no-repeat }
+
+/* #1. A dark centre for the headline, with the participants at the edges. */
+.v1-hero[data-study] { --stage: #23140f }
+.v1-hero[data-study="2"] { --stage: #280922 }
+.v1-hero[data-study="3"] { --stage: #061129 }
+.concept .v1-hero[data-study] .backdrop {
+  background:
+    radial-gradient(ellipse 43% 60% at 50% 30%, #05040caa, transparent),
+    linear-gradient(transparent min(43vw,57%), var(--stage) min(66vw,100%)),
+    var(--artwork) center top / 100% auto no-repeat var(--stage);
+}
+.v1-hero[data-study] .hero-type { text-shadow: 0 2px 20px #0006 }
+.v1-hero[data-study] .pill { text-shadow: none }
+.agenda[data-study]::before {
+  content: "";
+  display: block;
+  aspect-ratio: 3.5;
+  background: var(--artwork) center 57% / cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.v1-about[data-study="1"] .capsule { background-position-y: 30% }
+.v1-about[data-study="1"] .round.photo { background-position-y: 12% }
+.v1-about[data-study="3"] .round:first-child { background-position-x: 82% }
+.v1-methods[data-study="1"] .method-image { background-position: top }
+.v1-methods[data-study="2"] .method-image::after {
+  content: "";
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  right: 5%;
+  bottom: 5%;
+  border-radius: 50%;
+  background: #fffaf1 url("encounter-blue.svg") center / 66% auto no-repeat;
+  transform: rotate(-12deg);
+}
+.wordmark footer[data-study] .giant {
+  background: var(--artwork) center 55% / cover;
+  background-clip: text;
+  color: transparent;
+}
+
+/* #2. Editorial backdrop, small group portraits and cropped event covers. */
+.v2-hero[data-study] {
+  --shade: #061213;
+  --wash: #061213bc;
+  --offset: 8vw;
+}
+.v2-hero[data-study="2"] {
+  --shade: #ffefd2;
+  --wash: #ffefd2e6;
+  --offset: 0px;
+  color: #151736;
+}
+.v2-hero[data-study="2"] .pill.light { background: #151736; color: white }
+.v2-hero[data-study="3"] { --shade: #050c20; --wash: #050c20c9; --offset: 12vw }
+.concept .v2-hero[data-study] .backdrop {
+  background:
+    linear-gradient(to top, #f7f9f8, transparent 13%),
+    linear-gradient(90deg, var(--shade) var(--offset), var(--wash) 39%, transparent 74%),
+    var(--artwork) left var(--offset) center / cover no-repeat var(--shade);
+}
+.v2-hero[data-study] .avatars .photo { background-position: center 20% }
+.v2-about[data-study] .kicker::after {
+  content: "";
+  display: block;
+  width: min(86%, 380px);
+  aspect-ratio: 1.78;
+  margin-top: 24px;
+  background: var(--artwork) center / cover;
+  border-radius: 12px;
+}
+.v2-paths[data-study] .path-grid article > span {
+  font-size: 0;
+  display: block;
+  aspect-ratio: 1.56;
+  margin-bottom: 26px;
+  background: var(--artwork) center / cover;
+  border-radius: 8px;
+}
+.v2-paths[data-study="1"] .path-grid article:first-child > span { background-position-y: 17% }
+.v2-events[data-study] :is(.tile-0,.tile-2)>div:last-child {
+  background: linear-gradient(transparent, #090c10cf 28%, #090c10f5);
+  padding-top: 72px;
+}
+.v2-events[data-study] .tile-image { background-position: 43% top }
+.join-band[data-study] .print .photo { background-position: center top }
+.directory footer[data-study] {
+  background: linear-gradient(110deg, #080f15da, #080f15f2), var(--artwork) center / cover;
+}
+.directory footer[data-study] :is(.identity p, li a) { color: #e2e5e9 }
+
+/* #3. The tall poster and editorial crops remain within the original frames. */
+.v3-hero[data-study] .backdrop { background-position: center 24% }
+.v3-hero[data-study="2"] .backdrop { background-position: center top }
+.v3-hero[data-study="1"] .mini-square { background-position-x: 28% }
+.v3-about[data-study="2"] .portrait-large { background-position-x: 61% }
+.v3-events[data-study] .event-rail article {
+  --inset: clamp(20px,2.5vw,40px);
+  overflow: hidden;
+}
+.v3-events[data-study] .event-rail article::before {
+  content: "";
+  width: calc(100% + 2 * var(--inset));
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) var(--inset);
+  aspect-ratio: 2;
+  flex: none;
+  background: var(--artwork) center 36% / cover;
+}
+.v3-events[data-study="1"] .event-rail article:first-child::before { background-position-y: 16% }
+.garden footer[data-study] {
+  background: linear-gradient(120deg, #e5f2dcf5, #e5f2dccf), var(--artwork) center / cover;
+}
+
+/* Each FAQ keeps its original accordion and uses the space below its heading. */
+.faq[data-study] .faq-intro::after {
+  content: "";
+  display: block;
+  margin-top: 30px;
+  max-width: 460px;
+  aspect-ratio: 1.6;
+  border-radius: 16px;
+  background: var(--artwork) center / cover;
+}
+.concept-1 .faq[data-study="2"] .faq-intro::after { aspect-ratio: 2 }
+.concept-2 .faq[data-study] .faq-intro::after {
+  max-width: 480px;
+  aspect-ratio: 2.65;
+  border-radius: 100px;
+  margin-inline: auto;
+}
+.concept-2 .faq[data-study="2"] .faq-intro::after { aspect-ratio: 2; border-radius: 24px }
+.concept-3 .faq[data-study="2"] .faq-intro::after { width: 56%; aspect-ratio: 1; border-radius: 50% }
+
+@media (max-width: 1040px) {
+  .concept .v2-hero[data-study] .backdrop {
+    background:
+      linear-gradient(90deg, var(--shade) var(--offset), var(--wash) 42%, transparent 85%),
+      var(--artwork) left var(--offset) center / cover no-repeat var(--shade);
+  }
+}
+@media (max-width: 760px) {
+  .concept .v1-hero[data-study] { padding-top: 48vw }
+  .concept .v1-hero[data-study] .backdrop {
+    background: linear-gradient(transparent 30vw, var(--stage) 59vw),
+                var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+  .concept .v2-hero[data-study] { padding-top: 58vw }
+  .concept .v2-hero[data-study] .backdrop {
+    background: linear-gradient(transparent 38vw, var(--shade) 66vw),
+                var(--artwork) center top / 100% auto no-repeat var(--shade);
+  }
+  .v2-about[data-study] .kicker::after { width: 100% }
+  .join-band[data-study] .print { width: 20%; padding: 4px 4px 14px; bottom: 2% }
+  .join-band[data-study] .left-print { left: -5% }
+  .join-band[data-study] .right-print { right: -5% }
+  .concept .v3-hero[data-study] .v3-photo { aspect-ratio: 1.02 }
+  .concept .v3-hero[data-study="2"] .v3-photo { aspect-ratio: .76 }
+  .concept .v3-hero[data-study="3"] .v3-photo { aspect-ratio: .78 }
+  .concept-2 .faq[data-study] .faq-intro::after { border-radius: 14px }
+}
