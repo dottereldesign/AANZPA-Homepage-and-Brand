@@ -124,6 +124,10 @@
 .concept .v2-events[data-collection] .tile-2 .tile-image { background-position: center 30% }
 
 /* #1. A dark centre for the headline, with the participants at the edges. */
+.wordmark .site-header:is([data-collection="home"], [data-collection="workday"], [data-collection="friends"]) {
+  --veil: #18061d91;
+  background-size: auto, 100% clamp(100%, 33.333vw, 450%);
+}
 .v1-hero[data-study] { --stage: #23140f }
 .v1-hero[data-study="2"] { --stage: #280922 }
 .v1-hero[data-study="3"] { --stage: #061129 }

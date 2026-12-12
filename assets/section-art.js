@@ -1,7 +1,7 @@
 // Each slot keeps the three original studies and names the matching image
 // (or ordered set of images) in each of the new collections.
 (() => {
-  const collections = {
+  const sharedCollections = {
     daylight: "Daylight", gouache: "Gouache", clay: "Clay", noir: "Noir",
     paper: "Cutouts", coast: "Coast", etching: "Etching", neon: "Neon",
     mosaic: "Mosaic", dream: "Dream"
@@ -125,10 +125,14 @@
 
   const layouts = {wordmark: first, directory: second, garden: third};
   const original = ["Default", "Photo", "Illustration", "Abstract"];
-  const names = [...original, ...Object.values(collections)];
-  const folders = Object.keys(collections);
   const layoutKey = Object.keys(layouts).find(key => document.body.classList.contains(key));
   const layout = layouts[layoutKey];
+  const sharedCount = original.length + Object.keys(sharedCollections).length;
+  const collections = layout === first
+    ? {...sharedCollections, home: "At home", workday: "At work", friends: "Friends"}
+    : sharedCollections;
+  const names = [...original, ...Object.values(collections)];
+  const folders = Object.keys(collections);
   const storageKey = "aanzpa-images:" + location.pathname;
   const scriptRoot = new URL("studies/", document.currentScript.src);
   const sections = layout.map(([name, selector, slots]) => {
@@ -145,6 +149,12 @@
     }
     return {name, container, artwork, choice: 0};
   });
+
+  // The three companion sets use the original Illustration hero on Homepage 1.
+  const hero = sections[1];
+  const countFor = section => section === hero ? sharedCount : names.length;
+  const pageChoice = (section, choice) =>
+    section === hero && choice >= sharedCount ? original.indexOf("Illustration") : choice;
 
   const toolbar = document.createElement("aside");
   toolbar.className = "art-picker";
@@ -173,24 +183,27 @@
   for (const section of sections) select.add(new Option(section.name));
   const page = {name: "Whole page"};
   select.add(new Option(page.name));
-  names.forEach((name, i) => style.add(new Option(name, i)));
   const mixed = new Option("Mixed", "");
   mixed.disabled = true;
   mixed.hidden = true;
-  style.add(mixed);
   document.body.append(toolbar);
 
-  let active = sections[1];
+  let active = hero;
   let scrollPosition = scrollY;
   function activate(section) {
     active = section;
     select.value = section.name;
+    const count = countFor(section);
+    if (style.length !== count + 1) {
+      const options = names.slice(0, count).map((name, i) => new Option(name, i));
+      style.replaceChildren(...options, mixed);
+    }
     if (section === page) {
       const first = sections[0].choice;
-      page.choice = sections.every(s => s.choice === first) ? first : null;
+      page.choice = sections.every(s => s.choice === pageChoice(s, first)) ? first : null;
     }
     style.value = section.choice ?? "";
-    status.value = section.choice === null ? "Multiple" : (section.choice + 1) + " / " + names.length;
+    status.value = section.choice === null ? "Multiple" : (section.choice + 1) + " / " + count;
     status.setAttribute("aria-label", section.name + ", " + (names[section.choice] ?? "Mixed"));
   }
 
@@ -213,11 +226,12 @@
   }
 
   function cycle(delta) {
-    choose(((active.choice ?? 0) + names.length + delta) % names.length);
+    const count = countFor(active);
+    choose(((active.choice ?? 0) + count + delta) % count);
   }
 
   function choose(choice) {
-    if (active === page) sections.forEach(section => render(section, choice));
+    if (active === page) sections.forEach(section => render(section, pageChoice(section, choice)));
     else render(active, choice);
     activate(active);
     scrollPosition = scrollY;
@@ -229,7 +243,8 @@
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey));
     if (Array.isArray(saved)) sections.forEach((section, i) => {
-      if (Number.isInteger(saved[i]) && names[saved[i]]) render(section, saved[i]);
+      const choice = saved[i];
+      if (Number.isInteger(choice) && choice >= 0 && choice < countFor(section)) render(section, choice);
     });
   } catch { /* Start with the original page when stored choices are unavailable. */ }
 
@@ -247,7 +262,7 @@
   // masthead and the calendar nested inside the first hero.
   function followScroll() {
     if (active === page) return;
-    if (scrollY <= 1) return activate(sections[1]);
+    if (scrollY <= 1) return activate(hero);
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
       return activate(sections.at(-1));
     }
