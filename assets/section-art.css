@@ -57,22 +57,34 @@
 .art-options button { display: grid; place-items: center; width: 44px; padding: 0 }
 .art-picker :is(button,select):hover { background: #ffffff18 }
 .art-picker :is(button,select):focus-visible { outline: 2px solid white; outline-offset: -3px }
-.art-options output { width: 83px; text-align: center }
+.art-style select { width: 119px; padding: 0 24px 13px 4px; text-align: center }
+.art-style output {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 24px;
+  text-align: center;
+  pointer-events: none;
+  color: #cad2e8;
+  font: 500 10px/1.15 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
 :is(.directory,.garden) footer .base { padding-bottom: 64px }
-@media (max-width: 545px) {
+@media (max-width: 580px) {
   .page-switcher.is-open ~ .art-picker { visibility: hidden }
 }
-@media (max-width: 435px) {
+@media (max-width: 468px) {
   .art-picker { font-size: 12px }
   .art-section select { padding: 0 21px 0 8px; width: 103px }
   .art-section svg { right: 4px; width: 14px }
-  .art-options output { width: 68px }
+  .art-style select { width: 91px; padding: 0 17px 12px 1px }
+  .art-style output { left: 1px; right: 17px }
   .art-options button { width: 36px }
 }
-@media (max-width: 366px) {
+@media (max-width: 389px) {
   .art-picker { flex-direction: column }
-  .art-section select { width: 140px; padding-left: 12px }
-  .art-section svg { right: 10px }
+  .art-picker > .art-section select { width: 163px; padding-left: 12px }
+  .art-picker > .art-section svg { right: 10px }
   .art-options { border-top: 1px solid #ffffff38 }
   .art-options::before { display: none }
   footer .base { padding-bottom: 104px }
@@ -85,6 +97,31 @@
 }
 .garden .site-header[data-study] { --veil: #e5f2dcd9 }
 .concept [data-study] .photo { background: var(--artwork) center / cover no-repeat }
+
+/* Match the colour around each landscape to its artwork when it extends
+   below the image, especially on the narrow, stacked hero layouts. */
+.hero[data-collection="daylight"] { --ground: #24261a }
+.hero[data-collection="gouache"]  { --ground: #320b28 }
+.hero[data-collection="clay"]     { --ground: #112433 }
+.hero[data-collection="noir"]     { --ground: #0c0c0c }
+.hero[data-collection="paper"]    { --ground: #073c33 }
+.hero[data-collection="coast"]    { --ground: #0c3440 }
+.hero[data-collection="etching"]  { --ground: #122333 }
+.hero[data-collection="neon"]     { --ground: #100834 }
+.hero[data-collection="mosaic"]   { --ground: #172752 }
+.hero[data-collection="dream"]    { --ground: #192039 }
+.concept .v1-hero[data-collection] { --stage: var(--ground) }
+.concept .v2-hero[data-collection] {
+  --shade: var(--ground);
+  --wash: color-mix(in srgb, var(--ground) 88%, transparent);
+  --offset: 2vw;
+}
+.v1-about[data-collection] .photo.round { background-position: center 23% }
+.v1-about[data-collection] .capsule { background-position: center 36% }
+.v1-methods[data-collection] .method-image { background-position: center 25% }
+.v3-hero[data-collection] .photo.backdrop { background-position: center 22% }
+.concept .v2-events[data-collection] .tile-0 .tile-image { background-position: center top }
+.concept .v2-events[data-collection] .tile-2 .tile-image { background-position: center 30% }
 
 /* #1. A dark centre for the headline, with the participants at the edges. */
 .v1-hero[data-study] { --stage: #23140f }
@@ -166,6 +203,20 @@
   border-radius: 8px;
 }
 .v2-paths[data-study="1"] .path-grid article:first-child > span { background-position-y: 17% }
+.v2-paths[data-collection] .path-grid article:last-child > span {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#0d122135, #0d122135), var(--artwork) center / cover;
+}
+.v2-paths[data-collection] .path-grid article:last-child > span::after {
+  content: "AANZPA Journal";
+  font: 660 clamp(14px, 1.4vw, 22px)/1.1 Inter, sans-serif;
+  letter-spacing: -.05em;
+  color: white;
+  text-shadow: 0 2px 8px #08090c;
+  background: #101018b8;
+  padding: .5em .65em;
+}
 .v2-events[data-study] :is(.tile-0,.tile-2)>div:last-child {
   background: linear-gradient(transparent, #090c10cf 28%, #090c10f5);
   padding-top: 72px;
@@ -244,5 +295,6 @@
   .concept .v3-hero[data-study] .v3-photo { aspect-ratio: 1.02 }
   .concept .v3-hero[data-study="2"] .v3-photo { aspect-ratio: .76 }
   .concept .v3-hero[data-study="3"] .v3-photo { aspect-ratio: .78 }
+  .concept .v3-hero[data-collection] .v3-photo { aspect-ratio: .77 }
   .concept-2 .faq[data-study] .faq-intro::after { border-radius: 14px }
 }

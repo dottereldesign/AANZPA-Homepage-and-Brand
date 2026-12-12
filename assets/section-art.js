@@ -1,117 +1,132 @@
-// Each entry describes one independent image choice. Within a section, the
-// three columns are photography, illustration and abstract artwork.
+// Each slot keeps the three original studies and names the matching image
+// (or ordered set of images) in each of the new collections.
 (() => {
+  const collections = {
+    daylight: "Daylight", gouache: "Gouache", clay: "Clay", noir: "Noir",
+    paper: "Cutouts", coast: "Coast", etching: "Etching", neon: "Neon",
+    mosaic: "Mosaic", dream: "Dream"
+  };
   const first = [
     ["Header", ".site-header", {
-      self: ["window", "encounter", "refraction"]
+      self: ["window", "encounter", "refraction", "frieze"]
     }],
     ["Hero", ".v1-hero", {
-      ".backdrop": ["stage", "threshold", "threads"]
+      ".backdrop": ["stage", "threshold", "threads", "stage"]
     }],
     ["What’s on", ".agenda", {
-      self: ["hall", "regions", "orbit"]
+      self: ["hall", "regions", "orbit", "calendar"]
     }],
     ["About", ".v1-about", {
       ".shape-strip .photo": [
         ["warmup", "circle", "walk"],
         ["listening", "company", "seed"],
-        ["prism", "meeting", "loop"]
+        ["prism", "meeting", "loop"],
+        ["member", "community", "protagonist"]
       ]
     }],
     ["Methods", ".v1-methods", {
-      ".method-image": ["training", "swap", "mask"]
+      ".method-image": ["training", "swap", "mask", "practice"]
     }],
     ["Questions", ".faq", {
-      ".faq-intro": ["chairs", "dialogue", "rings"]
+      ".faq-intro": ["chairs", "dialogue", "rings", "conversation"]
     }],
     ["Footer", "footer", {
-      ".giant": ["shadows", "conversations", "wave"]
+      ".giant": ["shadows", "conversations", "wave", "pigment"]
     }]
   ];
 
   const second = [
     ["Header", ".site-header", {
-      self: ["window", "encounter", "wave"]
+      self: ["window", "encounter", "wave", "rhythm"]
     }],
     ["Hero", ".v2-hero", {
-      ".backdrop": ["listen", "double", "prism"],
+      ".backdrop": ["listen", "double", "prism", "soliloquy"],
       ".avatars .photo": [
         ["warmup", "gesture", "walk", "shadows"],
         ["seed", "listening", "rehearsal", "swap"],
-        ["loop", "orbit", "echo", "rings"]
+        ["loop", "orbit", "echo", "rings"],
+        ["practice", "conversation", "protagonist", "community"]
       ]
     }],
     ["About", ".v2-about", {
-      ".kicker": ["light", "hands", "threads"]
+      ".kicker": ["light", "hands", "threads", "association"]
     }],
     ["Pathways", ".v2-paths", {
       ".path-grid article > span": [
         ["training", "alpine", "journal"],
         ["steps", "regions", "books"],
-        ["sculpture", "map", "mask"]
+        ["sculpture", "map", "mask"],
+        ["learning", "horizon", "pigment"]
       ]
     }],
     ["Questions", ".faq", {
-      ".faq-intro": ["hall", "dialogue", "ripple"]
+      ".faq-intro": ["hall", "dialogue", "ripple", "welcome"]
     }],
     ["Events", ".v2-events", {
       ".tile-image": [
         ["circle", "bluehour"],
         ["company", "opening"],
-        ["orbit", "refraction"]
+        ["orbit", "refraction"],
+        ["open-night", "regional"]
       ],
       ".event-avatar": [
         ["chairs", "scene", "gathering", "alpine", "warmup"],
         ["parade", "listening", "meeting", "regions", "seed"],
-        ["loop", "sculpture", "prism", "map", "rings"]
+        ["loop", "sculpture", "prism", "map", "rings"],
+        ["prop", "frieze", "stage", "calendar", "canopy"]
       ]
     }],
     ["Join us", ".join-band", {
       ".print .photo": [
         ["gesture", "walk"],
         ["players", "listening"],
-        ["echo", "sculpture"]
+        ["echo", "sculpture"],
+        ["member", "belonging"]
       ]
     }],
     ["Footer", "footer", {
-      self: ["shadows", "conversations", "refraction"]
+      self: ["shadows", "conversations", "refraction", "archive"]
     }]
   ];
 
   const third = [
     ["Header", ".site-header", {
-      self: ["window", "parade", "ripple"]
+      self: ["window", "parade", "ripple", "canopy"]
     }],
     ["Hero", ".v3-hero", {
-      ".backdrop": ["gesture", "players", "echo"],
-      ".photo-caption .round": ["warmup", "listening", "loop"],
-      ".mini-square": ["journal", "books", "sculpture"],
-      ".small-portrait": ["chairs", "opening", "mask"]
+      ".backdrop": ["gesture", "players", "echo", "protagonist"],
+      ".photo-caption .round": ["warmup", "listening", "loop", "member"],
+      ".mini-square": ["journal", "books", "sculpture", "archive"],
+      ".small-portrait": ["chairs", "opening", "mask", "open-night"]
     }],
     ["About", ".v3-about", {
       ".editorial-grid .photo": [
         ["walk", "training"],
         ["swap", "company"],
-        ["wave", "refraction"]
+        ["wave", "refraction"],
+        ["belonging", "practice"]
       ]
     }],
     ["Questions", ".faq", {
-      ".faq-intro": ["listen", "seed", "rings"]
+      ".faq-intro": ["listen", "seed", "rings", "prop"]
     }],
     ["Events", ".v3-events", {
       ".event-rail article": [
         ["gathering", "bluehour", "scene", "alpine", "circle", "light", "stage", "hall"],
         ["together", "meeting", "threshold", "regions", "double", "dialogue", "hands", "encounter"],
-        ["orbit", "threads", "prism", "map", "wave", "loop", "sculpture", "refraction"]
+        ["orbit", "threads", "prism", "map", "wave", "loop", "sculpture", "refraction"],
+        ["community", "calendar", "learning", "regional", "welcome", "stage", "association", "soliloquy"]
       ]
     }],
     ["Footer", "footer", {
-      self: ["alpine", "conversations", "orbit"]
+      self: ["alpine", "conversations", "orbit", "horizon"]
     }]
   ];
 
   const layouts = {wordmark: first, directory: second, garden: third};
-  const names = ["Default", "Photo", "Illustration", "Abstract"];
+  const original = ["Default", "Photo", "Illustration", "Abstract"];
+  const names = [...original, ...Object.values(collections)];
+  const folders = Object.keys(collections);
   const layoutKey = Object.keys(layouts).find(key => document.body.classList.contains(key));
   const layout = layouts[layoutKey];
   const storageKey = "aanzpa-images:" + location.pathname;
@@ -123,7 +138,9 @@
       const elements = target === "self" ? [container] : container.querySelectorAll(target);
       elements.forEach((element, i) => {
         const files = choices.map(choice => Array.isArray(choice) ? choice[i] : choice);
-        artwork.push({element, files});
+        const slot = files.pop();
+        const thumb = element.matches(".avatars .photo, .event-avatar, .photo-caption .round, .mini-square");
+        artwork.push({element, files, slot, thumb});
       });
     }
     return {name, container, artwork, choice: 0};
@@ -141,17 +158,26 @@
       <button type="button" aria-label="Previous image option" aria-keyshortcuts="ArrowLeft" title="Previous image (←)">
         <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
       </button>
-      <output aria-live="polite"></output>
+      <div class="art-section art-style">
+        <select aria-label="Choose image style"></select>
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+        <output aria-live="polite"></output>
+      </div>
       <button type="button" aria-label="Next image option" aria-keyshortcuts="ArrowRight" title="Next image (→)">
         <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
       </button>
     </div>`;
-  const select = toolbar.querySelector("select");
+  const [select, style] = toolbar.querySelectorAll("select");
   const status = toolbar.querySelector("output");
   const [previous, next] = toolbar.querySelectorAll("button");
   for (const section of sections) select.add(new Option(section.name));
   const page = {name: "Whole page"};
   select.add(new Option(page.name));
+  names.forEach((name, i) => style.add(new Option(name, i)));
+  const mixed = new Option("Mixed", "");
+  mixed.disabled = true;
+  mixed.hidden = true;
+  style.add(mixed);
   document.body.append(toolbar);
 
   let active = sections[1];
@@ -163,16 +189,22 @@
       const first = sections[0].choice;
       page.choice = sections.every(s => s.choice === first) ? first : null;
     }
-    status.value = names[section.choice] ?? "Mixed";
+    style.value = section.choice ?? "";
+    status.value = section.choice === null ? "Multiple" : (section.choice + 1) + " / " + names.length;
+    status.setAttribute("aria-label", section.name + ", " + (names[section.choice] ?? "Mixed"));
   }
 
   function render(section, choice) {
     section.choice = choice;
     if (choice) section.container.dataset.study = String(choice);
     else delete section.container.dataset.study;
-    for (const {element, files} of section.artwork) {
+    const folder = folders[choice - original.length];
+    if (folder) section.container.dataset.collection = folder;
+    else delete section.container.dataset.collection;
+    for (const {element, files, slot, thumb} of section.artwork) {
       if (choice) {
-        const url = new URL(files[choice - 1] + ".webp", scriptRoot);
+        const path = folder ? folder + "/" + (thumb ? "small/" : "") + slot : files[choice - 1];
+        const url = new URL(path + ".webp", scriptRoot);
         element.style.setProperty("--artwork", 'url("' + url.href + '")');
       } else {
         element.style.removeProperty("--artwork");
@@ -181,7 +213,10 @@
   }
 
   function cycle(delta) {
-    const choice = ((active.choice ?? 0) + names.length + delta) % names.length;
+    choose(((active.choice ?? 0) + names.length + delta) % names.length);
+  }
+
+  function choose(choice) {
     if (active === page) sections.forEach(section => render(section, choice));
     else render(active, choice);
     activate(active);
@@ -200,6 +235,7 @@
 
   previous.addEventListener("click", () => cycle(-1));
   next.addEventListener("click", () => cycle(1));
+  style.addEventListener("change", () => choose(Number(style.value)));
   select.addEventListener("change", () => {
     activate(sections[select.selectedIndex] ?? page);
     active.container?.scrollIntoView({block:"center", behavior:"instant"});
@@ -239,7 +275,7 @@
     if (event.key === "Tab") railClicked = false;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    if (event.target.closest("input, textarea, select, [contenteditable], .page-switcher, .site-header nav")) return;
+    if (event.target !== style && event.target.closest("input, textarea, select, [contenteditable], .page-switcher, .site-header nav")) return;
     if (event.target.closest(".event-rail") && !railClicked) return;
     event.preventDefault();
     cycle(event.key === "ArrowLeft" ? -1 : 1);
