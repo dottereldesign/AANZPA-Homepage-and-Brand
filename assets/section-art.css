@@ -41,7 +41,7 @@
   padding: 0 34px 0 14px;
   width: 132px;
 }
-.art-section option { color: #202638; background: white }
+.art-section :is(option, optgroup) { color: #202638; background: white }
 .art-section svg { position: absolute; right: 10px; top: 13px; pointer-events: none }
 .art-options {
   display: flex;
@@ -110,6 +110,16 @@
 .hero[data-collection="neon"]     { --ground: #100834 }
 .hero[data-collection="mosaic"]   { --ground: #172752 }
 .hero[data-collection="dream"]    { --ground: #192039 }
+.hero[data-collection="voice"]   { --ground: #151f1c }
+.hero[data-collection="distance"] { --ground: #261810 }
+.hero[data-collection="listen"]  { --ground: #20272e }
+.hero[data-collection="loss"]    { --ground: #2a2017 }
+.hero[data-collection="support"] { --ground: #132827 }
+.hero[data-collection="return"]  { --ground: #24251e }
+.hero[data-collection="roles"]   { --ground: #29221e }
+.hero[data-collection="limits"]  { --ground: #251e22 }
+.hero[data-collection="repair"]  { --ground: #2d211b }
+.hero[data-collection="trust"]   { --ground: #151b28 }
 .concept .v1-hero[data-collection] { --stage: var(--ground) }
 .concept .v2-hero[data-collection] {
   --shade: var(--ground);
@@ -139,6 +149,23 @@
 }
 .v1-hero[data-study] .hero-type { text-shadow: 0 2px 20px #0006 }
 .v1-hero[data-study] .pill { text-shadow: none }
+/* Shade the copy while leaving natural light on the people either side. */
+@media (min-width: 761px) {
+  .v1-hero[data-workshop] .hero-type > p {
+    max-width: min(43vw, 44ch);
+    text-wrap: balance;
+  }
+  .concept .v1-hero[data-workshop] .backdrop {
+    background:
+      radial-gradient(ellipse 40% 55% at 50% 25%, #080909a8 0%, #09090888 51%, transparent 90%),
+      linear-gradient(transparent 35vw, var(--stage) 66vw),
+      var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+}
+.wordmark .site-header[data-workshop] { --veil: #080909b3 }
+.wordmark .site-header:is([data-collection="voice"], [data-collection="roles"]) {
+  background-position: center, center 74%;
+}
 .agenda[data-study]::before {
   content: "";
   display: block;
@@ -147,6 +174,7 @@
   border-radius: 10px;
   margin-bottom: 20px;
 }
+.agenda[data-workshop]::before { background-position-y: 18% }
 .v1-about[data-study="1"] .capsule { background-position-y: 30% }
 .v1-about[data-study="1"] .round.photo { background-position-y: 12% }
 .v1-about[data-study="3"] .round:first-child { background-position-x: 82% }
@@ -283,6 +311,7 @@
 }
 @media (max-width: 760px) {
   .concept .v1-hero[data-study] { padding-top: 48vw }
+  .concept .v1-hero[data-workshop] { padding-top: 55vw }
   .concept .v1-hero[data-study] .backdrop {
     background: linear-gradient(transparent 30vw, var(--stage) 59vw),
                 var(--artwork) center top / 100% auto no-repeat var(--stage);

@@ -127,12 +127,19 @@
   const original = ["Default", "Photo", "Illustration", "Abstract"];
   const layoutKey = Object.keys(layouts).find(key => document.body.classList.contains(key));
   const layout = layouts[layoutKey];
-  const sharedCount = original.length + Object.keys(sharedCollections).length;
+  const illustrations = {home: "At home", workday: "At work", friends: "Friends"};
+  const workshop = {
+    voice: "Speaking up", distance: "Distance", listen: "Listening", loss: "After loss",
+    support: "Support", return: "Returning", roles: "Role swap", limits: "Boundaries",
+    repair: "Apology", trust: "Trust"
+  };
   const collections = layout === first
-    ? {...sharedCollections, home: "At home", workday: "At work", friends: "Friends"}
+    ? {...sharedCollections, ...illustrations, ...workshop}
     : sharedCollections;
   const names = [...original, ...Object.values(collections)];
   const folders = Object.keys(collections);
+  const folderFor = choice => folders[choice - original.length];
+  const isWorkshop = choice => Object.hasOwn(workshop, folderFor(choice));
   const storageKey = "aanzpa-images:" + location.pathname;
   const scriptRoot = new URL("studies/", document.currentScript.src);
   const sections = layout.map(([name, selector, slots]) => {
@@ -150,11 +157,14 @@
     return {name, container, artwork, choice: 0};
   });
 
-  // The three companion sets use the original Illustration hero on Homepage 1.
+  // Keep saved IDs stable. The three illustration sets share one hero, while
+  // each workshop set has its own hero further down the list.
   const hero = sections[1];
-  const countFor = section => section === hero ? sharedCount : names.length;
+  const allChoices = names.map((_, i) => i);
+  const heroChoices = allChoices.filter(i => !Object.hasOwn(illustrations, folderFor(i)));
+  const choicesFor = section => section === hero ? heroChoices : allChoices;
   const pageChoice = (section, choice) =>
-    section === hero && choice >= sharedCount ? original.indexOf("Illustration") : choice;
+    section === hero && !heroChoices.includes(choice) ? original.indexOf("Illustration") : choice;
 
   const toolbar = document.createElement("aside");
   toolbar.className = "art-picker";
@@ -193,17 +203,23 @@
   function activate(section) {
     active = section;
     select.value = section.name;
-    const count = countFor(section);
-    if (style.length !== count + 1) {
-      const options = names.slice(0, count).map((name, i) => new Option(name, i));
-      style.replaceChildren(...options, mixed);
+    const choices = choicesFor(section);
+    if (style.length !== choices.length + 1) {
+      const photos = document.createElement("optgroup");
+      photos.label = "Workshop photos";
+      style.replaceChildren();
+      for (const i of choices) {
+        (isWorkshop(i) ? photos : style).append(new Option(names[i], i));
+      }
+      if (photos.childElementCount) style.append(photos);
+      style.append(mixed);
     }
     if (section === page) {
       const first = sections[0].choice;
       page.choice = sections.every(s => s.choice === pageChoice(s, first)) ? first : null;
     }
     style.value = section.choice ?? "";
-    status.value = section.choice === null ? "Multiple" : (section.choice + 1) + " / " + count;
+    status.value = section.choice === null ? "Multiple" : (choices.indexOf(section.choice) + 1) + " / " + choices.length;
     status.setAttribute("aria-label", section.name + ", " + (names[section.choice] ?? "Mixed"));
   }
 
@@ -211,7 +227,8 @@
     section.choice = choice;
     if (choice) section.container.dataset.study = String(choice);
     else delete section.container.dataset.study;
-    const folder = folders[choice - original.length];
+    const folder = folderFor(choice);
+    section.container.toggleAttribute("data-workshop", isWorkshop(choice));
     if (folder) section.container.dataset.collection = folder;
     else delete section.container.dataset.collection;
     for (const {element, files, slot, thumb} of section.artwork) {
@@ -226,8 +243,9 @@
   }
 
   function cycle(delta) {
-    const count = countFor(active);
-    choose(((active.choice ?? 0) + count + delta) % count);
+    const choices = choicesFor(active);
+    const index = choices.indexOf(active.choice ?? 0);
+    choose(choices[(index + choices.length + delta) % choices.length]);
   }
 
   function choose(choice) {
@@ -244,7 +262,7 @@
     const saved = JSON.parse(sessionStorage.getItem(storageKey));
     if (Array.isArray(saved)) sections.forEach((section, i) => {
       const choice = saved[i];
-      if (Number.isInteger(choice) && choice >= 0 && choice < countFor(section)) render(section, choice);
+      if (choicesFor(section).includes(choice)) render(section, choice);
     });
   } catch { /* Start with the original page when stored choices are unavailable. */ }
 
