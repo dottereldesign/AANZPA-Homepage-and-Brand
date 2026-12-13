@@ -133,13 +133,15 @@
     support: "Support", return: "Returning", roles: "Role swap", limits: "Boundaries",
     repair: "Apology", trust: "Trust"
   };
+  const metaphors = {between: "Between us", crossing: "Crossing", mirror: "Reflection"};
   const collections = layout === first
-    ? {...sharedCollections, ...illustrations, ...workshop}
+    ? {...sharedCollections, ...illustrations, ...workshop, ...metaphors}
     : sharedCollections;
   const names = [...original, ...Object.values(collections)];
   const folders = Object.keys(collections);
   const folderFor = choice => folders[choice - original.length];
   const isWorkshop = choice => Object.hasOwn(workshop, folderFor(choice));
+  const isMetaphor = choice => Object.hasOwn(metaphors, folderFor(choice));
   const storageKey = "aanzpa-images:" + location.pathname;
   const scriptRoot = new URL("studies/", document.currentScript.src);
   const sections = layout.map(([name, selector, slots]) => {
@@ -157,8 +159,7 @@
     return {name, container, artwork, choice: 0};
   });
 
-  // Keep saved IDs stable. The three illustration sets share one hero, while
-  // each workshop set has its own hero further down the list.
+  // Only the three companion illustration sets share the original Illustration hero.
   const hero = sections[1];
   const allChoices = names.map((_, i) => i);
   const heroChoices = allChoices.filter(i => !Object.hasOwn(illustrations, folderFor(i)));
@@ -207,11 +208,15 @@
     if (style.length !== choices.length + 1) {
       const photos = document.createElement("optgroup");
       photos.label = "Workshop photos";
+      const symbols = document.createElement("optgroup");
+      symbols.label = "Encounter metaphors";
       style.replaceChildren();
       for (const i of choices) {
-        (isWorkshop(i) ? photos : style).append(new Option(names[i], i));
+        const group = isMetaphor(i) ? symbols : isWorkshop(i) ? photos : style;
+        group.append(new Option(names[i], i));
       }
       if (photos.childElementCount) style.append(photos);
+      if (symbols.childElementCount) style.append(symbols);
       style.append(mixed);
     }
     if (section === page) {
@@ -229,6 +234,7 @@
     else delete section.container.dataset.study;
     const folder = folderFor(choice);
     section.container.toggleAttribute("data-workshop", isWorkshop(choice));
+    section.container.toggleAttribute("data-metaphor", isMetaphor(choice));
     if (folder) section.container.dataset.collection = folder;
     else delete section.container.dataset.collection;
     for (const {element, files, slot, thumb} of section.artwork) {
