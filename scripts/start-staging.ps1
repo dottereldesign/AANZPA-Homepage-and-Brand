@@ -25,7 +25,8 @@ function Get-PreviewState([int]$port) {
     try {
         $response = $request.GetResponse()
         $reader = New-Object IO.StreamReader($response.GetResponseStream())
-        if ($reader.ReadToEnd().Contains('<title>AANZPA | Notes</title>')) { return 'ready' }
+        if ($response.Headers['X-AANZPA-Preview'] -eq 'desktop-library' -and
+            $reader.ReadToEnd().Contains('<title>AANZPA | Notes</title>')) { return 'ready' }
     } catch [Net.WebException] {
         # The listener answered with an error or does not serve this site.
     } finally {
@@ -44,11 +45,13 @@ function Start-AanzpaPreview([int[]]$ports) {
     }
     if ($null -eq $available) { throw "No free staging port in the range $($ports[0]) to $($ports[-1])." }
 
-    $cli = 'node_modules/browser-sync/dist/bin.js'
-    if (-not (Test-Path (Join-Path $project $cli))) { throw "Run npm ci in $project to install the preview server." }
+    foreach ($module in @('browser-sync', 'sharp')) {
+        if (-not (Test-Path (Join-Path $project "node_modules/$module/package.json"))) {
+            throw "Run npm ci in $project to install the preview server."
+        }
+    }
     $server = Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList @(
-        $cli, 'start', '--server', '--files', '"*.html,assets/**/*"', '--host', '127.0.0.1',
-        '--listen', '127.0.0.1', '--port', $available, '--no-ui', '--no-open', '--no-notify'
+        'scripts/staging.cjs', $available
     ) -WorkingDirectory $project -WindowStyle Hidden -PassThru
     $deadline = (Get-Date).AddSeconds(25)
     do {

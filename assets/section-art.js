@@ -156,7 +156,7 @@
         artwork.push({element, files, slot, thumb});
       });
     }
-    return {name, container, artwork, choice: 0};
+    return {name, container, artwork, choice: 0, images: [], target: 0};
   });
 
   // Only the three companion illustration sets share the original Illustration hero.
@@ -194,6 +194,9 @@
   for (const section of sections) select.add(new Option(section.name));
   const page = {name: "Whole page"};
   select.add(new Option(page.name));
+  const custom = new Option("Desktop", "desktop");
+  custom.disabled = true;
+  custom.hidden = true;
   const mixed = new Option("Mixed", "");
   mixed.disabled = true;
   mixed.hidden = true;
@@ -201,11 +204,18 @@
 
   let active = hero;
   let scrollPosition = scrollY;
+  let library = [];
+  function currentImage(section) {
+    if (section !== page) return section.images[section.target];
+    const first = sections[0].images[0];
+    return sections.every(s => s.images[0] === first) ? first : null;
+  }
+
   function activate(section) {
     active = section;
     select.value = section.name;
     const choices = choicesFor(section);
-    if (style.length !== choices.length + 1) {
+    if (style.length !== choices.length + 2) {
       const photos = document.createElement("optgroup");
       photos.label = "Workshop photos";
       const symbols = document.createElement("optgroup");
@@ -217,28 +227,41 @@
       }
       if (photos.childElementCount) style.append(photos);
       if (symbols.childElementCount) style.append(symbols);
-      style.append(mixed);
+      style.append(custom, mixed);
     }
     if (section === page) {
       const first = sections[0].choice;
-      page.choice = sections.every(s => s.choice === pageChoice(s, first)) ? first : null;
+      page.choice = sections.every(s => !s.images.some(Boolean) && s.choice === pageChoice(s, first)) ? first : null;
+    }
+    const image = currentImage(section);
+    style.title = image ? image.file : "";
+    if (image) {
+      style.value = "desktop";
+      status.value = (library.indexOf(image) + 1) + " / " + library.length;
+      status.setAttribute("aria-label", section.name + ", " + image.label);
+      return;
     }
     style.value = section.choice ?? "";
     status.value = section.choice === null ? "Multiple" : (choices.indexOf(section.choice) + 1) + " / " + choices.length;
     status.setAttribute("aria-label", section.name + ", " + (names[section.choice] ?? "Mixed"));
   }
 
-  function render(section, choice) {
-    section.choice = choice;
-    if (choice) section.container.dataset.study = String(choice);
+  function render(section) {
+    // Multi-image layouts need a base style while individual frames are replaced.
+    const choice = section.choice || (section.images.some(Boolean) ? 1 : 0);
+    const main = section.images[0];
+    if (choice) section.container.dataset.study = main ? "desktop" : String(choice);
     else delete section.container.dataset.study;
     const folder = folderFor(choice);
-    section.container.toggleAttribute("data-workshop", isWorkshop(choice));
-    section.container.toggleAttribute("data-metaphor", isMetaphor(choice));
-    if (folder) section.container.dataset.collection = folder;
+    section.container.toggleAttribute("data-workshop", !main && isWorkshop(choice));
+    section.container.toggleAttribute("data-metaphor", !main && isMetaphor(choice));
+    if (folder && !main) section.container.dataset.collection = folder;
     else delete section.container.dataset.collection;
-    for (const {element, files, slot, thumb} of section.artwork) {
-      if (choice) {
+    for (const [index, {element, files, slot, thumb}] of section.artwork.entries()) {
+      const image = section.images[index];
+      if (image) {
+        element.style.setProperty("--artwork", 'url("' + (thumb ? image.thumb : image.url) + '")');
+      } else if (choice) {
         const path = folder ? folder + "/" + (thumb ? "small/" : "") + slot : files[choice - 1];
         const url = new URL(path + ".webp", scriptRoot);
         element.style.setProperty("--artwork", 'url("' + url.href + '")');
@@ -249,18 +272,52 @@
   }
 
   function cycle(delta) {
+    const image = currentImage(active);
+    if (image) {
+      const index = (library.indexOf(image) + library.length + delta) % library.length;
+      chooseImage(active, active.target ?? 0, library[index]);
+      return;
+    }
     const choices = choicesFor(active);
     const index = choices.indexOf(active.choice ?? 0);
     choose(choices[(index + choices.length + delta) % choices.length]);
   }
 
   function choose(choice) {
-    if (active === page) sections.forEach(section => render(section, pageChoice(section, choice)));
-    else render(active, choice);
+    for (const section of active === page ? sections : [active]) {
+      section.images = [];
+      section.target = 0;
+      section.choice = pageChoice(section, choice);
+      render(section);
+    }
+    save();
+  }
+
+  function chooseImage(scope, target, image) {
+    for (const section of scope === page ? sections : [scope]) {
+      section.images[target] = image;
+      section.target = image ? target : Math.max(0, section.images.findIndex(Boolean));
+      render(section);
+    }
+    if (scope !== page) {
+      const frame = scope.artwork[target].element;
+      const rect = frame.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= innerHeight || rect.left < 0 || rect.right > innerWidth) {
+        frame.scrollIntoView({block: "nearest", inline: "center", behavior: "instant"});
+      }
+    }
+    save();
+  }
+
+  function save() {
     activate(active);
     scrollPosition = scrollY;
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(sections.map(section => section.choice)));
+      if (library.length) {
+        const frames = sections.map(s => ({target: s.target, files: s.images.map(image => image?.file)}));
+        sessionStorage.setItem(storageKey + ":desktop", JSON.stringify(frames));
+      }
     } catch { /* The controls still work if browser storage is disabled. */ }
   }
 
@@ -268,9 +325,32 @@
     const saved = JSON.parse(sessionStorage.getItem(storageKey));
     if (Array.isArray(saved)) sections.forEach((section, i) => {
       const choice = saved[i];
-      if (choicesFor(section).includes(choice)) render(section, choice);
+      if (choicesFor(section).includes(choice)) {
+        section.choice = choice;
+        render(section);
+      }
     });
   } catch { /* Start with the original page when stored choices are unavailable. */ }
+
+  // The desktop catalogue is optional and is never requested on a hosted site.
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+    import("./hero-library.js").then(async ({loadImages, mountLibrary}) => {
+      library = await loadImages();
+      if (!library.length) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey + ":desktop"));
+        sections.forEach((section, i) => {
+          const entry = saved?.[i];
+          if (!entry || !Array.isArray(entry.files)) return;
+          section.images = section.artwork.map((_, j) => library.find(item => item.file === entry.files[j]));
+          section.target = section.images[entry.target] ? entry.target : Math.max(0, section.images.findIndex(Boolean));
+          render(section);
+        });
+      } catch { /* Desktop images can still be chosen without storage. */ }
+      mountLibrary(toolbar, library, () => active, currentImage, chooseImage);
+      activate(active);
+    }).catch(error => console.warn("Desktop images unavailable", error));
+  }
 
   previous.addEventListener("click", () => cycle(-1));
   next.addEventListener("click", () => cycle(1));
@@ -311,6 +391,7 @@
     if (selected) activate(selected);
   });
   document.addEventListener("keydown", event => {
+    if (event.target.closest(".hero-library")) return;
     if (event.key === "Tab") railClicked = false;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
