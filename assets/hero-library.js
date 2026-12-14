@@ -91,6 +91,7 @@ export function mountLibrary(toolbar, images, getSection, currentImage, apply) {
     const count = images.filter(image => image.folder === group).length;
     folder.add(new Option(name + " (" + count + ")", group));
   }
+  folder.hidden = folder.options.length <= 2;
   const reset = dialog.querySelector(".library-reset");
   const status = dialog.querySelector('[role="status"]');
   const empty = dialog.querySelector(".library-empty");

@@ -277,9 +277,12 @@
   }
 
   function cycle(delta) {
-    const image = currentImage(active);
-    if (image) {
-      const index = (library.indexOf(image) + library.length + delta) % library.length;
+    // On staging, browse the curated folder from the first arrow press.
+    // The style dropdown still offers the original sets and animations.
+    if (library.length) {
+      const image = currentImage(active);
+      const start = image ? library.indexOf(image) : (delta > 0 ? -1 : 0);
+      const index = (start + library.length + delta) % library.length;
       chooseImage(active, active.target ?? 0, library[index]);
       return;
     }
@@ -358,6 +361,8 @@
         });
       } catch { /* Desktop images can still be chosen without storage. */ }
       mountLibrary(toolbar, library, () => active, currentImage, chooseImage);
+      previous.title = "Previous photo or illustration (←)";
+      next.title = "Next photo or illustration (→)";
       activate(active);
     }).catch(error => console.warn("Desktop images unavailable", error));
   }
