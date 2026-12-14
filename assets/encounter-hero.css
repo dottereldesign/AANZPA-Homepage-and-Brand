@@ -1,0 +1,41 @@
+.encounter-scene { display: none }
+.concept .v1-hero[data-study="2"] .backdrop {
+  overflow: hidden;
+  background: var(--stage);
+}
+.v1-hero[data-study="2"] .encounter-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #2b0325;
+}
+.v1-hero[data-study="2"] .backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 43% 60% at 50% 30%, #05040caa, transparent),
+    linear-gradient(transparent min(43vw,57%), var(--stage) min(66vw,100%));
+}
+@media (max-width: 760px) {
+  .v1-hero[data-study="2"] .backdrop::after {
+    background: linear-gradient(transparent 30vw, var(--stage) 59vw);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .encounter-scene { --draw: 1050ms; --wait: 1500ms }
+  /* Hold the first frame until the deferred navigation starts its own timeline. */
+  .site-header:not(.mast-intro) + main .encounter-scene { display: none }
+  .arch-stroke {
+    stroke-dasharray: 1 1;
+    animation: trace-encounter var(--draw) cubic-bezier(.46,.05,.28,1) var(--wait) backwards;
+  }
+  .profile-left { --entry: -27% }
+  .profile-right { --entry: 27% }
+  .encounter-scene:not(.arch-complete) :is(.profile-left, .profile-right) { visibility: hidden }
+  .arch-complete :is(.profile-left, .profile-right) {
+    animation: meet-in-centre 1080ms cubic-bezier(.2,.72,.17,1) backwards;
+  }
+}
+@keyframes trace-encounter { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes meet-in-centre { from { transform: translateX(var(--entry)) } to { transform: translateX(0) } }

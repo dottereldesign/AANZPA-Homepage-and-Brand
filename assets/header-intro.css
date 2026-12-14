@@ -1,0 +1,56 @@
+.mast-logo .mast-rings {
+  width: 1.28em;
+  height: auto;
+  overflow: visible;
+  flex: none;
+}
+.mast-upper { --start: 42px; --end: 26px }
+.mast-lower { --start: 264px; --end: 280px }
+.mast-rings > g { transform: translate(280px, var(--end)) }
+.mast-rings circle { stroke: white; stroke-width: 40; stroke-dasharray: 50 100 }
+.mast-rings mask path { stroke-width: 72 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mast-intro { --ring-time: 1500ms }
+  .mast-rings > g { animation: mast-meet var(--ring-time) cubic-bezier(.45,0,.25,1) both }
+  .mast-rings circle { animation: mast-open var(--ring-time) ease-in-out both }
+  .mast-rings mask path { animation: mast-cut var(--ring-time) both }
+  .mast-intro .mast-logo > span {
+    display: block;
+    overflow: hidden;
+    padding: .08em;
+    margin: -.08em;
+  }
+  .mast-intro .mast-logo > span > span {
+    display: block;
+    animation: mast-name-in 900ms cubic-bezier(.22,.7,.18,1) 120ms backwards;
+  }
+  .mast-intro .nav-toggle,
+  .mast-intro nav > a,
+  .mast-intro nav > details > summary {
+    animation: mast-item-in 480ms cubic-bezier(.22,.7,.18,1) var(--arrival, 250ms) backwards;
+  }
+  .mast-intro :is(.nav-toggle, nav > a, summary):focus-visible { animation: none }
+}
+@keyframes mast-meet {
+  0%, 16% { transform: translate(280px, var(--start)) scale(.25) }
+  46% { transform: translate(280px, var(--start)) scale(.39) }
+  83%, 100% { transform: translate(280px, var(--end)) }
+}
+@keyframes mast-open {
+  0%, 16% { stroke-dasharray: 100 100 }
+  46%, 100% { stroke-dasharray: 50 100 }
+}
+@keyframes mast-cut {
+  0% { stroke-width: 0; animation-timing-function: step-end }
+  83% { stroke-width: 40; animation-timing-function: cubic-bezier(.18,.65,.35,1) }
+  100% { stroke-width: 72 }
+}
+@keyframes mast-name-in {
+  from { transform: translateY(-115%); clip-path: inset(0 0 100%) }
+  to { transform: translateY(0); clip-path: inset(0) }
+}
+@keyframes mast-item-in {
+  from { opacity: 0; transform: translateY(-9px) }
+  to { opacity: 1; transform: translateY(0) }
+}

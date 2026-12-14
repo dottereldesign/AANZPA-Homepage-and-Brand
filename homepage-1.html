@@ -8,17 +8,50 @@
   <link rel="stylesheet" href="assets/homepage-footers.css">
   <link rel="stylesheet" href="assets/homepage-headers.css">
   <script src="assets/homepage-headers.js" defer></script>
+  <link rel="stylesheet" href="assets/header-intro.css">
+  <script src="assets/header-intro.js" defer></script>
   <link rel="stylesheet" href="assets/homepage-layouts.css">
   <link rel="stylesheet" href="assets/page-switcher.css">
   <script src="assets/page-switcher.js" defer></script>
   <link rel="stylesheet" href="assets/section-art.css">
+  <link rel="stylesheet" href="assets/encounter-hero.css">
   <script src="assets/section-art.js" defer></script>
 </head>
 <body class="wordmark">
   <header class="site-header"></header>
   <main class="concept concept-1">
-   <section class="v1-hero hero">
+   <section class="v1-hero hero" data-study="2">
     <div aria-hidden="true" class="photo backdrop">
+     <svg class="encounter-scene" viewBox="0 0 1536 1024" width="1536" height="1024" focusable="false">
+      <defs>
+       <!-- Keep the original print texture in all three moving pieces. -->
+       <image id="encounter-print" href="assets/studies/threshold.webp" width="1536" height="1024"/>
+       <clipPath id="left-profile">
+        <path d="M0 0H270L293 49Q343 138 298 177Q279 194 305 227L334 266
+          C368 323 423 366 399 410S323 424 320 447Q315 470 322 512Q320 533 296 541
+          Q316 568 303 589Q280 615 297 639C328 715 282 759 234 754
+          C123 751 100 795 64 869Q23 962 5 1024H0Z"/>
+       </clipPath>
+       <clipPath id="right-profile">
+        <path d="M1536 0H1260Q1248 106 1315 183L1321 234Q1322 253 1303 270L1260 302
+          C1203 356 1138 378 1146 418C1148 457 1182 462 1206 480
+          Q1208 503 1183 542Q1184 569 1201 582Q1171 600 1180 627
+          Q1196 662 1177 686C1135 737 1144 808 1217 818
+          C1355 836 1430 830 1486 1024H1536Z"/>
+       </clipPath>
+       <clipPath id="arch-ends">
+        <path d="M280 190L360 302H1190L1224 329L1330 250V0H340Z"/>
+       </clipPath>
+       <mask id="arch-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="360">
+        <path class="arch-stroke" pathLength="1" stroke="white" fill="none" stroke-width="86"
+          d="M280 283C370 191 460 128 540 95S705 41 790 41C871 41 950 54 1020 88
+             C1090 122 1149 155 1200 201.5C1240 237 1280 277 1330 345"/>
+       </mask>
+      </defs>
+      <g clip-path="url(#arch-ends)" mask="url(#arch-reveal)"><use href="#encounter-print"/></g>
+      <g class="profile-left"><g clip-path="url(#left-profile)"><use href="#encounter-print"/></g></g>
+      <g class="profile-right"><g clip-path="url(#right-profile)"><use href="#encounter-print"/></g></g>
+     </svg>
     </div>
     <div class="hero-type">
      <p class="kicker">
