@@ -42,7 +42,7 @@
     animation: logo-land var(--landing);
   }
   .logo-opening .hero-symbol.landing.glowing {
-    animation: logo-land var(--landing), glow-out var(--landing);
+    animation: logo-land var(--landing), glow-pulse 500ms ease-in-out var(--ring-time);
   }
   .logo-opening .encounter-scene > g,
   .logo-opening .arch-stroke { display: none }
@@ -71,9 +71,9 @@
     will-change: transform;
   }
 }
-@keyframes glow-out {
-  from { filter: drop-shadow(0 0 1.6px #e3eeff8c) drop-shadow(0 0 7px #94bbff78) }
-  to { filter: none }
+@keyframes glow-pulse {
+  0%, 100% { filter: none }
+  26% { filter: drop-shadow(0 0 1.6px #e3eeff8c) drop-shadow(0 0 7px #94bbff78) }
 }
 @keyframes logo-land {
   from { transform: translateY(var(--opening-y)) scale(var(--opening-scale)) }
