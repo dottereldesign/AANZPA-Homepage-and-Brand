@@ -5,7 +5,8 @@
     ["index.html", "Homepage"],
     ["homepage-1.html", "Homepage #1"],
     ["homepage-2.html", "Homepage #2"],
-    ["homepage-3.html", "Homepage #3"]
+    ["homepage-3.html", "Homepage #3"],
+    ["copywrite.html", "Copywrite"]
   ];
   const current = location.pathname.split("/").pop() || "index.html";
   const switcher = document.createElement("div");

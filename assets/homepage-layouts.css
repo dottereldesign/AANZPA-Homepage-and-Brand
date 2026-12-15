@@ -27,6 +27,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .v1-hero .backdrop {background:linear-gradient(140deg,#b02d31,#92232b 70%,#7e2129)}
 .v1-hero .hero-type>p {margin-inline:auto}
 .v1-hero .kicker {max-width:44ch}
+.v1-hero .hero-symbol {display:block;width:clamp(156px,22vw,360px);height:auto;margin-inline:auto;filter:brightness(0) invert(1)}
 .agenda {text-align:left;color:#262522;background:var(--paper);border-radius:18px;padding:clamp(18px,2vw,30px);width:min(100%,480px)}
 .agenda-title,.agenda li,.calendar li {display:flex;align-items:baseline;gap:16px}
 .agenda-title {justify-content:space-between;margin-bottom:14px}
