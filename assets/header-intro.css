@@ -51,25 +51,3 @@
   from { opacity: 0; transform: translateY(-9px) }
   to { opacity: 1; transform: translateY(0) }
 }
-.logo-speed:not([hidden]) {
-  position: fixed; z-index: 98; right: 116px; bottom: 8px;
-  display: flex; background: #202638; color: white; border-radius: 8px;
-  box-shadow: 0 4px 18px #10172336, inset 0 0 0 1px #ffffff38;
-}
-.logo-speed button {
-  display: grid; place-items: center; align-content: center; gap: 2px;
-  background: transparent; border: none; color: inherit; border-radius: 8px;
-  cursor: pointer; font: 530 13px/1.2 Inter,sans-serif; padding: 0; width: 44px; height: 44px;
-}
-.logo-speed button:nth-child(2) { width: 88px }
-.logo-speed button:hover { background: #ffffff18 }
-.logo-speed button:focus-visible { outline: 2px solid white; outline-offset: -3px }
-.logo-speed output { color: #cad2e8; font-size: 11px; font-variant-numeric: tabular-nums }
-.logo-speed svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
-body:has(.page-switcher.is-open) .logo-speed { visibility: hidden }
-@media (max-width: 820px) {
-  .logo-speed:not([hidden]) { right: 8px; bottom: 60px }
-}
-@media (max-width: 438px) {
-  .logo-speed:not([hidden]) { right: auto; left: 8px; bottom: 105px }
-}
