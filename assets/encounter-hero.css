@@ -38,7 +38,11 @@
   .logo-opening .agenda { visibility: hidden }
   .logo-opening .hero-symbol.landing {
     transform-origin: center;
-    animation: logo-land 800ms cubic-bezier(.65,0,.16,1) calc(var(--ring-time) - 240ms) backwards;
+    --landing: 800ms cubic-bezier(.65,0,.16,1) calc(var(--ring-time) - 240ms) backwards;
+    animation: logo-land var(--landing);
+  }
+  .logo-opening .hero-symbol.landing.glowing {
+    animation: logo-land var(--landing), glow-out var(--landing);
   }
   .logo-opening .encounter-scene > g,
   .logo-opening .arch-stroke { display: none }
@@ -62,9 +66,14 @@
     animation: meet-in-centre 850ms cubic-bezier(.38,.05,.24,1) backwards;
   }
   .logo-opening .v1-hero[data-study="2"] .portrait {
-    animation-play-state: paused;
+    animation: none;
+    transform: translate3d(var(--entry), 0, 0);
     will-change: transform;
   }
+}
+@keyframes glow-out {
+  from { filter: drop-shadow(0 0 1.6px #e3eeff8c) drop-shadow(0 0 7px #94bbff78) }
+  to { filter: none }
 }
 @keyframes logo-land {
   from { transform: translateY(var(--opening-y)) scale(var(--opening-scale)) }
@@ -78,4 +87,24 @@
 @keyframes meet-in-centre {
   from { transform: translate3d(var(--entry), 0, 0) }
   to { transform: translate3d(0, 0, 0) }
+}
+.glow-switch:not([hidden]) {
+  position: fixed; z-index: 98; right: 116px; bottom: 8px;
+  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px;
+  background: #202638; color: white; border-radius: 8px; border: 0;
+  box-shadow: 0 4px 18px #10172336, inset 0 0 0 1px #ffffff38;
+  cursor: pointer; font: 530 14px/1 Inter,sans-serif;
+}
+.glow-switch span { width: 32px; height: 18px; border-radius: 12px; background: #697186; padding: 3px }
+.glow-switch span::before {
+  content: ""; display: block; width: 12px; height: 12px; border-radius: 50%;
+  background: white; transition: transform .18s ease;
+}
+.glow-switch[aria-checked="true"] span { background: #acccff }
+.glow-switch[aria-checked="true"] span::before { background: #202638; transform: translateX(14px) }
+.glow-switch:hover { background: #30394f }
+.glow-switch:focus-visible { outline: 2px solid white; outline-offset: -4px }
+body:has(.page-switcher.is-open) .glow-switch { visibility: hidden }
+@media (max-width: 760px) {
+  .glow-switch:not([hidden]) { right: 8px; bottom: 60px; padding: 0 11px }
 }

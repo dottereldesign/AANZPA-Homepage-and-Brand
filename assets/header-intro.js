@@ -37,9 +37,13 @@
     const root = document.documentElement;
     const symbol = document.querySelector(".v1-hero .hero-symbol");
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const toggle = document.querySelector(".glow-switch");
+    let glow = true;
+    let arrivalTimer;
     const mergeHold = 10;
     let gapOffset = -100;
     try {
+      glow = localStorage.getItem("aanzpa-logo-glow") !== "off";
       const gap = Number.parseInt(localStorage.getItem("aanzpa-gap-offset"), 10);
       if (Math.abs(gap) <= 300 && gap % 50 === 0) gapOffset = gap;
     } catch { /* Use the default timings when storage is unavailable. */ }
@@ -73,10 +77,13 @@
       root.classList.remove("logo-opening");
       if (!skip) {
         root.classList.add("hero-arrival");
-        setTimeout(() => root.classList.remove("hero-arrival"), 3500);
+        arrivalTimer = setTimeout(() => root.classList.remove("hero-arrival"), 3500);
       }
     }
     function play() {
+      clearTimeout(arrivalTimer);
+      root.classList.remove("hero-arrival", "logo-opening");
+      symbol.classList.toggle("glowing", glow);
       const box = symbol.getBoundingClientRect();
       const top = header.getBoundingClientRect().bottom;
       const card = document.querySelector(".agenda").getBoundingClientRect();
@@ -92,12 +99,26 @@
     symbol.addEventListener("animationend", event => {
       if (event.animationName === "logo-land") reveal();
     });
-    const skip = () => reveal(true);
-    for (const type of ["keydown", "pointerdown", "scroll", "orientationchange"]) {
-      window.addEventListener(type, skip, {once: true, passive: true});
+    function syncSwitch() {
+      toggle.hidden = !motion.matches || scrollY > 1;
+      toggle.setAttribute("aria-checked", String(glow));
+      if (toggle.hidden) reveal(true);
     }
-    motion.addEventListener("change", skip, {once: true});
-    if (!motion.matches || scrollY > 1) skip();
+    toggle.addEventListener("click", () => {
+      glow = !glow;
+      try { localStorage.setItem("aanzpa-logo-glow", glow ? "on" : "off"); } catch {}
+      syncSwitch();
+      play();
+    });
+    for (const type of ["keydown", "pointerdown"]) {
+      window.addEventListener(type, event => {
+        if (!toggle.contains(event.target)) reveal(true);
+      });
+    }
+    window.addEventListener("scroll", syncSwitch, {passive: true});
+    window.addEventListener("orientationchange", () => reveal(true));
+    motion.addEventListener("change", syncSwitch);
+    syncSwitch();
     if (root.classList.contains("logo-opening")) {
       header.classList.add("mast-intro");
       play();
