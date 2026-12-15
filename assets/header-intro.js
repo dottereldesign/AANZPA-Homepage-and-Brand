@@ -39,7 +39,7 @@
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const picker = document.querySelector(".logo-speed");
     const readout = picker.querySelector("output");
-    const key = "aanzpa-merge-delay";
+    const key = "aanzpa-gap-delay";
     let delay = 0;
     try {
       const saved = Number(localStorage.getItem(key));
@@ -51,23 +51,15 @@
       readout.textContent = (delay > 0 ? "+" : "") + delay + " ms";
     }
 
-    // Keep the final cuts at 83%. Match scale velocity on either side of
-    // the handoff unless a deliberate hold has been selected.
-    function timeMerge() {
-      for (const group of symbol.querySelectorAll(":scope > g")) {
-        const animation = group.getAnimations().find(a => a.animationName === "mast-meet");
-        if (!animation) continue;
-        const [start, grow, close, finish, end] = animation.effect.getKeyframes();
-        const shift = delay / animation.effect.getTiming().duration;
-        const join = close.offset + Math.min(shift, 0);
-        const depart = close.offset + shift;
-        const slope = 1.6 * .14 * (finish.offset - depart) / (.61 * (join - grow.offset));
-        grow.easing = delay > 0 ? "ease-in-out" : "cubic-bezier(.45,0,.75,.6)";
-        const frames = [start, grow];
-        if (delay > 0) frames.push(close);
-        frames.push({...close, offset: depart,
-          easing: "cubic-bezier(.35," + (delay > 0 ? 0 : .35 * slope) + ",.25,1)"}, finish, end);
-        animation.effect.setKeyframes(frames);
+    // Both crossing masks share the merge finish as their zero point.
+    // Only the start moves, so the final mark still settles at 2.6 seconds.
+    function timeGaps() {
+      for (const path of symbol.querySelectorAll("mask path")) {
+        const cut = path.getAnimations().find(a => a.animationName === "mast-cut");
+        if (!cut) continue;
+        const frames = cut.effect.getKeyframes();
+        frames[1].offset += delay / cut.effect.getTiming().duration;
+        cut.effect.setKeyframes(frames);
       }
     }
     function reveal(skip = false) {
@@ -91,7 +83,7 @@
       symbol.style.setProperty("--opening-y", (top + height / 2 - box.top - box.height / 2) + "px");
       symbol.classList.add("landing");
       root.classList.add("logo-opening");
-      timeMerge();
+      timeGaps();
     }
     function change(delta) {
       delay = Math.max(-300, Math.min(300, delay + delta * 50));

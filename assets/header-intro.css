@@ -29,8 +29,9 @@
 }
 @keyframes mast-fade-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes mast-meet {
-  0%, 16% { transform: translate(280px, var(--start)) scale(.25) }
-  46% { transform: translate(280px, var(--start)) scale(.39) }
+  0%, 16% { transform: translate(280px, var(--start)) scale(.25); animation-timing-function: cubic-bezier(.45,0,.75,.6) }
+  /* Match the incoming scale velocity so there is no stop at the half circles. */
+  46% { transform: translate(280px, var(--start)) scale(.39); animation-timing-function: cubic-bezier(.35,0.158513661,.25,1) }
   83%, 100% { transform: translate(280px, var(--end)) }
 }
 @keyframes mast-open {
