@@ -39,16 +39,33 @@
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const picker = document.querySelector(".logo-speed");
     const readout = picker.querySelector("output");
-    const key = "aanzpa-gap-offset";
-    let delay = -100;
+    const key = "aanzpa-half-ring-hold";
+    let delay = 0;
+    let gapOffset = -100;
     try {
       const saved = Number.parseInt(localStorage.getItem(key), 10);
-      if (Math.abs(saved) <= 300 && saved % 50 === 0) delay = saved;
-    } catch { /* Keep the 100 ms overlap when storage is unavailable. */ }
+      if (saved >= 0 && saved <= 300 && saved % 10 === 0) delay = saved;
+      const gap = Number.parseInt(localStorage.getItem("aanzpa-gap-offset"), 10);
+      if (Math.abs(gap) <= 300 && gap % 50 === 0) gapOffset = gap;
+    } catch { /* Use the default timings when storage is unavailable. */ }
 
     let arrivalTimer;
     function update() {
       readout.textContent = (delay > 0 ? "+" : "") + delay + " ms";
+    }
+
+    // Hold both half rings at the 46% pose without shifting the final merge.
+    function timeMerge() {
+      if (!delay) return;
+      for (const group of symbol.querySelectorAll(":scope > g")) {
+        const meet = group.getAnimations().find(a => a.animationName === "mast-meet");
+        if (!meet) continue;
+        const frames = meet.effect.getKeyframes();
+        const pose = frames[2];
+        const offset = pose.offset + delay / meet.effect.getTiming().duration;
+        frames.splice(3, 0, {...pose, offset});
+        meet.effect.setKeyframes(frames);
+      }
     }
 
     // Both crossing masks share the merge finish as their zero point.
@@ -58,7 +75,7 @@
         const cut = path.getAnimations().find(a => a.animationName === "mast-cut");
         if (!cut) continue;
         const frames = cut.effect.getKeyframes();
-        frames[1].offset += delay / cut.effect.getTiming().duration;
+        frames[1].offset += gapOffset / cut.effect.getTiming().duration;
         cut.effect.setKeyframes(frames);
       }
     }
@@ -83,10 +100,11 @@
       symbol.style.setProperty("--opening-y", (top + height / 2 - box.top - box.height / 2) + "px");
       symbol.classList.add("landing");
       root.classList.add("logo-opening");
+      timeMerge();
       timeGaps();
     }
     function change(delta) {
-      delay = Math.max(-300, Math.min(300, delay + delta * 50));
+      delay = Math.max(0, Math.min(300, delay + delta * 10));
       update();
       try { localStorage.setItem(key, delay); } catch { /* Session only. */ }
       play();
