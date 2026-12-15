@@ -8,7 +8,7 @@
     if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       document.documentElement.classList.add("logo-opening");
       // Leave the page usable even if the intro script fails to load.
-      setTimeout(() => document.documentElement.classList.remove("logo-opening"), 5000);
+      setTimeout(() => document.documentElement.classList.remove("logo-opening"), 10000);
     }
   </script>
   <link rel="stylesheet" href="assets/inter.css">

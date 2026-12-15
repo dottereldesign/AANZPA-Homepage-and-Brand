@@ -5,7 +5,7 @@
 .mast-rings mask path { stroke-width: 72 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mast-rings { --ring-time: 1500ms }
+  .mast-rings { --ring-time: 4.4s }
   .logo-opening .mast-rings > g { animation: mast-meet var(--ring-time) cubic-bezier(.45,0,.25,1) both }
   .logo-opening .mast-rings circle { animation: mast-open var(--ring-time) ease-in-out both }
   .logo-opening .mast-rings mask path { animation: mast-cut var(--ring-time) both }
