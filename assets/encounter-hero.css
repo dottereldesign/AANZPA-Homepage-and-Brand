@@ -1,4 +1,14 @@
-.encounter-scene { display: none }
+.encounter-scene, .portrait { display: none }
+/* Each face and its clipping path travel as a single composited layer. */
+.v1-hero[data-study="2"] .portrait {
+  display: block;
+  position: absolute;
+  top: 0;
+  width: 31.25%;
+  height: auto;
+}
+.profile-left { left: 0; --entry: -86% }
+.profile-right { right: 0; --entry: 86% }
 .concept .v1-hero[data-study="2"] .backdrop {
   overflow: hidden;
   background: var(--stage);
@@ -48,10 +58,12 @@
     stroke-dasharray: 1 1;
     animation: trace-encounter 850ms cubic-bezier(.46,.05,.28,1) var(--arch-start, 850ms) backwards;
   }
-  .profile-left { --entry: -27% }
-  .profile-right { --entry: 27% }
-  .profile-left, .profile-right {
-    animation: meet-in-centre 850ms cubic-bezier(.2,.72,.17,1) backwards;
+  .v1-hero[data-study="2"] .portrait {
+    animation: meet-in-centre 850ms cubic-bezier(.38,.05,.24,1) backwards;
+  }
+  .logo-opening .v1-hero[data-study="2"] .portrait {
+    animation-play-state: paused;
+    will-change: transform;
   }
 }
 @keyframes logo-land {
@@ -63,4 +75,7 @@
   to { opacity: 1; transform: translateY(0) }
 }
 @keyframes trace-encounter { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
-@keyframes meet-in-centre { from { transform: translateX(var(--entry)) } to { transform: translateX(0) } }
+@keyframes meet-in-centre {
+  from { transform: translate3d(var(--entry), 0, 0) }
+  to { transform: translate3d(0, 0, 0) }
+}
