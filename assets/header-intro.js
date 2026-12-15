@@ -45,7 +45,7 @@
     let gapOffset = -100;
     try {
       const saved = Number.parseInt(localStorage.getItem(key), 10);
-      if (Math.abs(saved) <= 400 && saved % 10 === 0) delay = saved;
+      if (saved % 10 === 0) delay = Math.max(-300, Math.min(0, saved));
       const gap = Number.parseInt(localStorage.getItem("aanzpa-gap-offset"), 10);
       if (Math.abs(gap) <= 300 && gap % 50 === 0) gapOffset = gap;
     } catch { /* Use the default timings when storage is unavailable. */ }
@@ -105,7 +105,7 @@
       timeGaps();
     }
     function change(delta) {
-      delay = Math.max(-400, Math.min(400, delay + delta * 10));
+      delay = Math.max(-300, Math.min(0, delay + delta * 10));
       update();
       try { localStorage.setItem(key, delay); } catch { /* Session only. */ }
       play();
