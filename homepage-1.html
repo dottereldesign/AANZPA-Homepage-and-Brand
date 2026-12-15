@@ -8,7 +8,7 @@
     if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       document.documentElement.classList.add("logo-opening");
       // Leave the page usable even if the intro script fails to load.
-      setTimeout(() => document.documentElement.classList.remove("logo-opening"), 10000);
+      window.logoFallback = setTimeout(() => document.documentElement.classList.remove("logo-opening"), 10000);
     }
   </script>
   <link rel="stylesheet" href="assets/inter.css">
@@ -26,6 +26,11 @@
 </head>
 <body class="wordmark">
   <header class="site-header"></header>
+  <aside class="logo-speed" aria-label="Logo animation speed" hidden>
+    <button type="button" aria-label="Slower logo" title="Slower"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
+    <button type="button" aria-label="Replay logo" title="Replay logo">Logo speed<output aria-live="polite"></output></button>
+    <button type="button" aria-label="Faster logo" title="Faster"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+  </aside>
   <main class="concept concept-1">
    <section class="v1-hero hero" data-study="2">
     <div aria-hidden="true" class="photo backdrop">
