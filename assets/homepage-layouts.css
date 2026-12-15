@@ -36,7 +36,8 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 }
 .agenda {position:relative;text-align:left;color:#262522;background:var(--paper);border-radius:18px;padding:clamp(18px,2vw,30px);width:min(100%,480px);box-shadow:0 14px 42px #2812231a}
 /* Keep the colour break at the card midpoint as the event list expands. */
-.agenda::after {content:"";position:absolute;z-index:-1;top:50%;bottom:-1px;left:50%;width:100vw;transform:translateX(-50%);background:var(--paper)}
+.agenda-wrap {position:relative;width:min(100%,480px)}
+.agenda-wrap::before {content:"";position:absolute;z-index:-1;top:50%;bottom:-1px;left:50%;width:100vw;transform:translateX(-50%);background:var(--paper)}
 .agenda-title,.agenda li,.calendar li {display:flex;align-items:baseline;gap:16px}
 .agenda-title {justify-content:space-between;margin-bottom:14px}
 .agenda-title h2 {font-size:24px}

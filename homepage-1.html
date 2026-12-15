@@ -4,18 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homepage #1 | AANZPA</title>
+  <script>
+    if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("logo-opening");
+      // Leave the page usable even if the intro script fails to load.
+      setTimeout(() => document.documentElement.classList.remove("logo-opening"), 5000);
+    }
+  </script>
   <link rel="stylesheet" href="assets/inter.css">
   <link rel="stylesheet" href="assets/homepage-footers.css">
   <link rel="stylesheet" href="assets/homepage-headers.css">
   <script src="assets/homepage-headers.js" defer></script>
   <link rel="stylesheet" href="assets/header-intro.css">
-  <script src="assets/header-intro.js" defer></script>
   <link rel="stylesheet" href="assets/homepage-layouts.css">
   <link rel="stylesheet" href="assets/page-switcher.css">
   <script src="assets/page-switcher.js" defer></script>
   <link rel="stylesheet" href="assets/section-art.css">
   <link rel="stylesheet" href="assets/encounter-hero.css">
   <script src="assets/section-art.js" defer></script>
+  <script src="assets/header-intro.js" defer></script>
 </head>
 <body class="wordmark">
   <header class="site-header"></header>
@@ -69,6 +76,7 @@
       </span>
      </a>
     </div>
+    <div class="agenda-wrap">
     <section class="agenda">
      <div class="agenda-title">
       <h2>
@@ -225,6 +233,7 @@
       </a>
      </details>
     </section>
+    </div>
    </section>
    <section class="v1-about section">
     <div class="statement">

@@ -250,11 +250,6 @@
     // Multi-image layouts need a base style while individual frames are replaced.
     const choice = section.choice || (section.images.some(Boolean) ? 1 : 0);
     const main = section.images[0];
-    if (section === hero && layout === first && (choice !== 2 || main)) {
-      const scene = section.container.querySelector(".encounter-scene");
-      scene.classList.remove("arch-complete");
-      scene.style.setProperty("--wait", "0ms");
-    }
     if (choice) section.container.dataset.study = main ? "desktop" : String(choice);
     else delete section.container.dataset.study;
     const folder = folderFor(choice);

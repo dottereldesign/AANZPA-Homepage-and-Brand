@@ -35,12 +35,35 @@
       const target = item.matches("details") ? item.querySelector("summary") : item;
       target.style.setProperty("--arrival", (140 + 92 * i) + "ms");
     });
-    const scene = document.querySelector(".encounter-scene");
-    // The portraits wait for the actual stroke finish, even on a slow first paint.
-    scene.addEventListener("animationend", event => {
-      if (event.animationName === "trace-encounter") scene.classList.add("arch-complete");
-    });
-    header.classList.add("mast-intro");
+    const root = document.documentElement;
+    const symbol = document.querySelector(".v1-hero .hero-symbol");
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const controller = new AbortController();
+    const options = {signal: controller.signal};
+    function reveal(skip = false) {
+      controller.abort();
+      root.classList.remove("logo-opening");
+      if (!skip) {
+        header.classList.add("mast-intro");
+        root.classList.add("hero-arrival");
+        setTimeout(() => root.classList.remove("hero-arrival"), 3500);
+      }
+    }
+    if (!root.classList.contains("logo-opening") || scrollY || !motion.matches) return reveal(true);
+
+    // Move the live symbol itself, measuring from its final layout position.
+    const box = symbol.getBoundingClientRect();
+    const scale = Math.min(innerWidth * .68, innerHeight * .84, 680) / box.width;
+    symbol.style.setProperty("--opening-scale", scale);
+    symbol.style.setProperty("--opening-y", (innerHeight / 2 - box.top - box.height / 2) + "px");
+    symbol.addEventListener("animationend", event => {
+      if (event.animationName === "logo-land") reveal();
+    }, options);
+    for (const type of ["keydown", "pointerdown", "scroll", "orientationchange"]) {
+      window.addEventListener(type, () => reveal(true), options);
+    }
+    motion.addEventListener("change", () => reveal(true), options);
+    symbol.classList.add("landing");
   }
 
   // The navigation is created by a deferred script.

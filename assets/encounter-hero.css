@@ -23,19 +23,49 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .encounter-scene { --draw: 1050ms; --wait: 1500ms }
-  /* Hold the first frame until the deferred navigation starts its own timeline. */
-  .site-header:not(.mast-intro) + main .encounter-scene { display: none }
+  html.logo-opening { background: radial-gradient(ellipse at center, #160417, #2b0325) }
+  .logo-opening body { visibility: hidden }
+  .logo-opening .v1-hero { overflow: visible }
+  .logo-opening .hero-symbol.landing {
+    visibility: visible;
+    transform-origin: center;
+    animation: logo-land 800ms cubic-bezier(.65,0,.16,1) var(--ring-time) backwards;
+  }
+  .logo-opening .v1-hero .encounter-scene { display: none }
+
+  /* These delays start together on the frame the logo lands. */
+  .hero-arrival {
+    --arch-start: 850ms;
+    --intro-ease: cubic-bezier(.2,.72,.17,1);
+  }
+  .hero-arrival .v1-hero h1 { animation: hero-rise 850ms var(--intro-ease) backwards }
+  .hero-arrival .v1-hero .kicker { animation: hero-rise 800ms var(--intro-ease) var(--arch-start) backwards }
+  .hero-arrival .v1-hero .hero-type > p:not(.kicker) { animation: hero-rise 540ms var(--intro-ease) 1700ms backwards }
+  .hero-arrival .v1-hero .pill { animation: hero-rise 540ms var(--intro-ease) 2050ms backwards }
+  .hero-arrival .agenda { animation: hero-rise 680ms var(--intro-ease) 2400ms backwards }
+  .hero-arrival :is(.art-picker, .page-switcher, .v1-hero ~ section, footer) {
+    animation: hero-fade 480ms ease 2400ms backwards;
+  }
+  .hero-arrival .site-header { animation: hero-fade 380ms ease backwards }
+  .hero-arrival :is(.v1-hero .pill, .agenda, .art-picker, .page-switcher):focus-within { animation: none }
   .arch-stroke {
     stroke-dasharray: 1 1;
-    animation: trace-encounter var(--draw) cubic-bezier(.46,.05,.28,1) var(--wait) backwards;
+    animation: trace-encounter 850ms cubic-bezier(.46,.05,.28,1) var(--arch-start, 850ms) backwards;
   }
   .profile-left { --entry: -27% }
   .profile-right { --entry: 27% }
-  .encounter-scene:not(.arch-complete) :is(.profile-left, .profile-right) { visibility: hidden }
-  .arch-complete :is(.profile-left, .profile-right) {
-    animation: meet-in-centre 1080ms cubic-bezier(.2,.72,.17,1) backwards;
+  .profile-left, .profile-right {
+    animation: meet-in-centre 850ms cubic-bezier(.2,.72,.17,1) backwards;
   }
 }
+@keyframes logo-land {
+  from { transform: translateY(var(--opening-y)) scale(var(--opening-scale)) }
+  to { transform: translateY(0) scale(1) }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes hero-fade { from { opacity: 0 } to { opacity: 1 } }
 @keyframes trace-encounter { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 @keyframes meet-in-centre { from { transform: translateX(var(--entry)) } to { transform: translateX(0) } }
