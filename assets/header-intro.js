@@ -39,12 +39,12 @@
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const picker = document.querySelector(".logo-speed");
     const readout = picker.querySelector("output");
-    const key = "aanzpa-gap-delay";
-    let delay = 0;
+    const key = "aanzpa-gap-offset";
+    let delay = -100;
     try {
-      const saved = Number(localStorage.getItem(key));
+      const saved = Number.parseInt(localStorage.getItem(key), 10);
       if (Math.abs(saved) <= 300 && saved % 50 === 0) delay = saved;
-    } catch { /* Use continuous motion if storage is unavailable. */ }
+    } catch { /* Keep the 100 ms overlap when storage is unavailable. */ }
 
     let arrivalTimer;
     function update() {
