@@ -20,7 +20,6 @@ export async function loadImages() {
 
 function frameLabel({element}, index) {
   if (element.matches(".backdrop")) return "Main image";
-  if (element.closest(".shape-strip")) return ["Left circle", "Centre image", "Right circle"][index];
   if (element.closest(".avatars")) return "Portrait " + index;
   if (element.closest(".photo-caption")) return "Caption portrait";
   if (element.matches(".mini-square")) return "Training thumbnail";

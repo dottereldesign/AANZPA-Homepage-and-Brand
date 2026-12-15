@@ -16,14 +16,6 @@
     ["What’s on", ".agenda", {
       self: ["hall", "regions", "orbit", "calendar"]
     }],
-    ["About", ".v1-about", {
-      ".shape-strip .photo": [
-        ["warmup", "circle", "walk"],
-        ["listening", "company", "seed"],
-        ["prism", "meeting", "loop"],
-        ["member", "community", "protagonist"]
-      ]
-    }],
     ["Methods", ".v1-methods", {
       ".method-image": ["training", "swap", "mask", "practice"]
     }],
@@ -324,13 +316,20 @@
     } catch { /* The controls still work if browser storage is disabled. */ }
   }
 
+  function savedSections(key) {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    // Older Homepage 1 sessions included the About strip between events and methods.
+    if (layout === first && Array.isArray(saved) && saved.length === 7) saved.splice(3, 1);
+    return saved;
+  }
+
   // Start the first concept on Illustration while respecting saved picker choices.
   if (layout === first) {
     hero.choice = 2;
     render(hero);
   }
   try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey));
+    const saved = savedSections(storageKey);
     if (Array.isArray(saved)) sections.forEach((section, i) => {
       const choice = saved[i];
       if (choicesFor(section).includes(choice)) {
@@ -346,7 +345,7 @@
       library = await loadImages();
       if (!library.length) return;
       try {
-        const saved = JSON.parse(sessionStorage.getItem(storageKey + ":desktop"));
+        const saved = savedSections(storageKey + ":desktop");
         sections.forEach((section, i) => {
           const entry = saved?.[i];
           if (!entry || !Array.isArray(entry.files)) return;

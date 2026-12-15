@@ -56,12 +56,6 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .statement {display:grid;grid-template-columns:1fr 1.75fr;gap:20px}
 .statement h2 {max-width:21ch}
 .v1-about,.concept-1 .faq {background:var(--paper)}
-.about-links {display:flex;justify-content:space-between;align-items:center;margin:clamp(30px,5vw,80px) 0 26px;padding-top:24px;border-top:1px solid #ded9ce}
-.shape-strip {display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:1.3%}
-.shape-strip .round {aspect-ratio:1}
-.capsule {border-radius:999px}
-.mark-disc {background:#292c24;display:grid;place-items:center}
-.mark-disc img {width:58%;filter:brightness(0) invert(1)}
 .v1-methods {background:#303129;color:#f9f5e9;text-align:center}
 .methods {display:grid;grid-template-columns:1fr 1.85fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:46px;text-align:left}
 .method {border:1px solid #53544a;border-radius:18px;padding:clamp(18px,2.2vw,36px);display:flex;flex-direction:column;align-items:flex-start}
@@ -173,7 +167,6 @@ body:has(.concept) {gap:0;justify-content:flex-start}
   .tile-0 {min-height:280px}
   .v1-hero {padding-top:50px}
   .v2-hero {padding-block:50px}
-  .about-links {gap:14px}
 }
 .concept .venue {display:flex;align-items:center;gap:.65em;font-size:.9rem}
 .event-avatar {display:inline-block;width:1.8em;aspect-ratio:1;border-radius:50%;border:1px solid currentColor;flex:none}
