@@ -27,8 +27,8 @@
     ["Methods", ".v1-methods", {
       ".method-image": ["training", "swap", "mask", "practice"]
     }],
-    ["Questions", ".faq", {
-      ".faq-intro": ["chairs", "dialogue", "rings", "conversation"]
+    ["Join AANZPA", "#join", {
+      self: ["chairs", "dialogue", "rings", "conversation"]
     }],
     ["Footer", "footer", {
       ".giant": ["shadows", "conversations", "wave", "pigment"]

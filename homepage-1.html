@@ -21,6 +21,8 @@
   <script src="assets/page-switcher.js" defer></script>
   <link rel="stylesheet" href="assets/section-art.css">
   <link rel="stylesheet" href="assets/encounter-hero.css">
+  <link rel="stylesheet" href="assets/join.css">
+  <script src="assets/join.js" defer></script>
   <script src="assets/section-art.js" defer></script>
   <script src="assets/header-intro.js" defer></script>
 </head>
@@ -348,98 +350,52 @@
      </div>
     </div>
    </section>
-   <section class="faq section">
-    <div class="faq-intro">
-     <p class="kicker">
-      Questions &amp; answers
-     </p>
-     <h2>
-      New to
-      <br/>
-      psychodrama?
-     </h2>
+   <section id="join" aria-label="Join AANZPA">
+    <div class="j-controls" role="group" aria-label="Membership design">
+     <button type="button" aria-label="Previous design">←</button>
+     <select aria-label="Join AANZPA design">
+      <option value="1">1 / 10 · Encounter</option>
+      <option value="2">2 / 10 · Poster</option>
+      <option value="3">3 / 10 · Panorama</option>
+      <option value="4">4 / 10 · Three steps</option>
+      <option value="5">5 / 10 · Member card</option>
+      <option value="6">6 / 10 · Pathways</option>
+      <option value="7">7 / 10 · Editorial</option>
+      <option value="8">8 / 10 · Orbit</option>
+      <option value="9">9 / 10 · Member benefits</option>
+      <option value="10">10 / 10 · Invitation</option>
+     </select>
+     <button type="button" aria-label="Next design">→</button>
     </div>
-    <div class="faq-list">
-     <details name="questions" open="">
-      <summary>
-       What happens in a psychodrama session?
-      </summary>
-      <div>
-       <p>
-        After a warm-up, someone may choose a situation to explore. A practitioner guides the group as they play out the scene, try different roles and share what it brings to mind.
-       </p>
-       <a class="text-link" href="https://aanzpa.org/about-psychodrama/psychodrama/">
-        Explore psychodrama
-        <span aria-hidden="true">
-         ↗
-        </span>
-       </a>
-      </div>
-     </details>
-     <details name="questions">
-      <summary>
-       Can I come along as a beginner?
-      </summary>
-      <div>
-       <p>
-        Look for an introduction or an open night in the events calendar. Each listing gives details about the group and who to contact before attending.
-       </p>
-       <a class="text-link" href="https://aanzpa.org/events/">
-        Find an event
-        <span aria-hidden="true">
-         ↗
-        </span>
-       </a>
-      </div>
-     </details>
-     <details name="questions">
-      <summary>
-       Where can I train?
-      </summary>
-      <div>
-       <p>
-        Accredited training institutes in Australia and Aotearoa New Zealand offer experiential training. Contact a campus to discuss its programme and entry requirements.
-       </p>
-       <a class="text-link" href="https://aanzpa.org/training/">
-        Find training
-        <span aria-hidden="true">
-         ↗
-        </span>
-       </a>
-      </div>
-     </details>
-     <details name="questions">
-      <summary>
-       How do I find my region?
-      </summary>
-      <div>
-       <p>
-        Regional committees organise local workshops, seminars and gatherings. Find the committee for your area and get in touch.
-       </p>
-       <a class="text-link" href="https://aanzpa.org/about/regions/">
-        Explore the regions
-        <span aria-hidden="true">
-         ↗
-        </span>
-       </a>
-      </div>
-     </details>
-     <details name="questions">
-      <summary>
-       How do I become a member?
-      </summary>
-      <div>
-       <p>
-        Trainees at an accredited campus can apply for Associate membership after six months of training, with sponsorship from a trainer.
-       </p>
-       <a class="text-link" href="https://aanzpa.org/membership-join/">
-        Read about membership
-        <span aria-hidden="true">
-         ↗
-        </span>
-       </a>
-      </div>
-     </details>
+    <div class="j-design j1">
+     <div class="j-pair"><div class="j-art" aria-hidden="true"></div><div class="j-art" aria-hidden="true"></div></div><div class="j-copy"><h2>Join AANZPA</h2><p>Meet other trainees and practitioners across Australia and Aotearoa New Zealand. Share your practice at regional gatherings and the annual conference.</p><a href="https://aanzpa.org/membership-join/">Explore membership <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="j-design j2" hidden>
+     <div class="j-tag">Australian and Aotearoa New Zealand Psychodrama Association</div><h2>Join <span class="j-art" aria-hidden="true"></span> AANZPA</h2><div class="j-row"><p>Training in psychodrama? Find out when you can become an Associate member.</p><a href="https://aanzpa.org/membership-join/">Check eligibility <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="j-design j3" hidden>
+     <div class="j-art" aria-hidden="true"></div><div class="j-tag">Membership</div><div class="j-copy"><h2>Join AANZPA</h2><p>Stay connected to the people you train with, and meet others who practise across the regions.</p><a href="https://aanzpa.org/membership-join/">View membership options <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="j-design j4" hidden>
+     <div class="j-row"><h2>Join AANZPA</h2><a href="https://aanzpa.org/membership-join/application/">Apply for Associate membership <span aria-hidden="true">↗</span></a></div><ol><li><b>01</b><h3>Train for six months</h3><p>Complete at least six months of training at an AANZPA-accredited campus.</p></li><li><b>02</b><h3>Ask a trainer</h3><p>Invite a trainer involved in your training to sponsor your application.</p></li><li><b>03</b><h3>Apply online</h3><p>Complete the Associate membership form and send it to AANZPA.</p></li></ol><div class="j-art" aria-hidden="true"></div>
+    </div>
+    <div class="j-design j5" hidden>
+     <div class="j-copy"><h2>Join AANZPA</h2><p>Members can read the AANZPA Journal, browse the thesis collection and take part in their regional committee.</p><a href="https://aanzpa.org/about/membership/">See member benefits <span aria-hidden="true">↗</span></a></div><div class="j-pass" aria-hidden="true"><div class="j-art" aria-hidden="true"></div><strong>AANZPA</strong><img src="assets/encounter-blue.svg" alt="" width="110" height="60"><small>Associate member</small></div>
+    </div>
+    <div class="j-design j6" hidden>
+     <div><div class="j-tag">Membership</div><h2>Join AANZPA</h2><div class="j-art" aria-hidden="true"></div></div><div class="j-paths"><a href="https://aanzpa.org/training/">I’m looking for training <span aria-hidden="true">↗</span></a><a href="https://aanzpa.org/membership-join/">I’m ready to apply <span aria-hidden="true">↗</span></a><a href="https://aanzpa.org/wp-login.php">I’m already a member <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="j-design j7" hidden>
+     <div class="j-tag">The association</div><div class="j-art" aria-hidden="true"></div><div class="j-copy"><h2>Join AANZPA</h2><p>Your training starts at a campus. Membership connects you with practitioners, educators and trainees across both countries.</p><a href="https://aanzpa.org/membership-join/">Learn about joining <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="j-design j8" hidden>
+     <div class="j-art" aria-hidden="true"></div><img src="assets/encounter-blue.svg" alt="" width="110" height="60"><div class="j-copy"><h2>Join AANZPA</h2><p>Take part in the wider psychodrama community, from local gatherings to the annual conference.</p><a href="https://aanzpa.org/membership-join/">How to join <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="j-design j9" hidden>
+     <div class="j-tiles"><div><h2>Join AANZPA</h2><a href="https://aanzpa.org/membership-join/">Explore membership <span aria-hidden="true">↗</span></a></div><div class="j-art" aria-hidden="true"></div><div><img src="assets/encounter-blue.svg" alt="" width="110" height="60"><h3>Regional life</h3><p>Vote at regional meetings and serve on your local committee.</p></div><div><div class="j-tag">Publications</div><h3>Keep reading</h3><p>Receive the journal and Socio newsletter, and explore members’ theses.</p></div></div>
+    </div>
+    <div class="j-design j10" hidden>
+     <div class="j-note"><div class="j-art" aria-hidden="true"></div><div><div class="j-tag">An invitation to trainees</div><h2>Join AANZPA</h2><p>Have you trained for six months at an accredited campus? Ask your trainer about sponsoring your Associate membership.</p><a href="https://aanzpa.org/membership-join/application/">Start your application <span aria-hidden="true">↗</span></a></div></div>
     </div>
    </section>
   </main>
