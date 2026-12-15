@@ -129,6 +129,8 @@
   --wash: color-mix(in srgb, var(--ground) 88%, transparent);
   --offset: 2vw;
 }
+.v1-about[data-collection] .photo.round { background-position: center 23% }
+.v1-about[data-collection] .capsule { background-position: center 36% }
 .v1-methods[data-collection] .method-image { background-position: center 25% }
 .v3-hero[data-collection] .photo.backdrop { background-position: center 22% }
 .concept .v2-events[data-collection] .tile-0 .tile-image { background-position: center top }
@@ -176,6 +178,9 @@
   margin-bottom: 20px;
 }
 .agenda[data-workshop]::before { background-position-y: 18% }
+.v1-about[data-study="1"] .capsule { background-position-y: 30% }
+.v1-about[data-study="1"] .round.photo { background-position-y: 12% }
+.v1-about[data-study="3"] .round:first-child { background-position-x: 82% }
 .v1-methods[data-study="1"] .method-image { background-position: top }
 .v1-methods[data-study="2"] .method-image::after {
   content: "";
@@ -223,6 +228,7 @@
   aspect-ratio: 3;
   background: var(--artwork) center / cover no-repeat;
 }
+.v1-about[data-metaphor] .photo.round { background-size: 102% }
 .concept .v1-hero[data-metaphor] .backdrop {
   background:
     radial-gradient(ellipse 33vw 23vw at 50% 30vw, #04051888, transparent),
