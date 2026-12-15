@@ -23,12 +23,20 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .backdrop {position:absolute;inset:0;z-index:-1}
 .hero-type>p:not(.kicker),.split-copy>p:not(.kicker) {font-size:clamp(16px,1.4vw,22px);max-width:44ch;margin:1.3em 0}
 .hero-type a {margin-top:.25em}
-.v1-hero {min-height:min(71.5vw,1030px);display:grid;align-content:center;justify-items:center;text-align:center;color:white;gap:clamp(26px,4vw,64px);padding-block:clamp(50px,6vw,92px)}
-.v1-hero .backdrop {background:linear-gradient(140deg,#b02d31,#92232b 70%,#7e2129)}
+.v1-hero {display:grid;justify-items:center;text-align:center;color:white;gap:clamp(36px,5vw,88px);padding-top:10vw;overflow-x:clip}
+.v1-hero .backdrop {z-index:-2;bottom:4px;background:linear-gradient(140deg,#b02d31,#92232b 70%,#7e2129)}
 .v1-hero .hero-type>p {margin-inline:auto}
-.v1-hero .kicker {max-width:44ch}
-.v1-hero .hero-symbol {display:block;width:clamp(156px,22vw,360px);height:auto;margin-inline:auto;filter:brightness(0) invert(1)}
-.agenda {text-align:left;color:#262522;background:var(--paper);border-radius:18px;padding:clamp(18px,2vw,30px);width:min(100%,480px)}
+.v1-hero .kicker {max-width:39ch;text-wrap:balance;font-size:clamp(15px,1.2vw,20px);margin-block:1em 0}
+.v1-hero .kicker strong {font-weight:680}
+.v1-hero .hero-symbol {display:block;width:clamp(130px,15vw,254px);height:auto;overflow:visible;margin:0 auto clamp(18px,1.6vw,30px)}
+.v1-hero img.hero-symbol {filter:brightness(0) invert(1)}
+.v1-hero h1 {font-size:clamp(58px,6vw,104px);font-weight:730}
+@media (min-width:761px) {
+  .v1-hero .hero-type {max-width:46vw}
+}
+.agenda {position:relative;text-align:left;color:#262522;background:var(--paper);border-radius:18px;padding:clamp(18px,2vw,30px);width:min(100%,480px);box-shadow:0 14px 42px #2812231a}
+/* Keep the colour break at the card midpoint as the event list expands. */
+.agenda::after {content:"";position:absolute;z-index:-1;top:50%;bottom:-1px;left:50%;width:100vw;transform:translateX(-50%);background:var(--paper)}
 .agenda-title,.agenda li,.calendar li {display:flex;align-items:baseline;gap:16px}
 .agenda-title {justify-content:space-between;margin-bottom:14px}
 .agenda-title h2 {font-size:24px}
@@ -162,7 +170,8 @@ body:has(.concept) {gap:0;justify-content:flex-start}
   .method-image {grid-column:1; width:78%}
   .event-mosaic {display:flex;flex-direction:column}
   .tile-0 {min-height:280px}
-  .v1-hero,.v2-hero {padding-block:50px}
+  .v1-hero {padding-top:50px}
+  .v2-hero {padding-block:50px}
   .about-links {gap:14px}
 }
 .concept .venue {display:flex;align-items:center;gap:.65em;font-size:.9rem}
