@@ -25,7 +25,6 @@
   function start() {
     const logo = header.querySelector(".mast-logo");
     if (!logo) return;
-    animateSymbol(logo.querySelector("img"), "mast");
     animateSymbol(document.querySelector(".v1-hero .hero-symbol"), "hero");
     const name = logo.querySelector("span");
     const letters = document.createElement("span");
@@ -33,7 +32,7 @@
     name.replaceChildren(letters);
     header.querySelectorAll(".utility > *, .primary > *").forEach((item, i) => {
       const target = item.matches("details") ? item.querySelector("summary") : item;
-      target.style.setProperty("--arrival", (140 + 92 * i) + "ms");
+      target.style.setProperty("--arrival", (320 + 78 * i) + "ms");
     });
     const root = document.documentElement;
     const symbol = document.querySelector(".v1-hero .hero-symbol");
@@ -44,7 +43,6 @@
       controller.abort();
       root.classList.remove("logo-opening");
       if (!skip) {
-        header.classList.add("mast-intro");
         root.classList.add("hero-arrival");
         setTimeout(() => root.classList.remove("hero-arrival"), 3500);
       }
@@ -53,9 +51,12 @@
 
     // Move the live symbol itself, measuring from its final layout position.
     const box = symbol.getBoundingClientRect();
-    const scale = Math.min(innerWidth * .68, innerHeight * .84, 680) / box.width;
+    const top = header.getBoundingClientRect().bottom;
+    const card = document.querySelector(".agenda").getBoundingClientRect();
+    const height = Math.min(innerHeight, card.top + card.height / 2) - top;
+    const scale = Math.min(innerWidth * .68, height * 1.02, 680) / box.width;
     symbol.style.setProperty("--opening-scale", scale);
-    symbol.style.setProperty("--opening-y", (innerHeight / 2 - box.top - box.height / 2) + "px");
+    symbol.style.setProperty("--opening-y", (top + height / 2 - box.top - box.height / 2) + "px");
     symbol.addEventListener("animationend", event => {
       if (event.animationName === "logo-land") reveal();
     }, options);
@@ -63,6 +64,7 @@
       window.addEventListener(type, () => reveal(true), options);
     }
     motion.addEventListener("change", () => reveal(true), options);
+    header.classList.add("mast-intro");
     symbol.classList.add("landing");
   }
 

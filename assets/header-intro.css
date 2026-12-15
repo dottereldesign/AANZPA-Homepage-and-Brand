@@ -1,9 +1,3 @@
-.mast-logo .mast-rings {
-  width: 1.28em;
-  height: auto;
-  overflow: visible;
-  flex: none;
-}
 .mast-upper { --start: 42px; --end: 26px }
 .mast-lower { --start: 264px; --end: 280px }
 .mast-rings > g { transform: translate(280px, var(--end)) }
@@ -12,9 +6,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .mast-rings { --ring-time: 1500ms }
-  :is(.mast-intro, .logo-opening main) .mast-rings > g { animation: mast-meet var(--ring-time) cubic-bezier(.45,0,.25,1) both }
-  :is(.mast-intro, .logo-opening main) .mast-rings circle { animation: mast-open var(--ring-time) ease-in-out both }
-  :is(.mast-intro, .logo-opening main) .mast-rings mask path { animation: mast-cut var(--ring-time) both }
+  .logo-opening .mast-rings > g { animation: mast-meet var(--ring-time) cubic-bezier(.45,0,.25,1) both }
+  .logo-opening .mast-rings circle { animation: mast-open var(--ring-time) ease-in-out both }
+  .logo-opening .mast-rings mask path { animation: mast-cut var(--ring-time) both }
+  .mast-intro .mast-logo img { animation: mast-fade-in 250ms ease-out backwards }
   .mast-intro .mast-logo > span {
     display: block;
     overflow: hidden;
@@ -28,10 +23,11 @@
   .mast-intro .nav-toggle,
   .mast-intro nav > a,
   .mast-intro nav > details > summary {
-    animation: mast-item-in 480ms cubic-bezier(.22,.7,.18,1) var(--arrival, 250ms) backwards;
+    animation: mast-item-in 480ms cubic-bezier(.22,.7,.18,1) var(--arrival, 320ms) backwards;
   }
   .mast-intro :is(.nav-toggle, nav > a, summary):focus-visible { animation: none }
 }
+@keyframes mast-fade-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes mast-meet {
   0%, 16% { transform: translate(280px, var(--start)) scale(.25) }
   46% { transform: translate(280px, var(--start)) scale(.39) }
