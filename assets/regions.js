@@ -2,7 +2,6 @@
   const region = document.querySelector('#regions');
   const picker = region.querySelector('select');
   const [back, forward] = region.querySelectorAll('button');
-  const styles = ['Atlas','Night lights','Paper cut','Dots','Split screen','City lines','Directory','Spotlight','Connections','Type wall'];
   // City positions and label anchors in the two 600 × 400 country viewboxes.
   const countries = [
     ['Australia', [
@@ -27,6 +26,106 @@
   reset.textContent = '← Change country';
   region.querySelector('.city-head').append(reset);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // One timeline per interaction. Cancel unfinished entrances on fast navigation.
+  const motions = [
+    {name:'Cascade', from:{transform:'translateY(28px)'}, gap:75, order:'down'},
+    {name:'West to east', from:{transform:'translateX(-48px)'}, gap:90, order:'east'},
+    {name:'Ripple', from:{transform:'scale(.78)'}, gap:95, order:'centre', spring:true},
+    {name:'Curtain', from:{clipPath:'inset(0 100% 0 0)'}, gap:66, order:'east', reverse:true},
+    {name:'Crossing', from:{transform:'translateX(46px)'}, gap:78, order:'pairs', alternate:true},
+    {name:'Focus', from:{filter:'blur(9px)',transform:'scale(1.06)'}, gap:48, order:'centre'},
+    {name:'Fold', from:{transform:'perspective(780px) rotateX(-68deg) translateY(16px)'}, gap:83, order:'down'},
+    {name:'Northbound', from:{transform:'translateY(-32px)',clipPath:'inset(100% 0 0 0)'}, gap:95, order:'up', reverse:true},
+    {name:'Spring', from:{transform:'translateY(32px) scale(.88)'}, gap:72, order:'zigzag', spring:true},
+    {name:'Converge', from:{clipPath:'inset(0 48% 0 48%)',transform:'scale(1.08)'}, gap:110, order:'edges'}
+  ];
+  let motion = motions[0];
+  const running = new Set();
+  const ease = 'cubic-bezier(.2,.78,.22,1)';
+  function stopMotion() {
+    running.forEach(a => a.cancel());
+    running.clear();
+  }
+  reduce.addEventListener('change', stopMotion);
+  function play(node, frames, delay, duration, easing = ease) {
+    if (!node || reduce.matches) return;
+    const a = node.animate(frames,{delay,duration,easing,fill:'backwards'});
+    running.add(a);
+    a.onfinish = a.oncancel = () => running.delete(a);
+  }
+  function enter(node, delay, i=0) {
+    const from = {...motion.from,opacity:0};
+    if (motion.alternate && i%2===0) from.transform = 'translateX(-46px)';
+    const to = {opacity:1};
+    if (from.transform) to.transform = 'none';
+    if (from.clipPath) to.clipPath = 'inset(0 0 0 0)';
+    if (from.filter) to.filter = 'blur(0px)';
+    play(node,[from,to],delay,motion.spring ? 610 : 470,
+      motion.spring ? 'cubic-bezier(.22,1.48,.38,1)' : ease);
+  }
+  function rank(i,count) {
+    switch (motion.order) {
+      case 'up': return count-1-i;
+      case 'centre': return Math.floor(Math.abs(i-(count-1)/2));
+      case 'edges': return Math.min(i,count-1-i);
+      case 'pairs': return Math.floor(i/2);
+      case 'zigzag': return i%2 ? Math.ceil(count/2)+Math.floor(i/2) : i/2;
+      default: return i;
+    }
+  }
+  function mapReveal(card,delay,detail) {
+    const regional = mode === 'regions';
+    const pins = [...card.querySelectorAll(regional ? '.area-labels g' : 'g[data-city]')];
+    const ordered = [...pins];
+    const point = g => g.querySelector('circle');
+    const x = g => +point(g).getAttribute('cx');
+    const y = g => +point(g).getAttribute('cy');
+    const distance = g => Math.hypot(x(g)-300,y(g)-200);
+    if (motion.order==='east') ordered.sort((a,b)=>x(a)-x(b));
+    if (['down','up'].includes(motion.order)) ordered.sort((a,b)=>y(a)-y(b));
+    if (['centre','edges'].includes(motion.order)) ordered.sort((a,b)=>distance(a)-distance(b));
+    return pins.map((g,i)=>{
+      if (detail && !g.matches('.current,.active-area')) return 0;
+      const pos = ordered.indexOf(g);
+      const order = motion.order==='centre' ? pos : motion.order==='edges' ? pins.length-1-pos : rank(pos,pins.length);
+      const t = delay + (detail ? 0 : order*motion.gap);
+      const circle = point(g);
+      const backwards = motion.reverse || (motion.alternate && i%2);
+      const lineTime = motion.order==='pairs' ? 460 : 340;
+      play(circle,[{opacity:0,transform:'scale(.1)'},{opacity:1,transform:motion.spring?'scale(1.85)':'scale(1.35)'},{opacity:1,transform:'scale(1)'}], t+(backwards?200:0),410);
+      play(g.querySelector('path'),[{strokeDashoffset:backwards?-1:1},{strokeDashoffset:0}],t+(backwards?0:65),lineTime);
+      g.querySelectorAll('text').forEach(label=>enter(label,t+(backwards?0:255),i));
+      if (regional) play(card.querySelectorAll('polygon')[i],[{opacity:0},{opacity:1}],t,315);
+      return t;
+    });
+  }
+  function reveal(stage,delay=0) {
+    stopMotion();
+    if (reduce.matches) return;
+    enter(step,0);
+    enter(heading,45);
+    if (countryIndex < 0) {
+      const items = mode ? cards : choices.querySelectorAll('button');
+      items.forEach((node,i)=>enter(node,105+i*125,i));
+      return;
+    }
+    const detail = !!side.querySelector('.back-city');
+    const card = cards[countryIndex];
+    const times = mapReveal(card,delay,detail && stage!=='preview');
+    const base = detail ? 80 : delay+50;
+    side.querySelectorAll(':scope > :is(h3,p,button,a)').forEach((el,i)=>{
+      if (!el.matches('.area-more')) enter(el,base+i*55);
+    });
+    const rows = side.querySelectorAll('.city-list button,.area-list button,li,dt');
+    rows.forEach((row,i)=>{
+      const t = detail ? base+145+rank(i,rows.length)*motion.gap : times[i]+240;
+      enter(row,t,i);
+      if (row.matches('dt')) enter(row.nextElementSibling,t+50,i);
+      if (row.matches('li')) play(row.firstElementChild,[{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],t+70,340);
+    });
+    const more = side.querySelector('.area-more');
+    if (more) enter(more,base+240+rows.length*motion.gap);
+  }
   const assetRoot = new URL('.', document.currentScript.src);
   let countryIndex = -1;
   // Schematic divisions in the country SVG viewboxes, not official boundaries.
@@ -63,6 +162,7 @@
     choices.hidden = !!mode;
     panels.hidden = !mode;
     title(1,mode ? 'Choose your location' : 'Who are you looking for?');
+    reveal('intro');
   }
   choices.querySelectorAll('button').forEach(button => {
     button.onclick = () => {
@@ -181,7 +281,7 @@
   function revealSide(focus) {
     const h = side.querySelector('h3');
     h.focus({preventScroll:true});
-    if (!reduce.matches) side.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:350,fill:'backwards',delay:focus?0:320});
+    reveal('selection',focus ? 0 : countryIndex ? 630 : 365);
     const target = !focus && innerWidth <= 1100 ? panels : side;
     const rect = target.getBoundingClientRect();
     if (rect.top < 0 || rect.top > innerHeight * .55) {
@@ -204,10 +304,10 @@
     other.style.top = bounds.top - panels.getBoundingClientRect().top + "px";
     if (!reduce.matches) {
       const end = card.getBoundingClientRect();
-      other.animate([{transform:'none',opacity:1},{transform:'translateX('+(i?-135:135)+'%)',opacity:0}],
-        {duration:420,easing:'cubic-bezier(.5,0,.8,.35)'});
-      card.animate([{transform:`translate(${start.left-end.left}px,${start.top-end.top}px) scale(${start.width/end.width})`},{transform:'none'}],
-        {delay:i?260:0,duration:490,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      const exit = {...motion.from,opacity:0,transform:'translateX('+(i?-135:135)+'%) '+(motion.from.transform || '')};
+      play(other,[{transform:'none',opacity:1},exit],0,400,'cubic-bezier(.5,0,.8,.35)');
+      play(card,[{transform:`translate(${start.left-end.left}px,${start.top-end.top}px) scale(${start.width/end.width})`},{transform:'none'}],
+        i?240:0,485);
     }
   }
   function showCities(returning) {
@@ -265,15 +365,16 @@
       card.querySelector('button').disabled = false;
       card.querySelectorAll('g').forEach(pin => pin.classList.remove('lit','current'));
     });
+    reveal('back');
     cards[previous].querySelector('button').focus({preventScroll:true});
     region.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
   };
-  startFinder('');
-  styles.forEach((name,i) => picker.add(new Option((i+1)+' / 10 · '+name,i+1)));
+  motions.forEach(({name},i) => picker.add(new Option((i+1)+' / 10 · '+name,i+1)));
   function display(index, save = true) {
-    picker.selectedIndex = (index + styles.length) % styles.length;
-    region.dataset.view = picker.value;
+    picker.selectedIndex = (index + motions.length) % motions.length;
+    motion = motions[picker.selectedIndex];
     if (save) {
+      reveal('preview');
       const url = new URL(location.href);
       url.searchParams.delete('join');
       url.searchParams.set('regions',picker.value);
@@ -282,7 +383,9 @@
     }
   }
   const initial = Number(new URL(location.href).searchParams.get('regions')) - 1;
-  display(styles[initial] ? initial : 0, false);
+  display(motions[initial] ? initial : 0, false);
+  startFinder('');
+  region.querySelector('.replay-regions').onclick = () => reveal('preview');
   picker.onchange = () => display(picker.selectedIndex);
   back.onclick = () => display(picker.selectedIndex-1);
   forward.onclick = () => display(picker.selectedIndex+1);
