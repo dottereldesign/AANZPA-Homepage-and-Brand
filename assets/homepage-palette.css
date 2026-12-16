@@ -124,3 +124,22 @@ html[data-theme="arc"] .method-icon { color: var(--sky) }
 html[data-theme="arc"] .j-design { background: var(--flame); color: white }
 html[data-theme="arc"] .j-design a { background: var(--sky); color: var(--dark) }
 html[data-theme="arc"] footer h2 { color: var(--sun) }
+
+html[data-theme="pulse"], [data-palette="pulse"] {
+  --flame: #3c57ff;
+  --wine: #000;
+  --sky: #64ffd0;
+  --sun: #ceff8a;
+  --peach: #be7bff;
+  --white: #fff;
+  --dark: var(--wine);
+}
+html[data-theme="pulse"] .site-header { --muted: var(--sky) }
+html[data-theme="pulse"] .hero-type h1 { color: var(--sun) }
+html[data-theme="pulse"] .v1-about em { color: white; background: black }
+html[data-theme="pulse"] .v1-methods { background: var(--flame) }
+html[data-theme="pulse"] .method p { color: white }
+html[data-theme="pulse"] .method-icon { color: var(--sun) }
+html[data-theme="pulse"] #contact[data-design="1"] { --paper: var(--sky) }
+html[data-theme="pulse"] footer h2 { color: var(--sun) }
+html[data-theme="pulse"] footer .giant { color: var(--peach) }
