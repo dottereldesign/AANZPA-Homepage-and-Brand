@@ -143,3 +143,27 @@ html[data-theme="pulse"] .method-icon { color: var(--sun) }
 html[data-theme="pulse"] #contact[data-design="1"] { --paper: var(--sky) }
 html[data-theme="pulse"] footer h2 { color: var(--sun) }
 html[data-theme="pulse"] footer .giant { color: var(--peach) }
+
+html[data-theme="blush"], [data-palette="blush"] {
+  --white: #fffcf1;
+  --peach: #f0cad2;
+  --sun: #e47d64;
+  --flame: #b93a2c;
+  --sky: #8ca9d4;
+  --wine: #302731;
+  --dark: var(--wine);
+}
+[data-palette="blush"] .palette-sample { flex-direction: row-reverse }
+[data-palette="blush"] .palette-sample i:first-child { background: var(--wine) }
+[data-palette="blush"] .palette-sample i:nth-child(2) { background: var(--sky) }
+[data-palette="blush"] .palette-sample i:nth-child(3) { background: var(--flame) }
+html[data-theme="blush"] .hero-type h1 { color: var(--white) }
+html[data-theme="blush"] .hero-type .pill { background: var(--peach) }
+html[data-theme="blush"] .hero-type .pill:hover { background: var(--white) }
+html[data-theme="blush"] .agenda :is(h2,b,summary) { color: var(--flame) }
+html[data-theme="blush"] .v1-methods { color: var(--white) }
+html[data-theme="blush"] .j-design { background: var(--flame); color: var(--white) }
+html[data-theme="blush"] .j-design a { background: var(--white); color: var(--wine) }
+html[data-theme="blush"] #contact[data-design="1"] { --paper: var(--white); --accent: var(--flame) }
+html[data-theme="blush"] footer h2 { color: var(--white) }
+html[data-theme="blush"] footer .giant { color: var(--peach) }
