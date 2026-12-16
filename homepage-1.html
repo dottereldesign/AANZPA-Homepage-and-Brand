@@ -34,7 +34,7 @@
     try {
       const saved = localStorage.getItem(paletteKey) ??
         (localStorage.getItem('aanzpa.homepage1.sunset') === 'true' ? 'sunset' : 'original');
-      if (saved === 'sunset' || saved === 'forest') document.documentElement.dataset.theme = saved;
+      if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
     } catch {}
   </script>
 </head>
@@ -432,6 +432,7 @@
       <button class="palette-button" type="button" data-palette="original">Original</button>
       <button class="palette-button" type="button" data-palette="sunset"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Sunset</button>
       <button class="palette-button" type="button" data-palette="forest"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Forest</button>
+      <button class="palette-button" type="button" data-palette="arc"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Arc</button>
     </div>
     <div class="columns">      <nav aria-label="Association">
         <h2>Association</h2>

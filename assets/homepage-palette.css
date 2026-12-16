@@ -106,3 +106,21 @@ html[data-theme="forest"] .j-design { background: var(--flame) }
 html[data-theme="forest"] .mark-disc { background: var(--olive) }
 html[data-theme="forest"] footer { background-color: var(--dark) }
 html[data-theme="forest"] footer .giant { color: var(--peach) }
+
+html[data-theme="arc"], [data-palette="arc"] {
+  --flame: #8d5aa7;
+  --wine: #121c24;
+  --sky: #42c1b6;
+  --sun: #f47220;
+  --white: #fff;
+  --dark: var(--wine);
+  --peach: color-mix(in srgb, var(--sky) 9%, white);
+}
+[data-palette="arc"] .palette-sample i:last-child { background: var(--white) }
+html[data-theme="arc"] .hero-type h1 { color: var(--white) }
+html[data-theme="arc"] .v1-about em { color: var(--flame) }
+html[data-theme="arc"] .method { border-color: var(--flame) }
+html[data-theme="arc"] .method-icon { color: var(--sky) }
+html[data-theme="arc"] .j-design { background: var(--flame); color: white }
+html[data-theme="arc"] .j-design a { background: var(--sky); color: var(--dark) }
+html[data-theme="arc"] footer h2 { color: var(--sun) }
