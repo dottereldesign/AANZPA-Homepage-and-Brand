@@ -1,0 +1,76 @@
+:root {
+  --flame: #ff4101;
+  --wine: #a82e38;
+  --sky: #90e2ff;
+  --sun: #ffc60f;
+  --peach: #feecde;
+  --white: #fff;
+  --dark: #211619;
+}
+.palette-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 36px auto 0;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 1px solid #ffffff70;
+  border-radius: 40px;
+  font: 570 14px/1.4 Inter, sans-serif;
+  background: #0003;
+  color: white;
+  cursor: pointer;
+}
+.palette-button:hover { background: #0006; border-color: white }
+.palette-sample { display: flex; isolation: isolate }
+.palette-sample i { width: 15px; height: 24px; border-radius: 5px; background: var(--flame) }
+.palette-sample i + i { margin-left: -4px }
+.palette-sample i:nth-child(2) { background: var(--wine) }
+.palette-sample i:nth-child(3) { background: var(--sky) }
+.palette-sample i:nth-child(4) { background: var(--sun) }
+.palette-sample i:nth-child(5) { background: var(--peach) }
+.palette-sample i:nth-child(6) { background: var(--white) }
+
+.sunset .site-header {
+  --surface: var(--wine);
+  --ink: var(--white);
+  --muted: var(--peach);
+  --rule: #ffffff66;
+}
+.sunset .concept-1 { --red: var(--flame); --paper: var(--peach); color: var(--dark) }
+.sunset .v1-hero[data-study="2"] { --stage: var(--wine) }
+.sunset .v1-hero:not([data-study]) .backdrop { background: var(--wine) }
+.sunset .hero-type h1 { color: var(--sun) }
+.sunset .hero-type .pill { background: var(--sky); color: var(--dark) }
+.sunset .hero-type .pill:hover { background: var(--white) }
+.sunset .agenda { background: var(--white); color: var(--dark); border-top: 6px solid var(--flame) }
+.sunset .agenda :is(h2,b,summary), .sunset .v1-about .kicker { color: var(--wine) }
+.sunset .v1-about em { opacity: 1; color: var(--wine) }
+.sunset .mark-disc { background: var(--flame) }
+.sunset .v1-methods { background: var(--wine); color: white }
+.sunset .method { border-color: #ffffff66 }
+.sunset .method p { color: var(--peach) }
+.sunset .method-icon { color: var(--sun) }
+.sunset .method .pill { background: var(--sky); color: var(--dark) }
+
+.sunset #regions { --ink: var(--dark); --wash: var(--white); --pin: var(--wine) }
+.sunset .finder-choices button:not(:hover,:focus-visible) { background: var(--sky) }
+.sunset .finder-choices button + button:not(:hover,:focus-visible) { background: var(--sun) }
+.sunset #regions:not([data-mode="regions"]) .place-card .place-map:before { background: var(--sky) }
+.sunset #regions:not([data-mode="regions"]) .place-card:first-child .place-map:before { background: var(--sun) }
+.sunset .j-design { background: var(--sun); color: var(--dark) }
+.sunset .j-design a { background: var(--wine); color: white }
+.sunset #contact[data-design] {
+  --ink: var(--dark); --paper: var(--peach); --accent: var(--wine); --on: white;
+}
+.sunset #contact[data-design="5"] .contact-layout { background: white }
+.sunset #contact[data-design="7"] :is(input,textarea) { background: white }
+.sunset #contact:is([data-design="4"],[data-design="6"],[data-design="9"]) {
+  --ink: white; --paper: var(--wine); --accent: var(--sun); --on: var(--dark);
+  --input: #0006; background: var(--wine);
+}
+.sunset #contact[data-design="9"] label { color: var(--dark); background: var(--sky) }
+.sunset #contact[data-design="9"] label:nth-of-type(even) { background: var(--peach) }
+.sunset footer { background-color: var(--wine); color: white }
+.sunset footer li a { color: var(--peach) }
+.sunset footer .giant { color: var(--sky) }
