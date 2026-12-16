@@ -7,32 +7,15 @@
     mosaic: "Mosaic", dream: "Dream"
   };
   const first = [
-    ["Header", ".site-header", {
-      self: ["window", "encounter", "refraction", "frieze"]
-    }],
+    ["Header", ".site-header", {self: []}],
     ["Hero", ".v1-hero", {
       ".backdrop": ["stage", "threshold", "threads", "stage"]
     }],
-    ["What’s on", ".agenda", {
-      self: ["hall", "regions", "orbit", "calendar"]
-    }],
-    ["About", ".v1-about", {
-      ".shape-strip .photo": [
-        ["warmup", "circle", "walk"],
-        ["listening", "company", "seed"],
-        ["prism", "meeting", "loop"],
-        ["member", "community", "protagonist"]
-      ]
-    }],
-    ["Methods", ".v1-methods", {
-      ".method-image": ["training", "swap", "mask", "practice"]
-    }],
-    ["Join AANZPA", "#join", {
-      self: ["chairs", "dialogue", "rings", "conversation"]
-    }],
-    ["Footer", "footer", {
-      ".giant": ["shadows", "conversations", "wave", "pigment"]
-    }]
+    ["What’s on", ".agenda", {".agenda-photo": []}],
+    ["About", ".v1-about", {".shape-strip .photo": []}],
+    ["Methods", ".v1-methods", {".method-image": []}],
+    ["Join AANZPA", "#join", {".j-art": []}],
+    ["Footer", "footer", {".giant": []}]
   ];
 
   const second = [
@@ -167,6 +150,9 @@
   const pageChoice = (section, choice) =>
     section === hero && !heroChoices.includes(choice) ? original.indexOf("Illustration") : choice;
 
+  const usesStudio = section => layout === first && section !== hero;
+  const studioSections = sections.filter(usesStudio);
+  const studioKey = storageKey + ":studio79";
   const toolbar = document.createElement("aside");
   toolbar.className = "art-picker";
   toolbar.setAttribute("aria-label", "Section imagery");
@@ -192,7 +178,7 @@
   const status = toolbar.querySelector("output");
   const [previous, next] = toolbar.querySelectorAll("button");
   for (const section of sections) select.add(new Option(section.name));
-  const page = {name: "Whole page"};
+  const page = {name: layout === first ? "All except hero" : "Whole page"};
   select.add(new Option(page.name));
   const custom = new Option("Desktop", "desktop");
   custom.disabled = true;
@@ -208,12 +194,26 @@
   function currentImage(section) {
     if (section !== page) return section.images[section.target];
     const first = sections[0].images[0];
-    return sections.every(s => s.images[0] === first) ? first : null;
+    return (usesStudio(section) ? studioSections : sections).every(s => s.images[0] === first) ? first : null;
   }
 
   function activate(section) {
     active = section;
+    toolbar.classList.toggle("studio-active", usesStudio(section));
     select.value = section.name;
+    if (usesStudio(section)) {
+      if (style.dataset.source !== "studio") {
+        style.dataset.source = "studio";
+        style.replaceChildren(mixed, ...studioPhotos.images.map((item, i) => new Option(item.label, i)));
+      }
+      const image = currentImage(section);
+      style.value = image ? studioPhotos.images.indexOf(image) : "";
+      style.title = image?.label || "Mixed";
+      status.value = image ? Number(image.number) + " / " + studioPhotos.images.length : "Multiple";
+      status.setAttribute("aria-label", section.name + ", " + style.title);
+      return;
+    }
+    delete style.dataset.source;
     const choices = choicesFor(section);
     if (style.length !== choices.length + 2) {
       const photos = document.createElement("optgroup");
@@ -247,6 +247,11 @@
   }
 
   function render(section) {
+    if (usesStudio(section)) {
+      section.container.dataset.study = "studio";
+      section.artwork.forEach(({element}, i) => studioPhotos.set(element, section.images[i]));
+      return;
+    }
     // Multi-image layouts need a base style while individual frames are replaced.
     const choice = section.choice || (section.images.some(Boolean) ? 1 : 0);
     const main = section.images[0];
@@ -272,6 +277,13 @@
   }
 
   function cycle(delta) {
+    if (usesStudio(active)) {
+      const photos = studioPhotos.images;
+      const start = photos.indexOf(currentImage(active));
+      const index = (start < 0 && delta < 0 ? -1 : start + delta);
+      chooseImage(active, active.target ?? 0, photos[(index + photos.length) % photos.length]);
+      return;
+    }
     // On staging, browse the curated folder from the first arrow press.
     // The style dropdown still offers the original sets and animations.
     if (library.length) {
@@ -297,7 +309,7 @@
   }
 
   function chooseImage(scope, target, image) {
-    for (const section of scope === page ? sections : [scope]) {
+    for (const section of scope === page ? (usesStudio(scope) ? studioSections : sections) : [scope]) {
       section.images[target] = image;
       section.target = image ? target : Math.max(0, section.images.findIndex(Boolean));
       render(section);
@@ -316,9 +328,14 @@
     activate(active);
     scrollPosition = scrollY;
     try {
+      if (layout === first) {
+        sessionStorage.setItem(studioKey, JSON.stringify(studioSections.map(s => ({
+          target: s.target, ids: s.images.map(image => Number(image.number))
+        }))));
+      }
       sessionStorage.setItem(storageKey, JSON.stringify(sections.map(section => section.choice)));
       if (library.length) {
-        const frames = sections.map(s => ({target: s.target, files: s.images.map(image => image?.file)}));
+        const frames = sections.map(s => usesStudio(s) ? null : ({target: s.target, files: s.images.map(image => image?.file)}));
         sessionStorage.setItem(storageKey + ":desktop", JSON.stringify(frames));
       }
     } catch { /* The controls still work if browser storage is disabled. */ }
@@ -333,12 +350,23 @@
 
   // Start the first concept on Illustration while respecting saved picker choices.
   if (layout === first) {
+    const defaults = [[30], [4], [63, 12, 48], [37], [14], [73]];
+    let stored;
+    try { stored = JSON.parse(sessionStorage.getItem(studioKey)); } catch {}
+    studioSections.forEach((section, i) => {
+      const saved = stored?.[i];
+      section.images = defaults[i].map((id, j) =>
+        studioPhotos.images[saved?.ids?.[j] - 1] || studioPhotos.images[id - 1]);
+      section.target = section.images[saved?.target] ? saved.target : 0;
+      render(section);
+    });
     hero.choice = 2;
     render(hero);
   }
   try {
     const saved = savedSections(storageKey);
     if (Array.isArray(saved)) sections.forEach((section, i) => {
+      if (usesStudio(section)) return;
       const choice = saved[i];
       if (choicesFor(section).includes(choice)) {
         section.choice = choice;
@@ -348,13 +376,15 @@
   } catch { /* Start with the original page when stored choices are unavailable. */ }
 
   // The desktop catalogue is optional and is never requested on a hosted site.
-  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  if (local || layout === first) {
     import("./hero-library.js").then(async ({loadImages, mountLibrary}) => {
-      library = await loadImages();
-      if (!library.length) return;
+      if (local) library = await loadImages().catch(() => []);
+      if (!library.length && layout !== first) return;
       try {
         const saved = savedSections(storageKey + ":desktop");
         sections.forEach((section, i) => {
+          if (usesStudio(section)) return;
           const entry = saved?.[i];
           if (!entry || !Array.isArray(entry.files)) return;
           section.images = section.artwork.map((_, j) => library.find(item => item.file === entry.files[j]));
@@ -362,7 +392,9 @@
           render(section);
         });
       } catch { /* Desktop images can still be chosen without storage. */ }
-      mountLibrary(toolbar, library, () => active, currentImage, chooseImage);
+      mountLibrary(toolbar, scope => usesStudio(scope) ? studioPhotos.images : library,
+        () => active, currentImage, chooseImage, usesStudio);
+      toolbar.classList.toggle("no-hero-library", !library.length);
       previous.title = "Previous photo or illustration (←)";
       next.title = "Next photo or illustration (→)";
       activate(active);
@@ -371,7 +403,10 @@
 
   previous.addEventListener("click", () => cycle(-1));
   next.addEventListener("click", () => cycle(1));
-  style.addEventListener("change", () => choose(Number(style.value)));
+  style.addEventListener("change", () => {
+    if (usesStudio(active)) chooseImage(active, active.target ?? 0, studioPhotos.images[Number(style.value)]);
+    else choose(Number(style.value));
+  });
   select.addEventListener("change", () => {
     activate(sections[select.selectedIndex] ?? page);
     active.container?.scrollIntoView({block:"center", behavior:"instant"});
@@ -405,7 +440,13 @@
   document.addEventListener("click", event => {
     railClicked = !!event.target.closest(".event-rail article");
     const selected = sections.findLast(({container}) => container.contains(event.target));
-    if (selected) activate(selected);
+    if (selected) {
+      if (usesStudio(selected)) {
+        const slot = selected.artwork.findIndex(({element}) => element.contains(event.target));
+        if (slot >= 0) selected.target = slot;
+      }
+      activate(selected);
+    }
   });
   document.addEventListener("keydown", event => {
     if (event.target.closest(".hero-library")) return;

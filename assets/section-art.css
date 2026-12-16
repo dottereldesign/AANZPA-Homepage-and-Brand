@@ -419,3 +419,30 @@
   .concept .v3-hero[data-collection] .v3-photo { aspect-ratio: .77 }
   .concept-2 .faq[data-study] .faq-intro::after { border-radius: 14px }
 }
+
+/* Homepage 1 uses individually framed Studio photos outside the hero. */
+.art-picker.no-hero-library:not(.studio-active) .library-toggle { display:none }
+.wordmark .site-header[data-study="studio"] {
+  background: linear-gradient(var(--veil),var(--veil)), var(--studio-photo, #111210);
+}
+.wordmark .agenda[data-study="studio"]::before { display:none }
+.agenda-photo { aspect-ratio:3.5; border-radius:10px; margin-bottom:20px }
+.wordmark .concept .agenda-photo,
+.wordmark .concept [data-study="studio"] .photo,
+.wordmark #join .j-art { background:var(--studio-photo, #292c24) }
+.wordmark .shape-strip .photo { cursor:pointer }
+.wordmark footer[data-study="studio"] .giant {
+  background:var(--studio-photo, #555652);
+  background-clip:text;
+  color:transparent;
+}
+.studio-blend { position:relative; overflow:clip }
+.studio-blend::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--studio-layer);
+  mask-image:var(--studio-mask);
+  mask-composite:intersect;
+  pointer-events:none;
+}

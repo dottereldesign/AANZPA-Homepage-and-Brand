@@ -37,7 +37,7 @@ function frameLabel({element}, index) {
   return "Image " + (index + 1);
 }
 
-export function mountLibrary(toolbar, images, getSection, currentImage, apply) {
+export function mountLibrary(toolbar, getImages, getSection, currentImage, apply, usesStudio) {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
   stylesheet.href = new URL("hero-library.css", import.meta.url).href;
@@ -86,12 +86,7 @@ export function mountLibrary(toolbar, images, getSection, currentImage, apply) {
   const grid = dialog.querySelector(".library-grid");
   const search = dialog.querySelector("input");
   const [position, folder] = dialog.querySelectorAll("select");
-  for (const group of new Set(images.map(image => image.folder))) {
-    const name = group === "hero" ? "Hero" : group;
-    const count = images.filter(image => image.folder === group).length;
-    folder.add(new Option(name + " (" + count + ")", group));
-  }
-  folder.hidden = folder.options.length <= 2;
+  let images, tiles;
   const reset = dialog.querySelector(".library-reset");
   const status = dialog.querySelector('[role="status"]');
   const empty = dialog.querySelector(".library-empty");
@@ -102,23 +97,36 @@ export function mountLibrary(toolbar, images, getSection, currentImage, apply) {
     dialog.close();
     apply(scope, target, item);
   }
-  const tiles = images.map(image => {
-    const tile = document.createElement("button");
-    tile.type = "button";
-    tile.title = image.file.split("/").pop();
-    const photo = new Image();
-    photo.alt = "";
-    photo.loading = "lazy";
-    photo.src = image.thumb;
-    const number = document.createElement("span");
-    number.textContent = image.number;
-    const name = document.createElement("span");
-    name.textContent = image.label;
-    tile.append(photo, number, name);
-    tile.addEventListener("click", () => pick(image));
-    grid.append(tile);
-    return tile;
-  });
+  function populate(list) {
+    if (images === list) return;
+    images = list;
+    grid.replaceChildren();
+    folder.length = 1;
+    folder.value = "";
+    for (const group of new Set(images.map(image => image.folder))) {
+      const name = group === "hero" ? "Hero" : group;
+      const count = images.filter(image => image.folder === group).length;
+      folder.add(new Option(name + " (" + count + ")", group));
+    }
+    folder.hidden = folder.options.length <= 2;
+    tiles = images.map(image => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.title = image.file.split("/").pop();
+      const photo = new Image();
+      photo.alt = "";
+      photo.loading = "lazy";
+      photo.src = image.thumb;
+      const number = document.createElement("span");
+      number.textContent = image.number;
+      const name = document.createElement("span");
+      name.textContent = image.label;
+      tile.append(photo, number, name);
+      tile.addEventListener("click", () => pick(image));
+      grid.append(tile);
+      return tile;
+    });
+  }
 
   function filter() {
     const words = search.value.toLowerCase().trim().split(/\s+/);
@@ -140,7 +148,7 @@ export function mountLibrary(toolbar, images, getSection, currentImage, apply) {
     target = Number(position.value) || 0;
     const current = scope.artwork ? scope.images[target] : currentImage(scope);
     if (current && current.folder !== folder.value) folder.value = "";
-    reset.hidden = !current;
+    reset.hidden = usesStudio(scope) || !current;
     tiles.forEach((tile, i) => tile.setAttribute("aria-pressed", String(images[i] === current)));
     filter();
     const selected = tiles[images.indexOf(current)];
@@ -149,9 +157,11 @@ export function mountLibrary(toolbar, images, getSection, currentImage, apply) {
 
   open.addEventListener("click", () => {
     scope = getSection();
+    populate(getImages(scope));
+    dialog.querySelector("h2").textContent = usesStudio(scope) ? "AANZPA Photography" : "Photos and illustrations";
     dialog.querySelector(".library-context").textContent = scope.artwork
       ? document.title + "  /  " + scope.name
-      : document.title + "  /  First image in each section";
+      : document.title + (usesStudio(scope) ? "  /  First image in each section except hero" : "  /  First image in each section");
     position.replaceChildren();
     position.hidden = !scope.artwork || scope.artwork.length < 2;
     if (!position.hidden) {
