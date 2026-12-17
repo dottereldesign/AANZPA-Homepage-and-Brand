@@ -38,11 +38,15 @@
   <script src="assets/dropdowns.js" defer></script>
   <link rel="stylesheet" href="assets/about-intro.css">
   <link rel="stylesheet" href="assets/method-icons.css">
+  <link rel="stylesheet" href="assets/fonts/pairings.css">
   <script src="assets/method-icons.js" defer></script>
   <script>
     const paletteKey = 'aanzpa.homepage1.theme';
     const radiusKey = 'aanzpa.homepage1.radius';
+    const fontKey = 'aanzpa.homepage1.fonts';
     try {
+      const fonts = localStorage.getItem(fontKey);
+      if (fonts === '2' || fonts === '3') document.documentElement.dataset.fonts = fonts;
       if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
       const saved = localStorage.getItem(paletteKey);
       if (saved === 'original') delete document.documentElement.dataset.theme;
@@ -516,6 +520,12 @@
    </section>
   </main>
   <template id="homepage-themes">
+    <div class="font-options" role="group" aria-label="Font pairing">
+      <span>Fonts · Heading / Body</span>
+      <button type="button" data-fonts="1"><b>1</b><span>Inter<small>Inter</small></span></button>
+      <button type="button" data-fonts="2"><b>2</b><span>Fraunces<small>Source Sans 3</small></span></button>
+      <button type="button" data-fonts="3"><b>3</b><span>Space Grotesk<small>DM Sans</small></span></button>
+    </div>
     <div class="palette-options" role="group" aria-label="Homepage colour theme">
       <button class="palette-button" type="button" data-palette="original">Original</button>
       <button class="palette-button" type="button" data-palette="sunset"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Sunset</button>
@@ -594,6 +604,20 @@
         });
         updateRadius();
         menu.append(radius, document.querySelector('#homepage-themes').content);
+        const fontButtons = menu.querySelectorAll('.font-options button');
+        function setFonts(pair) {
+          root.dataset.fonts = pair;
+          for (const button of fontButtons) {
+            button.setAttribute('aria-pressed', String(button.dataset.fonts === pair));
+          }
+        }
+        setFonts(root.dataset.fonts || '1');
+        for (const button of fontButtons) {
+          button.addEventListener('click', () => {
+            setFonts(button.dataset.fonts);
+            try { localStorage.setItem(fontKey, button.dataset.fonts); } catch {}
+          });
+        }
       }
 
       const paletteButtons = document.querySelectorAll('.palette-button');
