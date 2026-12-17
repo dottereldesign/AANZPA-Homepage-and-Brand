@@ -15,7 +15,17 @@
 .city-head h2 {width:100%}
 .regions-intro {max-width:72ch;text-wrap:balance}
 .city-head a,.city-head button,.back-city {font-size:14px;font-weight:600;color:inherit;background:none;padding:12px 16px;border:1px solid var(--rule);border-radius:32px}
-.city-head button {order:1}
+.city-head .change-country:not([hidden]) {
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  padding:10px 21px 10px 16px;border:0;font:650 15px/1.2 Inter,sans-serif;
+  background:var(--sun,#ffd860);color:#15151c;
+}
+.city-head .change-country:is(:hover,:focus-visible) {background:var(--ink);color:var(--wash)}
+.city-head .change-country:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .change-country svg {transition:transform .18s ease}
+  .change-country:hover svg {transform:translateX(-3px)}
+}
 .city-head a {order:2}
 .city-head button:hover,.back-city:hover,.city-head a:hover {background:var(--soft)}
 .city-panels {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;align-items:start}

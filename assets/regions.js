@@ -26,7 +26,10 @@
   const reset = document.createElement('button');
   reset.className = 'change-country';
   reset.type = 'button';
-  reset.textContent = '← Back';
+  reset.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 12H4m7-7-7 7 7 7"/>
+  </svg>Back`;
   region.querySelector('.city-head').append(reset);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   // One timeline per interaction. Cancel unfinished entrances on fast navigation.
