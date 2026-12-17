@@ -18,9 +18,9 @@
 .city-head .change-country:not([hidden]) {
   display:inline-flex;align-items:center;gap:9px;min-height:44px;
   padding:10px 21px 10px 16px;border:0;font:650 15px/1.2 Inter,sans-serif;
-  background:var(--sun,#ffd860);color:#15151c;
+  background:#202126;color:#fff;
 }
-.city-head .change-country:is(:hover,:focus-visible) {background:var(--ink);color:var(--wash)}
+.city-head .change-country:is(:hover,:focus-visible) {background:#393b43;color:#fff}
 .city-head .change-country:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference) {
   .change-country svg {transition:transform .18s ease}
