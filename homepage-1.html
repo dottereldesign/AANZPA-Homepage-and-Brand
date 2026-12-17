@@ -46,7 +46,7 @@
     const fontKey = 'aanzpa.homepage1.fonts.v2';
     try {
       const fonts = localStorage.getItem(fontKey);
-      if (/^(?:[1-5]|7)$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
+      if (/^[12357]$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
       if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
       const saved = localStorage.getItem(paletteKey);
       if (saved === 'original') delete document.documentElement.dataset.theme;
@@ -528,9 +528,8 @@
           <option value="1">01 · Inter / Inter</option>
           <option value="2">02 · Manrope / Inter</option>
           <option value="3">03 · Poppins / Open Sans</option>
-          <option value="4">04 · Rubik / Karla</option>
-          <option value="5">05 · Montserrat / Lato</option>
-          <option value="7">06 · Plus Jakarta Sans / Nunito Sans</option>
+          <option value="5">04 · Montserrat / Lato</option>
+          <option value="7">05 · Plus Jakarta Sans / Nunito Sans</option>
         </select></div>
         <button type="button" aria-label="Next font pairing">→</button>
       </div>
