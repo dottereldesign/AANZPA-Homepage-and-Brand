@@ -72,6 +72,17 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .calendar ol {padding:8px 0}
 .calendar li {line-height:1.4;border-bottom:1px solid #85858555;padding:10px 0}
 .calendar small {display:block;margin-top:4px}
+.agenda :is(ul,ol) li {padding:0}
+.agenda .agenda-event {
+  display:flex;align-items:baseline;gap:16px;width:100%;padding:8px 0;
+  color:inherit;text-decoration:none;
+}
+.agenda ol .agenda-event {padding-block:10px}
+.agenda .agenda-event:is(:hover,:focus-visible) {background-color:color-mix(in srgb,currentColor 6%,transparent)}
+.agenda .agenda-event:focus-visible {outline:2px solid currentColor;outline-offset:1px}
+@media (prefers-reduced-motion:no-preference) {
+  .agenda-event {transition:background-color .18s ease}
+}
 .statement {display:grid;grid-template-columns:1fr 1.75fr;gap:20px}
 .statement h2 {max-width:21ch}
 .v1-about,.concept-1 .faq {background:var(--paper)}
