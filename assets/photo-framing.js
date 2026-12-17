@@ -13,7 +13,9 @@ function createPhotoFraming({toolbar, sections, hero, names, activate, render, g
   const imageId = ({section, index}) => section.images[index]?.file || names[section.choice];
   const cropId = slot => slot.name + "/" + imageId(slot);
   const label = ({section, index}) => section.images[index]?.label || names[section.choice];
-  let crops = {};
+  let crops = {
+    "About · Centre/studio79/46.webp": {zoom: 170, x: -10.5, y: -14.5}
+  };
   const cropFor = (section, i) => crops[cropId(slotFor(section, i))] || original;
   let current, drag, saved, timer, userEdited = false;
   let status = "Ready";
