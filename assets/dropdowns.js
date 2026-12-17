@@ -1,8 +1,5 @@
 (() => {
   const bar = document.querySelector(".site-header");
-  const styles = ["Encounter", "Index", "Tiles", "Sidebar", "Outline", "Glass", "Editorial", "Tags", "Photography", "Guide"];
-  const key = "aanzpa.homepage1.dropdown";
-  const pickers = [];
   const resources = {
     "About Membership": ["Membership categories", "M2 5h20v14H2zM8 8a2 2 0 1 0 .01 0M5 16q3-5 6 0m3-6h5m-5 4h4"],
     "Currency": ["Practice requirements", "M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6"],
@@ -32,40 +29,12 @@
     "Role Training": ["Practice for everyday life", "M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"]
   };
 
-  function choose(n, save) {
-    const value = (n + styles.length) % styles.length;
-    bar.dataset.dropdown = value + 1;
-    for (const picker of pickers) picker.selectedIndex = value;
-    if (!save) return;
-    try { localStorage.setItem(key, value + 1); } catch {}
-    const url = new URL(location.href);
-    url.searchParams.set("dropdown", value + 1);
-    history.replaceState(history.state, "", url);
-  }
-
   for (const panel of bar.querySelectorAll(".subnav .nav-panel")) {
     const [lead, ...links] = panel.children;
     const title = panel.previousElementSibling.textContent;
-    const tools = document.createElement("div");
-    tools.className = "drop-tools";
-    tools.innerHTML = '<button type="button" aria-label="Previous dropdown style">←</button><select aria-label="Dropdown style"></select><button type="button" aria-label="Next dropdown style">→</button>';
-    const [prev, select, next] = tools.children;
-    styles.forEach((name, i) => select.add(new Option(String(i + 1).padStart(2, "0") + " / 10 · " + name)));
-    pickers.push(select);
-    const step = delta => choose(select.selectedIndex + delta, true);
-    prev.onclick = () => step(-1);
-    next.onclick = () => step(1);
-    select.onchange = () => choose(select.selectedIndex, true);
-    tools.onkeydown = event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      step(event.key === "ArrowLeft" ? -1 : 1);
-    };
     const grid = document.createElement("div");
     grid.className = "drop-grid";
     panel.classList.add("drop");
-    panel.classList.toggle("drop-methods", title === "Psychodrama");
     panel.classList.toggle("drop-publications", title === "Publications");
     lead.className = "drop-lead";
     lead.insertAdjacentHTML("beforeend", '<span class="link-arrow" aria-hidden="true"></span>');
@@ -74,11 +43,40 @@
       a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><span>${a.textContent}<small>${caption}</small></span>`;
       grid.append(a);
     });
-    panel.prepend(tools);
     panel.append(grid);
   }
-  let saved;
-  try { saved = localStorage.getItem(key); } catch {}
-  const requested = Number(new URL(location.href).searchParams.get("dropdown") || saved);
-  choose(styles[requested - 1] ? requested - 1 : 0, false);
+
+  const desktop = matchMedia("(min-width:981px) and (hover:hover)");
+  for (const menu of bar.querySelectorAll(".subnav")) {
+    const trigger = menu.querySelector("summary");
+    let openTimer, closeTimer, openedByHover = false;
+    trigger.addEventListener("pointerenter", event => {
+      if (!desktop.matches || event.pointerType !== "mouse" || menu.open) return;
+      // Crossing a neighbouring label on the way to a wide panel shouldn't switch it.
+      const open = () => {
+        if (menu.open) return;
+        menu.open = true;
+        openedByHover = true;
+      };
+      if (bar.querySelector(".subnav[open]")) openTimer = setTimeout(open, 160);
+      else open();
+    });
+    trigger.addEventListener("pointerleave", () => clearTimeout(openTimer));
+    // A click following hover should keep the menu open. Touch and keyboard
+    // users retain the native details toggle.
+    trigger.addEventListener("click", event => {
+      if (event.detail && desktop.matches && openedByHover && menu.open) event.preventDefault();
+      openedByHover = false;
+    });
+    menu.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+    menu.addEventListener("pointerleave", event => {
+      if (!desktop.matches || event.pointerType !== "mouse") return;
+      closeTimer = setTimeout(() => {
+        if (!panelHasFocus(menu)) menu.open = false;
+      }, 320);
+    });
+  }
+  function panelHasFocus(menu) {
+    return menu.querySelector(".nav-panel").contains(document.activeElement);
+  }
 })();
