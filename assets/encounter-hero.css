@@ -89,7 +89,7 @@
   to { transform: translate3d(0, 0, 0) }
 }
 .glow-switch:not([hidden]) {
-  position: fixed; z-index: 98; right: 116px; bottom: 8px;
+  position: fixed; z-index: 98; right: 60px; bottom: 8px;
   display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px;
   background: #202638; color: white; border-radius: 8px; border: 0;
   box-shadow: 0 4px 18px #10172336, inset 0 0 0 1px #ffffff38;

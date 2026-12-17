@@ -12,8 +12,8 @@
   const switcher = document.createElement("div");
   switcher.className = "page-switcher";
   switcher.innerHTML = `
-    <button type="button" class="switcher-toggle" aria-expanded="false" aria-controls="switcher-pages">
-      Pages <span class="switcher-icon" aria-hidden="true"></span>
+    <button type="button" class="switcher-toggle" aria-label="Pages menu" aria-expanded="false" aria-controls="switcher-pages">
+      <span class="switcher-icon" aria-hidden="true"></span>
     </button>
     <div class="switcher-fold" inert>
       <nav id="switcher-pages" class="switcher-links" aria-label="Homepage switcher"></nav>
@@ -27,6 +27,44 @@
     link.textContent = label;
     if (path === current) link.setAttribute("aria-current", "page");
     nav.append(link);
+  }
+
+  const loginLinks = document.querySelectorAll('.site-header a[href$="/wp-login.php"], footer a[href$="/wp-login.php"]');
+  if (loginLinks.length) {
+    const key = "aanzpa.preview.member";
+    const preview = document.createElement("button");
+    preview.type = "button";
+    preview.className = "member-preview";
+    preview.setAttribute("role", "switch");
+    preview.setAttribute("aria-label", "Preview logged-in view");
+    preview.innerHTML = '<span><small>Member preview</small><span></span></span><i aria-hidden="true"></i>';
+    nav.prepend(preview);
+    const accounts = Array.from(loginLinks, login => {
+      const logout = document.createElement("button");
+      logout.type = "button";
+      logout.className = "preview-logout";
+      logout.textContent = "Logout";
+      logout.title = "Return to the logged-out preview";
+      logout.onclick = () => setMember(false);
+      return {login, logout};
+    });
+    function setMember(active) {
+      preview.setAttribute("aria-checked", String(active));
+      preview.querySelector("span span").textContent = active ? "Logged in" : "Logged out";
+      accounts.forEach(({login, logout}) => {
+        if (active) login.replaceWith(logout);
+        else logout.replaceWith(login);
+      });
+      try { sessionStorage.setItem(key, String(active)); } catch {}
+    }
+    function restoreMember() {
+      let saved = false;
+      try { saved = sessionStorage.getItem(key) === "true"; } catch {}
+      setMember(saved);
+    }
+    restoreMember();
+    window.addEventListener("pageshow", restoreMember);
+    preview.onclick = () => setMember(preview.getAttribute("aria-checked") !== "true");
   }
 
   function setOpen(open) {

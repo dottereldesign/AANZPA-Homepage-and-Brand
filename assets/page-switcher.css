@@ -7,7 +7,7 @@
   display: grid;
   grid-template-rows: 0fr auto;
   grid-template-areas: "links" "toggle";
-  width: 100px;
+  width: 44px;
   max-width: calc(100vw - 16px);
   box-sizing: border-box;
   overflow: hidden;
@@ -24,9 +24,9 @@
   width: 100%;
   min-height: 44px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  padding: 0 15px;
+  padding: 0 14px;
   margin: 0;
   border: 0;
   border-radius: 8px;
@@ -36,6 +36,28 @@
   cursor: pointer;
 }
 .page-switcher .switcher-toggle:hover { background: #ffffff12 }
+.page-switcher .member-preview {
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; padding:10px; margin:0 0 5px; text-align:left;
+  color:inherit; background:#ffffff0e; font:inherit; border:0; border-radius:6px;
+  white-space:nowrap; cursor:pointer;
+}
+.member-preview small {display:block; color:#ccd3e4; font:450 12px/1.6 Inter,sans-serif}
+.member-preview i {width:38px; padding:3px; border-radius:20px; background:#66718b}
+.member-preview i::before {
+  content:""; display:block; border-radius:50%; width:16px; height:16px; background:white;
+}
+.member-preview[aria-checked=true] i {background:#8ce6be}
+.member-preview[aria-checked=true] i::before {transform:translateX(16px); background:#112b28}
+.page-switcher .member-preview:hover {background:#ffffff20}
+.utility .preview-logout, footer .preview-logout {
+  font:inherit; color:inherit; background:none; padding:0; border:0; border-radius:0; cursor:pointer;
+}
+.utility .preview-logout {min-height:34px}
+.preview-logout:hover {text-decoration:underline; text-underline-offset:.22em}
+@media (prefers-reduced-motion:no-preference) {
+  .member-preview i::before {transition:transform .2s ease}
+}
 .switcher-icon { position: relative; width: 16px; height: 16px }
 .switcher-icon::before,.switcher-icon::after {
   content: ""; position: absolute; left: 1px; right: 1px; top: 7px;
