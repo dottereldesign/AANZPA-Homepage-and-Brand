@@ -34,7 +34,7 @@
     const key = "aanzpa.preview.member";
     const preview = document.createElement("button");
     preview.type = "button";
-    preview.className = "member-preview";
+    preview.className = "member-preview preview-switch";
     preview.setAttribute("role", "switch");
     preview.setAttribute("aria-label", "Preview logged-in view");
     preview.innerHTML = '<span><small>Member preview</small><span></span></span><i aria-hidden="true"></i>';

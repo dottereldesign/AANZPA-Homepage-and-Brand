@@ -41,7 +41,9 @@
   <script src="assets/method-icons.js" defer></script>
   <script>
     const paletteKey = 'aanzpa.homepage1.theme';
+    const radiusKey = 'aanzpa.homepage1.radius';
     try {
+      if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
       const saved = localStorage.getItem(paletteKey);
       if (saved === 'original') delete document.documentElement.dataset.theme;
       else if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
@@ -572,7 +574,27 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const menu = document.querySelector('#switcher-pages');
-      if (menu) menu.append(document.querySelector('#homepage-themes').content);
+      if (menu) {
+        const radius = document.createElement('button');
+        radius.type = 'button';
+        radius.className = 'preview-switch';
+        radius.setAttribute('role', 'switch');
+        radius.setAttribute('aria-label', 'Border Radius');
+        radius.innerHTML = '<span><small>Border Radius</small><span></span></span><i aria-hidden="true"></i>';
+        const root = document.documentElement;
+        function updateRadius() {
+          const straight = root.classList.contains('straight-corners');
+          radius.setAttribute('aria-checked', String(!straight));
+          radius.querySelector('span span').textContent = straight ? 'Straight' : 'Rounded';
+        }
+        radius.addEventListener('click', () => {
+          const straight = root.classList.toggle('straight-corners');
+          updateRadius();
+          try { localStorage.setItem(radiusKey, straight ? 'straight' : 'rounded'); } catch {}
+        });
+        updateRadius();
+        menu.append(radius, document.querySelector('#homepage-themes').content);
+      }
 
       const paletteButtons = document.querySelectorAll('.palette-button');
       const colours = {

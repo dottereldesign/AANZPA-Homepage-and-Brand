@@ -1,4 +1,8 @@
 /* Shared type and controls for the three canvas studies. */
+/* Override component corners only while previewing the straight layout. */
+html.straight-corners *,
+html.straight-corners *::before,
+html.straight-corners *::after { border-radius:0 !important }
 body:has(.concept) {gap:0;justify-content:flex-start}
 .concept {--red:#cc3434;--paper:#fffaf1;color:#242422;background:white;font-family:Inter,Arial,sans-serif}
 .concept :is(h1,h2,h3,p,figure,ul,ol) {margin:0}
