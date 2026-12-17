@@ -145,10 +145,19 @@
   // Only the three companion illustration sets share the original Illustration hero.
   const hero = sections.find(section => section.container.matches(".hero"));
   const allChoices = names.map((_, i) => i);
-  const heroChoices = allChoices.filter(i => !Object.hasOwn(illustrations, folderFor(i)));
+  // Keep the previous choice IDs stable for saved framing. The first homepage
+  // cycles the original illustration and the new photographs as one set.
+  const illustration = original.indexOf("Illustration");
+  const earlier = allChoices.filter(i => !Object.hasOwn(illustrations, folderFor(i)));
+  const films = ["Dusk", "Listener", "Encounter", "In focus", "Exchange",
+    "Gesture", "Mirror", "Silver", "Chairs", "Turning"];
+  const filmChoices = layout === first ? [illustration, ...films.map((_, i) => names.length + i)] : [];
+  if (layout === first) names.push(...films);
+  const otherHeroes = earlier.filter(id => !filmChoices.includes(id));
+  const heroChoices = [...filmChoices, ...otherHeroes];
   const choicesFor = section => section === hero ? heroChoices : allChoices;
   const pageChoice = (section, choice) =>
-    section === hero && !heroChoices.includes(choice) ? original.indexOf("Illustration") : choice;
+    section === hero && !heroChoices.includes(choice) ? illustration : choice;
 
   const usesStudio = section => layout === first && section !== hero;
   const studioSections = sections.filter(usesStudio);
@@ -247,15 +256,21 @@
     delete style.dataset.source;
     const choices = choicesFor(section);
     if (style.length !== choices.length + 2) {
+      const series = document.createElement("optgroup");
+      series.label = "Hero backgrounds";
+      const archive = document.createElement("optgroup");
+      archive.label = "Earlier options";
       const photos = document.createElement("optgroup");
       photos.label = "Workshop photos";
       const symbols = document.createElement("optgroup");
       symbols.label = "Encounter metaphors";
       style.replaceChildren();
       for (const i of choices) {
-        const group = isMetaphor(i) ? symbols : isWorkshop(i) ? photos : style;
+        const group = filmChoices.includes(i) ? series : isMetaphor(i) ? symbols :
+          isWorkshop(i) ? photos : filmChoices.length ? archive : style;
         group.append(new Option(names[i], i));
       }
+      if (series.childElementCount) style.append(series, archive);
       if (photos.childElementCount) style.append(photos);
       if (symbols.childElementCount) style.append(symbols);
       style.append(custom, mixed);
@@ -273,8 +288,13 @@
       return;
     }
     style.value = section.choice ?? "";
-    status.value = section.choice === null ? "Multiple" : (choices.indexOf(section.choice) + 1) + " / " + choices.length;
+    const sequence = section === hero ? heroSequence() : choices;
+    status.value = section.choice === null ? "Multiple" : (sequence.indexOf(section.choice) + 1) + " / " + sequence.length;
     status.setAttribute("aria-label", section.name + ", " + (names[section.choice] ?? "Mixed"));
+  }
+
+  function heroSequence() {
+    return filmChoices.includes(hero.choice) ? filmChoices : otherHeroes;
   }
 
   function render(section) {
@@ -288,6 +308,9 @@
     // Multi-image layouts need a base style while individual frames are replaced.
     const choice = section.choice || (section.images.some(Boolean) ? 1 : 0);
     const main = section.images[0];
+    const film = section === hero && !main ? filmChoices.indexOf(choice) : -1;
+    if (film > 0) section.container.dataset.film = film;
+    else delete section.container.dataset.film;
     if (choice) section.container.dataset.study = main ? "desktop" : String(choice);
     else delete section.container.dataset.study;
     const folder = folderFor(choice);
@@ -299,6 +322,9 @@
       const image = section.images[index];
       if (image) {
         element.style.setProperty("--artwork", 'url("' + (thumb ? image.thumb : image.url) + '")');
+      } else if (film > 0) {
+        const url = new URL("../hero-film/" + String(film).padStart(2, "0") + ".webp", scriptRoot);
+        element.style.setProperty("--artwork", 'url("' + url.href + '")');
       } else if (choice) {
         const path = folder ? folder + "/" + (thumb ? "small/" : "") + slot : files[choice - 1];
         const url = new URL(path + ".webp", scriptRoot);
@@ -317,16 +343,15 @@
       chooseImage(active, active.target ?? 0, photos[(index + photos.length) % photos.length]);
       return;
     }
-    // On staging, browse the curated folder from the first arrow press.
-    // The style dropdown still offers the original sets and animations.
-    if (library.length) {
+    // On Homepage 1 the local library takes over only after choosing a file.
+    if (library.length && (layout !== first || currentImage(active))) {
       const image = currentImage(active);
       const start = image ? library.indexOf(image) : (delta > 0 ? -1 : 0);
       const index = (start + library.length + delta) % library.length;
       chooseImage(active, active.target ?? 0, library[index]);
       return;
     }
-    const choices = choicesFor(active);
+    const choices = active === hero ? heroSequence() : choicesFor(active);
     const index = choices.indexOf(active.choice ?? 0);
     choose(choices[(index + choices.length + delta) % choices.length]);
   }
@@ -404,7 +429,7 @@
       section.target = section.images[saved?.target] ? saved.target : 0;
       render(section);
     });
-    hero.choice = 2;
+    hero.choice = illustration;
     render(hero);
   }
   try {

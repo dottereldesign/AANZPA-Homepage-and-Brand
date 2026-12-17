@@ -420,6 +420,24 @@
   .concept-2 .faq[data-study] .faq-intro::after { border-radius: 14px }
 }
 
+/* Size the photos from the width so opening the calendar never zooms the faces. */
+.concept .v1-hero[data-film] { --stage: #081e21 }
+.concept .v1-hero[data-film] .backdrop {
+  background:
+    radial-gradient(ellipse 40% 32vw at 50% min(31vw, 530px), #041116a8 10%, #04111670 56%, transparent),
+    linear-gradient(transparent 52vw, var(--stage) 66vw),
+    var(--artwork) center top / 100% auto no-repeat var(--stage);
+}
+/* Keep the profile edges clear of the copy in the two-person close-up. */
+.concept .v1-hero[data-film="3"] .backdrop { background-size: auto, auto, 108% auto }
+@media (max-width: 760px) {
+  .concept .v1-hero[data-film] .backdrop {
+    background:
+      linear-gradient(transparent 36vw, var(--stage) 66vw),
+      var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+}
+
 /* Homepage 1 uses individually framed Studio photos outside the hero. */
 .art-picker.studio-active .art-style output { white-space:nowrap; left:0; right:0 }
 .art-picker.no-hero-library:not(.studio-active) .library-toggle { display:none }
