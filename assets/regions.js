@@ -33,11 +33,11 @@
     {name:'Cascade', from:{transform:'translateY(28px)'}, gap:75, order:'down'},
     {name:'West to east', from:{transform:'translateX(-48px)'}, gap:90, order:'east'},
     {name:'Ripple', from:{transform:'scale(.78)'}, gap:95, order:'centre', spring:true},
-    {name:'Curtain', from:{clipPath:'inset(0 100% 0 0)'}, gap:66, order:'east', reverse:true},
+    {name:'Curtain', from:{clipPath:'inset(0 100% 0 0)'}, gap:66, order:'east'},
     {name:'Crossing', from:{transform:'translateX(46px)'}, gap:78, order:'pairs', alternate:true},
     {name:'Focus', from:{filter:'blur(9px)',transform:'scale(1.06)'}, gap:48, order:'centre'},
     {name:'Fold', from:{transform:'perspective(780px) rotateX(-68deg) translateY(16px)'}, gap:83, order:'down'},
-    {name:'Northbound', from:{transform:'translateY(-32px)',clipPath:'inset(100% 0 0 0)'}, gap:95, order:'up', reverse:true},
+    {name:'Northbound', from:{transform:'translateY(-32px)',clipPath:'inset(100% 0 0 0)'}, gap:95, order:'up'},
     {name:'Spring', from:{transform:'translateY(32px) scale(.88)'}, gap:72, order:'zigzag', spring:true},
     {name:'Converge', from:{clipPath:'inset(0 48% 0 48%)',transform:'scale(1.08)'}, gap:110, order:'edges'}
   ];
@@ -91,12 +91,7 @@
       const pos = ordered.indexOf(g);
       const order = motion.order==='centre' ? pos : motion.order==='edges' ? pins.length-1-pos : rank(pos,pins.length);
       const t = delay + (detail ? 0 : order*motion.gap);
-      const circle = point(g);
-      const backwards = motion.reverse || (motion.alternate && i%2);
-      const lineTime = motion.order==='pairs' ? 460 : 340;
-      play(circle,[{opacity:0,transform:'scale(.1)'},{opacity:1,transform:motion.spring?'scale(1.85)':'scale(1.35)'},{opacity:1,transform:'scale(1)'}], t+(backwards?200:0),410);
-      play(g.querySelector('path'),[{strokeDashoffset:backwards?-1:1},{strokeDashoffset:0}],t+(backwards?0:65),lineTime);
-      g.querySelectorAll('text').forEach(label=>enter(label,t+(backwards?0:255),i));
+      // Pins, lines and names stay fixed to the moving country. Only fills and list rows stagger.
       if (regional) play(card.querySelectorAll('polygon')[i],[{opacity:0},{opacity:1}],t,315);
       return t;
     });
