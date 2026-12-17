@@ -19,7 +19,9 @@
   ];
   const panels = region.querySelector('.city-panels');
   const heading = region.querySelector('h2');
+  const intro = region.querySelector('.regions-intro');
   const step = document.createElement('p');
+  step.className = 'regions-step';
   heading.before(step);
   const reset = document.createElement('button');
   reset.className = 'change-country';
@@ -104,6 +106,7 @@
     if (reduce.matches) return;
     enter(step,0);
     enter(heading,45);
+    if (!mode) enter(intro,85);
     if (countryIndex < 0) {
       const items = mode ? cards : choices.querySelectorAll('button');
       items.forEach((node,i)=>enter(node,105+i*125,i));
@@ -159,6 +162,7 @@
   function startFinder(nextMode) {
     mode = nextMode;
     region.dataset.mode = mode;
+    intro.hidden = !!mode;
     choices.hidden = !!mode;
     panels.hidden = !mode;
     title(1,mode ? 'Choose your location' : 'Who are you looking for?');
