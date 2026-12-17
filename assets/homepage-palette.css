@@ -63,8 +63,8 @@ html[data-theme] .concept-1 { --red: var(--flame); --paper: var(--peach); color:
 html[data-theme] .v1-hero[data-study="2"] { --stage: var(--wine) }
 html[data-theme] .v1-hero:not([data-study]) .backdrop { background: var(--wine) }
 html[data-theme] .hero-type h1 { color: var(--sun) }
-html[data-theme] .hero-type .pill { background: var(--sky); color: var(--dark) }
-html[data-theme] .hero-type .pill:hover { background: var(--white) }
+html[data-theme] .hero-type .pill.light { background: var(--sky); color: var(--dark) }
+html[data-theme] .hero-type .pill.light:hover { background: var(--white) }
 html[data-theme] .agenda { background: var(--white); color: var(--dark); border-top: 6px solid var(--flame) }
 html[data-theme] .agenda :is(h2,b,summary), html[data-theme] .v1-about .kicker { color: var(--wine) }
 html[data-theme] .v1-about { --intro-ink: var(--wine) }

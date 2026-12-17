@@ -26,6 +26,14 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .v1-hero {display:grid;justify-items:center;text-align:center;color:white;gap:clamp(36px,5vw,88px);padding-top:10vw;overflow-x:clip}
 .v1-hero .backdrop {z-index:-2;bottom:4px;background:linear-gradient(140deg,#b02d31,#92232b 70%,#7e2129)}
 .v1-hero .hero-type>p {margin-inline:auto}
+.v1-hero .hero-actions {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.v1-hero .hero-actions .pill {justify-content:center;min-width:8.5em;text-shadow:none}
+.v1-hero .hero-actions .outline {color:white;background:transparent;border-color:currentColor}
+.v1-hero .hero-actions .outline:hover {text-decoration:underline}
+.v1-hero .hero-actions .pill:focus-visible {outline:2px solid white;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference) {
+  html:has(#whats-on:target) {scroll-behavior:smooth}
+}
 .v1-hero .kicker {max-width:39ch;text-wrap:balance;font-size:clamp(15px,1.2vw,20px);margin-block:1em 0}
 .v1-hero .kicker strong {font-weight:680}
 .v1-hero .hero-symbol {display:block;width:clamp(130px,15vw,254px);height:auto;overflow:visible;margin:0 auto clamp(18px,1.6vw,30px)}
