@@ -46,7 +46,7 @@
     const fontKey = 'aanzpa.homepage1.fonts.v2';
     try {
       const fonts = localStorage.getItem(fontKey);
-      if (/^(?:[1-9]|10|11)$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
+      if (/^(?:[1-5]|7)$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
       if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
       const saved = localStorage.getItem(paletteKey);
       if (saved === 'original') delete document.documentElement.dataset.theme;
@@ -530,12 +530,7 @@
           <option value="3">03 · Poppins / Open Sans</option>
           <option value="4">04 · Rubik / Karla</option>
           <option value="5">05 · Montserrat / Lato</option>
-          <option value="6">06 · Kanit / Inter</option>
-          <option value="7">07 · Plus Jakarta Sans / Nunito Sans</option>
-          <option value="8">08 · Barlow Condensed / Lato</option>
-          <option value="9">09 · Playfair Display / Lato</option>
-          <option value="10">10 · IBM Plex Serif / IBM Plex Sans</option>
-          <option value="11">11 · Lora / Open Sans</option>
+          <option value="7">06 · Plus Jakarta Sans / Nunito Sans</option>
         </select></div>
         <button type="button" aria-label="Next font pairing">→</button>
       </div>
@@ -624,7 +619,7 @@
         const [prev, next] = menu.querySelectorAll('.font-controls button');
         function applyFonts(save) {
           root.dataset.fonts = fonts.value;
-          fonts.previousElementSibling.textContent = fonts.value.padStart(2, '0') + ' / ' + fonts.length;
+          fonts.previousElementSibling.textContent = String(fonts.selectedIndex + 1).padStart(2, '0') + ' / ' + fonts.length;
           const [heading, body] = fonts.selectedOptions[0].text.split(' · ')[1].split(' / ');
           sample.firstElementChild.textContent = heading;
           sample.lastElementChild.textContent = body;

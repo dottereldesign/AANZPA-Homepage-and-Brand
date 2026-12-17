@@ -1,84 +1,4 @@
 @font-face {
-  font-family: 'Barlow Condensed';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./barlow-condensed/barlow-condensed-latin-ext-600-normal.woff2) format('woff2'), url(./barlow-condensed/barlow-condensed-latin-ext-600-normal.woff) format('woff');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./barlow-condensed/barlow-condensed-latin-600-normal.woff2) format('woff2'), url(./barlow-condensed/barlow-condensed-latin-600-normal.woff) format('woff');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url(./ibm-plex-sans/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2'), url(./ibm-plex-sans/ibm-plex-sans-latin-ext-400-normal.woff) format('woff');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url(./ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2) format('woff2'), url(./ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff) format('woff');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./ibm-plex-sans/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2'), url(./ibm-plex-sans/ibm-plex-sans-latin-ext-600-normal.woff) format('woff');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2) format('woff2'), url(./ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff) format('woff');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Serif';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./ibm-plex-serif/ibm-plex-serif-latin-ext-600-normal.woff2) format('woff2'), url(./ibm-plex-serif/ibm-plex-serif-latin-ext-600-normal.woff) format('woff');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'IBM Plex Serif';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(./ibm-plex-serif/ibm-plex-serif-latin-600-normal.woff2) format('woff2'), url(./ibm-plex-serif/ibm-plex-serif-latin-600-normal.woff) format('woff');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Kanit';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url(./kanit/kanit-latin-ext-500-normal.woff2) format('woff2'), url(./kanit/kanit-latin-ext-500-normal.woff) format('woff');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Kanit';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url(./kanit/kanit-latin-500-normal.woff2) format('woff2'), url(./kanit/kanit-latin-500-normal.woff) format('woff');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
   font-family: 'Lato';
   font-style: normal;
   font-display: swap;
@@ -140,22 +60,6 @@
   font-display: swap;
   font-weight: 200 800;
   src: url(./karla/karla-latin-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url(./lora/lora-latin-ext-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url(./lora/lora-latin-wght-normal.woff2) format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
@@ -223,22 +127,6 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url(./playfair-display/playfair-display-latin-ext-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url(./playfair-display/playfair-display-latin-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-display: swap;
@@ -296,34 +184,9 @@
   --body-font: "Lato", Arial, sans-serif;
 }
 
-[data-fonts="6"] {
-  --heading-font: "Kanit", Arial, sans-serif;
-  --body-font: "Inter", Arial, sans-serif;
-}
-
 [data-fonts="7"] {
   --heading-font: "Plus Jakarta Sans", Arial, sans-serif;
   --body-font: "Nunito Sans", Arial, sans-serif;
-}
-
-[data-fonts="8"] {
-  --heading-font: "Barlow Condensed", Arial, sans-serif;
-  --body-font: "Lato", Arial, sans-serif;
-}
-
-[data-fonts="9"] {
-  --heading-font: "Playfair Display", Georgia, serif;
-  --body-font: "Lato", Arial, sans-serif;
-}
-
-[data-fonts="10"] {
-  --heading-font: "IBM Plex Serif", Georgia, serif;
-  --body-font: "IBM Plex Sans", Arial, sans-serif;
-}
-
-[data-fonts="11"] {
-  --heading-font: "Lora", Georgia, serif;
-  --body-font: "Open Sans", Arial, sans-serif;
 }
 
 html[data-fonts]:not([data-fonts="1"]) {
@@ -332,11 +195,10 @@ html[data-fonts]:not([data-fonts="1"]) {
   }
   & :is(h1,h2,h3,.mast-logo,.drop-lead,.finder-choices button,.country-choice) {
     font-family: var(--heading-font);
-    letter-spacing: var(--tracking, -.035em);
+    letter-spacing: -.035em;
   }
   & .giant { font-family:Inter,Arial,sans-serif }
 }
-html:is([data-fonts="8"],[data-fonts="9"],[data-fonts="10"],[data-fonts="11"]) { --tracking:-.02em }
 .font-options {
   border-top:1px solid #ffffff29;
   margin-top:6px;
