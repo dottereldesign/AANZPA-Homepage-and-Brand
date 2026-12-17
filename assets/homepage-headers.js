@@ -17,7 +17,7 @@ const about = submenu("About", [
   ["Regions", "about/regions/"], ["Research", "about/research/"]
 ]);
 const methods = submenu("Psychodrama", [
-  ["About Psychodrama", "about-psychodrama/"],
+  ["Psychodrama", "about-psychodrama/"],
   ...[["Psychodrama","psychodrama"],["Sociodrama","sociodrama"],["Sociometry","sociometry"],["Role Training","role-training"]]
     .map(([label, slug]) => [label, "about-psychodrama/" + slug + "/"])
 ]);
