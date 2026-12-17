@@ -4,7 +4,6 @@
 .j-design a {display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;background: #21231e;color:white;font-weight:600;border-radius:100px;padding:15px 23px;line-height:1.25}
 .j-design a span {transition:transform .2s}
 .j-design a:hover span {transform:translate(2px,-2px)}
-.j-design .j-tag {font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
 .j-row {display:flex;align-items:center;justify-content:space-between;gap:22px}
 .j-design h2 {font-size:min(12vw,179px);font-weight:760;letter-spacing:-.085em;white-space:nowrap;text-align:center}
 .j-design .j-art {display:inline-block;width:1.12em;height:.76em;border-radius:90px;background:var(--artwork,url(studies/gesture.webp)) center 24%/cover no-repeat}
@@ -12,5 +11,4 @@
 @media(max-width:800px){
  .j-design {min-height:0;padding-block:60px}
  .j-row {flex-direction:column;align-items:start}
- .j-design .j-tag {font-size:10px}
 }

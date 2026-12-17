@@ -99,7 +99,7 @@
   function reveal(stage,delay=0) {
     stopMotion();
     if (reduce.matches) return;
-    enter(step,0);
+    if (mode) enter(step,0);
     enter(heading,45);
     if (!mode) enter(intro,85);
     if (countryIndex < 0) {
@@ -271,8 +271,9 @@
   side.className = 'place-side';
   panels.append(side);
   function title(n, text) {
-    step.textContent = (mode === 'regions' ? 'Regional contacts' : mode ? 'Find a practitioner' : 'Our regions') +
-      '  /  Step ' + (mode ? n + 1 : 1) + ' of 4';
+    step.hidden = !mode;
+    step.textContent = mode ? (mode === 'regions' ? 'Regional contacts' : 'Find a practitioner') +
+      '  /  Step ' + (n + 1) + ' of 4' : '';
     heading.textContent = text;
     reset.hidden = !mode;
     reset.textContent = countryIndex < 0 ? '← Start again' : '← Change country';
