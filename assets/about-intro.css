@@ -14,12 +14,7 @@
 .intro-tools[hidden] { display: none }
 .intro-tools select { min-width: 0; font-variant-numeric: tabular-nums }
 .intro-tools button { display: grid; place-items: center; padding: 0; flex-shrink: 0 }
-.intro-tools .intro-replay { background: #242422; color: white; margin-left: 2px }
-.intro-tools .intro-replay:hover { background: #694285 }
 .intro-tools :focus-visible { outline: 2px solid #694285; outline-offset: 2px }
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .intro-tools .intro-replay { display: none }
-}
 
 .v1-about .statement {
   display: block;
@@ -34,16 +29,6 @@
   letter-spacing: -.049em;
   text-wrap: balance;
 }
-.v1-about .ink-word.is-filled { color: var(--intro-ink) }
-@supports (background-clip: text) {
-  .v1-about .ink-word.is-filling {
-    background: linear-gradient(90deg, var(--intro-ink) calc(var(--edge) - 3px), currentColor calc(var(--edge) + 3px));
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-.v1-about .ink-word::selection { background: #332240; color: white; -webkit-text-fill-color: white }
-
 /* 01 · Centred */
 [data-intro="1"] .statement { text-align: center }
 [data-intro="1"] .statement h2 { max-width: 46ch; margin-inline: auto }
@@ -126,7 +111,6 @@
 }
 [data-intro="8"] h2::before, [data-intro="8"] h2::after {
   position: absolute;
-  color: var(--intro-ink);
   font: 760 2.7em/.9 Inter, sans-serif;
   letter-spacing: -.07em;
 }
