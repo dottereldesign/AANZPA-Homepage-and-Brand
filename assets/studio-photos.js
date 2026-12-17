@@ -336,7 +336,7 @@ const studioPhotos = (() => {
     }
   });
   const aboutPortrait = 180;
-  const methodsPoster = 186;
+  const methodsPoster = 192;
   function savedPhoto(section, index, number, catalogueSize) {
     // Earlier saves included the old default, even when only another slot
     // was edited. Keep Photo 100 available for deliberate later selections.

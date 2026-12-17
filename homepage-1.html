@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-NZ">
+<html lang="en-NZ" data-theme="arc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,9 +42,9 @@
   <script>
     const paletteKey = 'aanzpa.homepage1.theme';
     try {
-      const saved = localStorage.getItem(paletteKey) ??
-        (localStorage.getItem('aanzpa.homepage1.sunset') === 'true' ? 'sunset' : 'original');
-      if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
+      const saved = localStorage.getItem(paletteKey);
+      if (saved === 'original') delete document.documentElement.dataset.theme;
+      else if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
     } catch {}
   </script>
 </head>
