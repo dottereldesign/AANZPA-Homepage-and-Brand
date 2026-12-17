@@ -3,7 +3,7 @@
   --intro-ink: #8d5aa7;
   --intro-rule: color-mix(in srgb, var(--intro-ink) 42%, transparent);
   --intro-gap: clamp(12px, 1.2vw, 18px);
-  padding-block: clamp(28px, 3.3vw, 54px) clamp(35px, 4.6vw, 68px);
+  padding-block: clamp(28px, 3.3vw, 54px) var(--section-space);
   scroll-margin-top: 10vh;
 }
 .v1-about .shape-strip { margin-top: clamp(24px, 3.1vw, 46px) }

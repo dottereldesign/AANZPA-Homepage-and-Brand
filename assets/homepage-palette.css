@@ -20,12 +20,12 @@ html[data-theme="forest"], [data-palette="forest"] {
 }
 [data-palette="forest"] .palette-sample i:first-child { background: var(--dark) }
 [data-palette="forest"] .palette-sample i:last-child { background: var(--moss) }
+.wordmark footer { padding-top: var(--section-space) }
 .palette-options {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  margin-top: 36px;
   gap: 10px;
 }
 .palette-button[aria-pressed="true"] { border-color: white; box-shadow: 0 0 0 1px white }

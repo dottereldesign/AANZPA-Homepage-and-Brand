@@ -1,7 +1,7 @@
 #regions {
   --ink:#24142a;--land:#ebdaca;--pin:#ba341c;--wash:#fffbf3;
   --edge:max(4vw,(100vw - 1440px)/2);
-  background:var(--wash);color:var(--ink);padding:clamp(64px,6vw,104px) var(--edge);
+  background:var(--wash);color:var(--ink);padding:var(--section-space) var(--edge);
   overflow:clip;isolation:isolate;position:relative
 }
 /* Keep the section itself available as a stable scroll anchor. Its contents

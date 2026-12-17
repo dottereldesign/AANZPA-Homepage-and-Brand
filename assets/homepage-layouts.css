@@ -9,7 +9,8 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .concept p {line-height:1.55}
 .concept em {font-family:inherit;font-style:normal;color:inherit;opacity:.74}
 .concept .section,.concept .hero {padding-inline:max(clamp(20px,4.4vw,76px),calc((100% - 1360px)/2))}
-.concept .section {padding-block:clamp(58px,7.5vw,118px)}
+.wordmark {--section-space:clamp(48px,5vw,80px)}
+.concept .section {padding-block:var(--section-space,clamp(58px,7.5vw,118px))}
 .concept .kicker,.concept small {font-size:clamp(12px,1vw,15px);line-height:1.35}
 .concept .kicker {font-weight:620;margin-bottom:1.15rem}
 .photo {background:var(--red);position:relative}
@@ -78,7 +79,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
   grid-template-columns:auto 1fr auto;
   align-items:center;
   gap:clamp(28px,5vw,84px);
-  padding:clamp(40px,5vw,80px) max(5vw,(100% - 1360px)/2);
+  padding:var(--section-space) max(5vw,(100% - 1360px)/2);
   color:var(--white,#fffaf1);
   background:var(--wine,#303129);
 }
@@ -173,7 +174,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .rail-controls button {background:#353735;color:white;border-radius:50%;padding:0;width:44px;height:44px}
 .rail-controls button:disabled {opacity:.4;cursor:default}
 @media(max-width:760px){
-  .concept .section {padding-block:50px}
+  .concept .section {padding-block:var(--section-space,50px)}
   .statement,.faq {grid-template-columns:1fr;gap:24px}
   .methods {grid-template-columns:1fr 1fr;grid-template-rows:auto}
   .method-image {grid-area:1 / 1 / 2 / 3;width:52%;justify-self:center}
