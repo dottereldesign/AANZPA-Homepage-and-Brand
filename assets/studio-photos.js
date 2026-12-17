@@ -144,6 +144,10 @@ const studioPhotos = (() => {
       "Soft daylight", "Arc · Turquoise daylight", "Arc · Violet plaster",
       "Arc · Apricot sun", "Arc · Midnight window", "Arc · Mural"
     ].map(title => [title, [31, 9, 70, 61]]),
+    Methods: [
+      "Arc · Violet brush", "Arc · Tangerine brush", "Arc · Mint paper",
+      "Arc · Violet paper", "Arc · White brush"
+    ].map(title => [title, [25, 2, 95, 68]]),
   };
   const assets = new URL(".", document.currentScript.src);
   for (const [folder, entries] of Object.entries(palettes)) {
@@ -314,6 +318,7 @@ const studioPhotos = (() => {
     }
   });
   const aboutPortrait = 180;
+  const methodsPoster = 186;
   function savedPhoto(section, index, number, catalogueSize) {
     // Earlier saves included the old default, even when only another slot
     // was edited. Keep Photo 100 available for deliberate later selections.
@@ -322,5 +327,5 @@ const studioPhotos = (() => {
     }
     return images[number - 1];
   }
-  return {images, set, placement, aboutPortrait, savedPhoto};
+  return {images, set, placement, aboutPortrait, methodsPoster, savedPhoto};
 })();

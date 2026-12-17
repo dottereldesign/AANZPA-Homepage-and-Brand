@@ -419,7 +419,7 @@
 
   // Start the first concept on Illustration while respecting saved picker choices.
   if (layout === first) {
-    const defaults = [[4], [4, 46, studioPhotos.aboutPortrait], [17], [14], [73]];
+    const defaults = [[4], [4, 46, studioPhotos.aboutPortrait], [studioPhotos.methodsPoster], [14], [73]];
     let stored;
     try { stored = savedSections(studioKey); } catch {}
     studioSections.forEach((section, i) => {
