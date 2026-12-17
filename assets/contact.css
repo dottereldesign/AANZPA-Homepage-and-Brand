@@ -1,19 +1,15 @@
 #contact {
   --ink:#27152a;--paper:#fffaf1;--accent:var(--ink);--on:white;
   --line:color-mix(in srgb,currentColor 38%,transparent);
-  color:var(--ink);background:var(--paper);padding:22px max(5vw,(100vw - 1360px)/2) clamp(88px,8vw,145px);
+  color:var(--ink);background:var(--paper);padding:clamp(64px,8vw,145px) max(5vw,(100vw - 1360px)/2);
   position:relative;isolation:isolate;overflow:clip;overflow-anchor:none
 }
-#contact .city-tools {position:relative;z-index:2;margin-bottom:clamp(36px,5vw,74px)}
 .contact-layout {display:grid;grid-template-columns: .85fr 1.15fr;gap:7vw;align-items:start}
-.contact-intro img {display:block;margin-bottom:28px;filter:brightness(0)}
 .contact-intro h2 {font-size:clamp(58px,7.8vw,118px);line-height:.96;letter-spacing:-.075em}
 .contact-intro a {display:inline-block;margin-top:24px;font-weight:530;text-decoration:underline;text-underline-offset:.26em}
-.contact-art {display:none}
 #contact form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;min-width:0}
 #contact form>* {grid-column:1/-1}
 #contact form>:where(label:nth-of-type(-n+2)) {grid-column:auto}
-#contact form p,#contact-note {font-size:13px;line-height:1.45}
 #contact label {display:block;margin:0;font:600 15px/1.4 Inter,sans-serif}
 #contact :is(input,textarea) {
   display:block;width:100%;margin-top:9px;border-radius:0;border:none;border-bottom:1px solid var(--line);
@@ -22,82 +18,14 @@
 #contact textarea {min-height:100px}
 #contact :is(input,textarea):focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .contact-send {display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:6px}
-#contact-note {max-width:24ch}
 .contact-send button {display:flex;align-items:center;gap:24px;background:var(--accent);color:var(--on);font-weight:600;padding:15px 23px;transition:transform .2s}
 .contact-send button:hover {transform:translateY(-2px);text-decoration:underline;text-underline-offset:4px}
 .contact-send button:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
-#contact[data-design="1"] .contact-intro {border-top:1px solid;padding-top:25px}
-#contact[data-design="1"] h2 {max-width:5ch}
-#contact:is([data-design="2"],[data-design="4"],[data-design="6"],[data-design="10"]) .contact-layout {
-  display:block;max-width:780px;margin:auto
-}
-#contact:is([data-design="2"],[data-design="4"],[data-design="6"],[data-design="10"]) .contact-intro {text-align:center;margin-bottom:36px}
-#contact:is([data-design="2"],[data-design="3"],[data-design="4"],[data-design="7"],[data-design="8"],[data-design="9"]) img {display:none}
-#contact:is([data-design="2"],[data-design="3"],[data-design="4"],[data-design="6"],[data-design="8"]) :is(input,textarea) {background:var(--input,#ffffffd9);border:1px solid var(--line);border-radius:12px;padding:13px}
-#contact[data-design="2"] {--paper:#e6eaf3;--ink:#13284c;--accent:#144bec}
-#contact[data-design="2"] form {padding:clamp(20px,4vw,55px);border-radius:28px;background:white;box-shadow:0 16px 58px #15366d12}
-#contact[data-design="2"] h2 {font-size:clamp(44px,5vw,78px)}
-#contact[data-design="3"] {--paper:#f6dcce;--ink:#471729}
-#contact[data-design="3"] .contact-layout {grid-template-columns:1fr 1fr;gap:28px 6vw}
-#contact[data-design="3"] .contact-art {display:block;aspect-ratio:1.7;background:url(studies/training.webp) center 30%/cover;border-radius:200px 200px 200px 0}
-#contact[data-design="3"] form {grid-area:1/2/3/3;align-self:center}
-#contact[data-design="4"] {--paper:#171e1b;--ink:white;--accent:#cdf781;--on:#152410;--input:#17211eab}
-#contact[data-design="4"] .contact-art {display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(#051311b8,#051311e8),url(studies/gathering.webp) center/cover}
-#contact[data-design="4"] button[type=submit] {width:100%;justify-content:center}
-#contact[data-design="4"] #contact-note {max-width:none;margin:auto}
-#contact[data-design="5"] {--paper:#f15f44;--ink:#24183a}
-#contact[data-design="5"] .contact-layout {padding:clamp(24px,5vw,76px);background:#fff8e8;box-shadow:9px 10px var(--ink);gap:4vw}
-#contact[data-design="5"] .contact-intro {border-right:1px dashed;height:100%;padding-right:4vw}
-#contact[data-design="5"] img {padding:14px;height:86px;width:116px;filter:none;border:2px dashed;transform:rotate(-9deg);margin:6px 0 48px}
-#contact[data-design="5"] h2 {font-weight:730;font-size:clamp(52px,6.6vw,108px)}
-#contact[data-design="5"] button[type=submit] {border-radius:0}
-#contact[data-design="6"] {--ink:white;--paper:#16142a;--accent:#ffdf9b;--on:#211122;--input:#14132fa8;background:radial-gradient(ellipse at top,#463475,transparent 72%),#16142a}
-#contact[data-design="6"] img {margin:0 auto 22px;filter:brightness(0) invert(1)}
-#contact[data-design="6"] .contact-art {display:block;position:absolute;inset:-15%;background:url(studies/orbit.webp) center/cover;opacity:.13;z-index:-1}
-#contact[data-design="6"] h2 {font-size:clamp(49px,6vw,92px)}
-#contact[data-design="7"] {--paper:white;--ink:#173e32}
-#contact[data-design="7"] .contact-layout {display:block}
-#contact[data-design="7"] .contact-intro {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:42px}
-#contact[data-design="7"] h2 {text-transform:uppercase;font-weight:790}
-#contact[data-design="7"] form {counter-reset:field;gap:0}
-#contact[data-design="7"] label {grid-column:1/-1;display:grid;align-items:baseline;grid-template-columns:8% 30% 1fr;border-top:1px solid var(--line);padding:14px 0;counter-increment:field;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.045em}
-#contact[data-design="7"] label:before {content:counter(field,decimal-leading-zero);font-size:14px;letter-spacing:0}
-#contact[data-design="7"] :is(input,textarea) {background:#f1f6f3;border:none;padding:14px;margin:0}
-#contact[data-design="7"] form p {margin-bottom:16px}
-#contact[data-design="7"] .contact-send {justify-content:flex-end}
-#contact[data-design="8"] {--paper:#f2efd7;--ink:#3f4220;--accent:#3f4220}
-#contact[data-design="8"] .contact-layout {grid-template-columns:1.2fr .8fr;gap:36px 7vw}
-#contact[data-design="8"] .contact-art {display:block;grid-area:1/2/3/3;background:url(studies/warmup.webp) center 24%/cover;border-radius:50% 50% 12px 12px;align-self:stretch;min-height:440px}
-#contact[data-design="8"] h2 {font-size:clamp(52px,6.3vw,98px)}
-#contact[data-design="9"] {--paper:#173cc4;--ink:white;--accent:#ffdb78;--on:#122459}
-#contact[data-design="9"] .contact-layout {gap:4vw;align-items:center}
-#contact[data-design="9"] h2 {font-size:clamp(69px,9.4vw,150px);font-weight:730}
-#contact[data-design="9"] form {gap:8px}
-#contact[data-design="9"] label {padding:20px;border-radius:18px;color:#181530;background:#ffc7cf}
-#contact[data-design="9"] label:nth-of-type(2) {background:#ffdc86}
-#contact[data-design="9"] label:nth-of-type(3) {background:#c9d1ff}
-#contact[data-design="9"] label:last-of-type {background:#e1f7bd}
-#contact[data-design="9"] form p {margin-bottom:10px}
-#contact[data-design="10"] {--paper:#f7f7f5;--ink:#171817}
-#contact[data-design="10"] .contact-layout {max-width:560px}
-#contact[data-design="10"] img {margin:0 auto 25px;width:65px;height:auto}
-#contact[data-design="10"] h2 {font-size:clamp(42px,4vw,62px)}
-#contact[data-design="10"] form>label {grid-column:1/-1}
-#contact[data-design="10"] :is(input,textarea) {margin:0;padding:6px 0}
+#contact h2 {max-width:5ch}
 @media(max-width:850px){
  #contact .contact-layout {display:flex;flex-direction:column;gap:34px;align-items:stretch}
- #contact:is([data-design="3"],[data-design="8"]) .contact-layout {display:flex}
- #contact[data-design="8"] .contact-art {min-height:0;height:200px;border-radius:120px}
- #contact[data-design="5"] .contact-intro {border:none;padding:0}
- #contact[data-design="5"] img {width:85px;height:65px;margin-bottom:24px}
- #contact[data-design="9"] form {width:100%}
- #contact[data-design="9"] h2 {font-size:clamp(46px,10vw,80px)}
 }
 @media(max-width:560px){
  #contact form>label:nth-of-type(n) {grid-column:1/-1}
- #contact[data-design="7"] label {grid-template-columns:36px 1fr;gap:10px 0}
- #contact[data-design="7"] :is(input,textarea) {grid-column:1/-1}
- #contact[data-design="7"] .contact-send {justify-content:start}
- #contact-note {max-width:none}
  #contact .contact-send button {justify-content:center;width:100%;gap:12px;padding-inline:12px}
 }

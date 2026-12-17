@@ -82,17 +82,9 @@ html[data-theme] #regions:not([data-mode="regions"]) .place-card .place-map:befo
 html[data-theme] #regions:not([data-mode="regions"]) .place-card:first-child .place-map:before { background: var(--sun) }
 html[data-theme] .j-design { background: var(--sun); color: var(--dark) }
 html[data-theme] .j-design a { background: var(--wine); color: white }
-html[data-theme] #contact[data-design] {
+html[data-theme] #contact {
   --ink: var(--dark); --paper: var(--peach); --accent: var(--wine); --on: white;
 }
-html[data-theme] #contact[data-design="5"] .contact-layout { background: white }
-html[data-theme] #contact[data-design="7"] :is(input,textarea) { background: white }
-html[data-theme] #contact:is([data-design="4"],[data-design="6"],[data-design="9"]) {
-  --ink: white; --paper: var(--wine); --accent: var(--sun); --on: var(--dark);
-  --input: #0006; background: var(--wine);
-}
-html[data-theme] #contact[data-design="9"] label { color: var(--dark); background: var(--sky) }
-html[data-theme] #contact[data-design="9"] label:nth-of-type(even) { background: var(--peach) }
 html[data-theme] footer { background-color: var(--wine); color: white }
 html[data-theme] footer li a { color: var(--peach) }
 html[data-theme] footer .giant { color: var(--sky) }
@@ -139,7 +131,7 @@ html[data-theme="pulse"] .v1-about { --intro-ink: #451067 }
 html[data-theme="pulse"] .v1-methods { background: var(--flame) }
 html[data-theme="pulse"] .method p { color: white }
 html[data-theme="pulse"] .method-icon { color: var(--sun) }
-html[data-theme="pulse"] #contact[data-design="1"] { --paper: var(--sky) }
+html[data-theme="pulse"] #contact { --paper: var(--sky) }
 html[data-theme="pulse"] footer h2 { color: var(--sun) }
 html[data-theme="pulse"] footer .giant { color: var(--peach) }
 
@@ -164,6 +156,6 @@ html[data-theme="blush"] .v1-about { --intro-ink: var(--flame) }
 html[data-theme="blush"] .v1-methods { color: var(--white) }
 html[data-theme="blush"] .j-design { background: var(--flame); color: var(--white) }
 html[data-theme="blush"] .j-design a { background: var(--white); color: var(--wine) }
-html[data-theme="blush"] #contact[data-design="1"] { --paper: var(--white); --accent: var(--flame) }
+html[data-theme="blush"] #contact { --paper: var(--white); --accent: var(--flame) }
 html[data-theme="blush"] footer h2 { color: var(--white) }
 html[data-theme="blush"] footer .giant { color: var(--peach) }
