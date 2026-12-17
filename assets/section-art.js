@@ -191,6 +191,9 @@
   let active = hero;
   let scrollPosition = scrollY;
   let library = [];
+  const framing = layout === first ? createPhotoFraming({
+    toolbar, sections, hero, names, activate, render, getLibrary: () => library
+  }) : null;
   function currentImage(section) {
     if (section !== page) return section.images[section.target];
     const first = sections[0].images[0];
@@ -217,6 +220,7 @@
 
   function activate(section) {
     active = section;
+    framing?.sync(section);
     toolbar.classList.toggle("studio-active", usesStudio(section));
     select.value = section.name;
     if (usesStudio(section)) {
@@ -266,9 +270,11 @@
   function render(section) {
     if (usesStudio(section)) {
       section.container.dataset.study = "studio";
-      section.artwork.forEach(({element}, i) => studioPhotos.set(element, section.images[i]));
+      section.artwork.forEach(({element}, i) =>
+        studioPhotos.set(element, section.images[i], framing.cropFor(section, i)));
       return;
     }
+    framing?.renderHero();
     // Multi-image layouts need a base style while individual frames are replaced.
     const choice = section.choice || (section.images.some(Boolean) ? 1 : 0);
     const main = section.images[0];
@@ -350,6 +356,7 @@
 
   function save() {
     activate(active);
+    framing?.save();
     scrollPosition = scrollY;
     try {
       if (layout === first) {
@@ -416,6 +423,7 @@
           render(section);
         });
       } catch { /* Desktop images can still be chosen without storage. */ }
+      framing?.restoreLibrary();
       mountLibrary(toolbar, scope => usesStudio(scope) ? studioPhotos.images : library,
         () => active, currentImage, chooseImage, usesStudio);
       toolbar.classList.toggle("no-hero-library", !library.length);
@@ -441,7 +449,7 @@
   // Keep an explicit selection until the next scroll, including the small
   // masthead and the calendar nested inside the first hero.
   function followScroll() {
-    if (active === page) return;
+    if (active === page || framing?.open) return;
     if (scrollY <= 1) return activate(hero);
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
       return activate(sections.at(-1));
@@ -482,6 +490,7 @@
     event.preventDefault();
     cycle(event.key === "ArrowLeft" ? -1 : 1);
   });
+  framing?.restore();
   activate(active);
   followScroll();
 })();

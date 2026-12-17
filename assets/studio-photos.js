@@ -40,6 +40,30 @@ const studioPhotos = (() => {
   }
 
   const frames = new WeakMap();
+  // Zoom a padded photo around its own centre. A full-bleed image zooms
+  // around the frame centre. Keep a grip on the image across window resizes.
+  function place(frame, rect, crop) {
+    const factor = crop.zoom / 100;
+    function axis(size, position, length, delta) {
+      const origin = length < size ? position + length / 2 : size / 2;
+      const start = origin + (position - origin) * factor;
+      const span = length * factor;
+      const edge = Math.min(size, span) * .25;
+      const moved = Math.max(edge - span, Math.min(size - edge, start + delta * size / 100));
+      return {position: moved, offset: (moved - start) * 100 / size};
+    }
+    const horizontal = axis(frame.clientWidth, rect.x, rect.width, crop.x);
+    const vertical = axis(frame.clientHeight, rect.y, rect.height, crop.y);
+    return {
+      width: rect.width * factor, height: rect.height * factor,
+      x: horizontal.position, y: vertical.position,
+      dx: horizontal.offset, dy: vertical.offset
+    };
+  }
+  function placement(frame, crop) {
+    const rect = frames.get(frame)?.auto;
+    return rect && place(frame, rect, crop);
+  }
   function resize(frame) {
     const state = frames.get(frame);
     if (!state?.photo.naturalWidth) return;
@@ -83,7 +107,10 @@ const studioPhotos = (() => {
       const aligned = crop(low, true);
       if (aligned.fits) rect = aligned;
     }
-    const {width, height, x, y} = rect;
+    // Keep the automatic composition at 100%. Manual offsets are percentages
+    // of the fixed frame so they also work when the viewport changes.
+    state.auto = rect;
+    const {width, height, x, y} = place(frame, rect, state.crop);
     const layer = 'url("' + image.url + '") ' + x + 'px ' + y + 'px / ' + width + 'px ' + height + 'px no-repeat';
     const edges = [x, y, w-width-x, h-height-y].map(gap => gap > .1);
     const extend = edges.some(Boolean);
@@ -105,12 +132,18 @@ const studioPhotos = (() => {
     frame.style.setProperty('--studio-photo', blend ? backing : layer + (extend ? ', ' + backing : ''));
   }
   const observer = new ResizeObserver(entries => entries.forEach(({target}) => resize(target)));
-  function set(frame, image) {
+  function set(frame, image, crop) {
     const previous = frames.get(frame);
-    if (previous?.image === image && frame.dataset.photoState !== "failed") return;
+    if (previous?.image === image && frame.dataset.photoState !== "failed") {
+      if (previous.crop !== crop) {
+        previous.crop = crop;
+        resize(frame);
+      }
+      return;
+    }
     // Cancel superseded downloads when the arrow is held down.
     previous?.cancel();
-    const state = {image};
+    const state = {image, crop};
     frames.set(frame, state);
     observer.observe(frame);
     function mark(value) {
@@ -147,8 +180,9 @@ const studioPhotos = (() => {
   }
   window.addEventListener("online", () => {
     for (const frame of document.querySelectorAll('[data-photo-state="failed"]')) {
-      set(frame, frames.get(frame).image);
+      const {image, crop} = frames.get(frame);
+      set(frame, image, crop);
     }
   });
-  return {images, set};
+  return {images, set, placement};
 })();

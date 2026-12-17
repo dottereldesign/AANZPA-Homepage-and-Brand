@@ -5,7 +5,7 @@ const {source, prepareLibrary} = require("./hero-library.cjs");
 
 browser.init({
   server: path.resolve(__dirname, ".."),
-  middleware: [(request, response, next) => {
+  middleware: [require("./framing.cjs"), (request, response, next) => {
     response.setHeader("X-AANZPA-Preview", "desktop-library");
     next();
   }],

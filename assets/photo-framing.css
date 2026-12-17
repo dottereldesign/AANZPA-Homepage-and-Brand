@@ -1,0 +1,139 @@
+/* The hero crop contains only the artwork. Text, events and the animated
+   logo keep their own positions and timing. */
+.v1-hero .hero-window {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 4px;
+  overflow: clip;
+  background: var(--stage, transparent);
+}
+.v1-hero .hero-window .backdrop {
+  bottom: 0;
+  z-index: auto;
+  transform-origin: center min(33.33vw, 50%);
+}
+.wordmark [data-framing],
+.wordmark .shape-strip:has([data-framing]) .photo,
+.wordmark .v1-hero:has(.hero-window[data-framing]) :is(.hero-type, .hero-type *),
+.wordmark .v1-hero:has(.hero-window[data-framing]),
+.wordmark .site-header[data-framing] * {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.wordmark [data-framing] {
+  outline: 2px solid #80e5dc;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px #1626379c;
+}
+.wordmark [data-framing]:active { cursor: grabbing }
+.art-picker .frame-toggle, #photo-framing :is(button,select) {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  border-radius: 7px;
+}
+.art-picker .frame-toggle:not([hidden]) {
+  min-height: 44px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: -1px 0 0 #ffffff24;
+}
+.art-picker .frame-toggle.framed svg { color: #80e5dc }
+.art-picker .frame-toggle:hover, #photo-framing :is(button,select):hover { background: #ffffff1c }
+.art-picker .frame-toggle[aria-expanded="true"] { color: #202638; background: #a2f1e5 }
+.art-picker .frame-toggle[aria-expanded="true"] svg { color: currentColor }
+#photo-framing {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 0;
+  background: #202638;
+  color: #fff;
+  border: 1px solid #ffffff2e;
+  border-radius: 12px;
+  box-shadow: 0 8px 34px #080f2540;
+  width: min(346px, 100vw - 16px);
+  padding: 12px 14px;
+  font: 520 13px/1.4 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  max-height: calc(100dvh - 114px);
+  overflow: auto;
+}
+#photo-framing.dock-top { position: fixed; bottom: auto; top: 8px; left: 8px }
+#photo-framing > div { display: flex; align-items: center; gap: 8px }
+#photo-framing button { min-height: 32px; padding: 0 9px; background: #ffffff10 }
+#photo-framing select {
+  max-width: 44%;
+  min-width: 0;
+  height: 34px;
+  font-weight: 680;
+  margin-left: -5px;
+}
+#photo-framing option { color: #202638; background: white }
+#photo-framing strong { color: #d2d9e8; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+#photo-framing .frame-done { margin-left: auto; background: #a2f1e5; color: #172334; font-weight: 680 }
+#photo-framing .frame-done:hover { background: #cefff7 }
+#photo-framing .frame-done:focus-visible { outline-color: #202638 }
+#photo-framing .frame-zoom { margin: 13px 0 8px }
+#photo-framing .frame-zoom button { width: 34px; font-size: 19px; line-height: 1 }
+#photo-framing input { flex: 1; width: 0; min-width: 0; height: 28px; accent-color: #a2f1e5; cursor: pointer; margin: 0 }
+#photo-framing output { min-width: 43px; text-align: right; font-weight: 650 }
+.frame-offsets { justify-content: space-between; color: #d2d9e8; font-size: 11px; flex-wrap: wrap; white-space: pre }
+.frame-actions { margin-top: 12px; border-top: 1px solid #ffffff24; padding-top: 11px }
+.frame-actions small { margin-right: auto; font-size: 12px; color: #a2f1e5 }
+#photo-framing button:disabled { opacity: .52; cursor: default }
+@media (max-width: 750px) {
+  .art-picker .frame-toggle:not([hidden]) { width: 42px; padding: 0 }
+  .frame-toggle span { display: none }
+}
+@media (max-width: 689px) {
+  .wordmark .art-picker .library-toggle { width: 42px; justify-content: center; padding: 0 }
+  .wordmark .art-picker .library-toggle span { display: none }
+}
+@media (max-width: 545px) {
+  .wordmark .art-picker:has(.frame-toggle) {
+    display: grid;
+    font-size: 12px;
+    grid-template-columns: 109px 42px 42px;
+    grid-template-rows: 44px 44px;
+  }
+  .wordmark .art-picker:has(.frame-toggle) > .art-section select { width: 109px; padding: 0 17px 0 9px }
+  .wordmark .art-picker > .art-section svg { right: 2px; width: 14px }
+  .wordmark .art-picker .frame-toggle { grid-area: 1 / 2 }
+  .wordmark .art-picker .library-toggle { grid-area: 1 / 3 }
+  .wordmark .art-picker:has(.frame-toggle) .art-options {
+    grid-area: 2 / 1 / 3 / 4;
+    justify-content: space-between;
+    border-top: 1px solid #ffffff38;
+  }
+  .wordmark .art-picker .art-options::before { display: none }
+  .wordmark .art-picker .art-style select { width: 103px }
+  .wordmark:has(#photo-framing:not([hidden])) .glow-switch { visibility: hidden }
+}
+
+/* Clear the full width of the footer wordmark, even on small phones. */
+.wordmark:has(.giant[data-framing]) :is(.art-picker, .page-switcher) {
+  top: 8px;
+  bottom: auto;
+}
+.wordmark:has(.giant[data-framing]) #photo-framing {
+  position: absolute;
+  top: calc(100% + 7px);
+  bottom: auto;
+  left: 0;
+}
+.wordmark:has(#photo-framing:not([hidden])) [data-photo-state]:not(.site-header) {
+  touch-action: none;
+  cursor: grab;
+}
+.wordmark .v1-hero .hero-window[data-framing]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px #80e5dc;
+}
