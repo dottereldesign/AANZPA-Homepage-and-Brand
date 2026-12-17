@@ -22,6 +22,13 @@ const methods = submenu("Psychodrama", [
     .map(([label, slug]) => [label, "about-psychodrama/" + slug + "/"])
 ]);
 const localHome = location.pathname.split("/").pop();
+const publications = document.body.classList.contains("wordmark")
+  ? submenu("Publications", [
+      ["All publications", "publications/"],
+      ["Journal", "journals/"],
+      ["Monthly Letter", "publications/monthly-letter-by-max-clayton/"]
+    ])
+  : link("Publications", "publications/");
 const searchToggle = document.body.classList.contains("wordmark")
   ? `<summary aria-label="Search" title="Search">
        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -49,7 +56,7 @@ header.innerHTML = `
       <nav class="primary" aria-label="Main navigation">
         <a href="${localHome}" aria-current="page">Home</a>
         ${about} ${methods} ${link("Training","training/")}
-        ${link("Conferences","aanzpa-conferences/")} ${link("Publications","publications/")}
+        ${link("Conferences","aanzpa-conferences/")} ${publications}
         ${link("Join us","membership-join/","nav-join")}
       </nav>
     </div>

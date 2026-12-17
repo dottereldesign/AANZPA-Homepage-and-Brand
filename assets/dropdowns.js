@@ -4,6 +4,8 @@
   const key = "aanzpa.homepage1.dropdown";
   const pickers = [];
   const resources = {
+    "Journal": ["AANZPA Journal", "M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 19a2 2 0 0 1 2-2h14M7 7h8M7 11h5"],
+    "Monthly Letter": ["By Max Clayton", "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 7 9-7"],
     "Objects": ["Our purpose", "M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l9-9m-4 0v4h4"],
     "Events": ["What’s on", "M4 6h16v15H4zM4 10h16M8 3v5m8-5v5m-9 6h2m3 0h2m-7 3h2"],
     "Ethics": ["Standards and complaints", "M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"],
@@ -54,6 +56,7 @@
     grid.className = "drop-grid";
     panel.classList.add("drop");
     panel.classList.toggle("drop-methods", title === "Psychodrama");
+    panel.classList.toggle("drop-publications", title === "Publications");
     lead.className = "drop-lead";
     lead.insertAdjacentHTML("beforeend", '<span aria-hidden="true">↗</span>');
     links.forEach(a => {

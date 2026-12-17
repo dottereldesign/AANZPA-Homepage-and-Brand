@@ -164,6 +164,13 @@
 [data-dropdown="10"] .drop-lead { background:#ffdbb6; padding:14px 18px }
 [data-dropdown="10"] .drop-lead:is(:hover,:focus-visible) { color:#151820; text-decoration:underline }
 
+.site-header .drop-publications .drop-grid {grid-template-columns:1fr 1fr}
+.site-header .drop-publications {width:460px}
+:is([data-dropdown="4"],[data-dropdown="9"]) .drop-publications {grid-template-columns:45% 1fr}
+:is([data-dropdown="4"],[data-dropdown="9"]) .drop-publications .drop-grid {grid-template-columns:1fr}
+@media (min-width:981px) {
+  .subnav .drop-publications {left:auto;right:0;translate:none}
+}
 @media (prefers-reduced-motion:no-preference) {
   .subnav[open] .drop { animation: drop-in .24s cubic-bezier(.2,.8,.2,1) }
   @keyframes drop-in { from { opacity:0; transform:translateY(-7px) } }
