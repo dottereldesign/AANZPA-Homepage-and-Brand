@@ -43,10 +43,10 @@
   <script>
     const paletteKey = 'aanzpa.homepage1.theme';
     const radiusKey = 'aanzpa.homepage1.radius';
-    const fontKey = 'aanzpa.homepage1.fonts';
+    const fontKey = 'aanzpa.homepage1.fonts.v2';
     try {
       const fonts = localStorage.getItem(fontKey);
-      if (fonts === '2' || fonts === '3') document.documentElement.dataset.fonts = fonts;
+      if (/^(?:[1-9]|10|11)$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
       if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
       const saved = localStorage.getItem(paletteKey);
       if (saved === 'original') delete document.documentElement.dataset.theme;
@@ -521,10 +521,25 @@
   </main>
   <template id="homepage-themes">
     <div class="font-options" role="group" aria-label="Font pairing">
-      <span>Fonts · Heading / Body</span>
-      <button type="button" data-fonts="1"><b>1</b><span>Inter<small>Inter</small></span></button>
-      <button type="button" data-fonts="2"><b>2</b><span>Fraunces<small>Source Sans 3</small></span></button>
-      <button type="button" data-fonts="3"><b>3</b><span>Space Grotesk<small>DM Sans</small></span></button>
+      <label for="font-pair">Fonts · Heading / Body</label>
+      <div class="font-controls">
+        <button type="button" aria-label="Previous font pairing">←</button>
+        <div class="font-index"><span aria-hidden="true"></span><select id="font-pair">
+          <option value="1">01 · Inter / Inter</option>
+          <option value="2">02 · Manrope / Inter</option>
+          <option value="3">03 · Poppins / Open Sans</option>
+          <option value="4">04 · Rubik / Karla</option>
+          <option value="5">05 · Montserrat / Lato</option>
+          <option value="6">06 · Kanit / Inter</option>
+          <option value="7">07 · Plus Jakarta Sans / Nunito Sans</option>
+          <option value="8">08 · Barlow Condensed / Lato</option>
+          <option value="9">09 · Playfair Display / Lato</option>
+          <option value="10">10 · IBM Plex Serif / IBM Plex Sans</option>
+          <option value="11">11 · Lora / Open Sans</option>
+        </select></div>
+        <button type="button" aria-label="Next font pairing">→</button>
+      </div>
+      <output for="font-pair"><span></span><small></small></output>
     </div>
     <div class="palette-options" role="group" aria-label="Homepage colour theme">
       <button class="palette-button" type="button" data-palette="original">Original</button>
@@ -604,20 +619,28 @@
         });
         updateRadius();
         menu.append(radius, document.querySelector('#homepage-themes').content);
-        const fontButtons = menu.querySelectorAll('.font-options button');
-        function setFonts(pair) {
-          root.dataset.fonts = pair;
-          for (const button of fontButtons) {
-            button.setAttribute('aria-pressed', String(button.dataset.fonts === pair));
+        const fonts = menu.querySelector('#font-pair');
+        const sample = menu.querySelector('.font-options output');
+        const [prev, next] = menu.querySelectorAll('.font-controls button');
+        function applyFonts(save) {
+          root.dataset.fonts = fonts.value;
+          fonts.previousElementSibling.textContent = fonts.value.padStart(2, '0') + ' / ' + fonts.length;
+          const [heading, body] = fonts.selectedOptions[0].text.split(' · ')[1].split(' / ');
+          sample.firstElementChild.textContent = heading;
+          sample.lastElementChild.textContent = body;
+          if (save) {
+            try { localStorage.setItem(fontKey, fonts.value); } catch {}
           }
         }
-        setFonts(root.dataset.fonts || '1');
-        for (const button of fontButtons) {
-          button.addEventListener('click', () => {
-            setFonts(button.dataset.fonts);
-            try { localStorage.setItem(fontKey, button.dataset.fonts); } catch {}
-          });
+        function stepFonts(direction) {
+          fonts.selectedIndex = (fonts.selectedIndex + direction + fonts.length) % fonts.length;
+          applyFonts(true);
         }
+        fonts.value = root.dataset.fonts || '1';
+        applyFonts(false);
+        fonts.onchange = () => applyFonts(true);
+        prev.onclick = () => stepFonts(-1);
+        next.onclick = () => stepFonts(1);
       }
 
       const paletteButtons = document.querySelectorAll('.palette-button');
