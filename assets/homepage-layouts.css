@@ -20,6 +20,16 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .concept .pill.light {background:white;color:#1b241e}
 .concept .pill.outline {background:transparent;border-color:currentColor;color:inherit}
 .concept a:hover {text-underline-offset:.24em}
+.link-arrow {display:inline-flex;flex:none;vertical-align:middle;align-items:center}
+.link-arrow::before {
+  content:"";
+  display:block;
+  width:clamp(18px,1.16em,30px);
+  aspect-ratio:1;
+  background:currentColor;
+  mask:url("arrow-up-right.svg") center / contain no-repeat;
+}
+.link-arrow.down::before {transform:rotate(135deg) scale(.87)}
 .concept .hero {position:relative;isolation:isolate}
 .backdrop {position:absolute;inset:0;z-index:-1}
 .hero-type>p:not(.kicker),.split-copy>p:not(.kicker) {font-size:clamp(16px,1.4vw,22px);max-width:44ch;margin:1.3em 0}

@@ -58,7 +58,7 @@
     panel.classList.toggle("drop-methods", title === "Psychodrama");
     panel.classList.toggle("drop-publications", title === "Publications");
     lead.className = "drop-lead";
-    lead.insertAdjacentHTML("beforeend", '<span aria-hidden="true">↗</span>');
+    lead.insertAdjacentHTML("beforeend", '<span class="link-arrow" aria-hidden="true"></span>');
     links.forEach(a => {
       const [caption, path] = resources[a.textContent];
       a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><span>${a.textContent}<small>${caption}</small></span>`;

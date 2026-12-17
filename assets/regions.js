@@ -163,7 +163,7 @@
     const entries = committees[countryIndex];
     side.innerHTML = `<h3 tabindex="-1">${entries.length} regions</h3>
       <div class="area-list">${entries.map((r,n)=>
-       `<button style="--swatch:${r.colour}"><span>${n+1}</span>${r.name}<span aria-hidden="true">↗</span></button>`).join('')}</div>
+       `<button style="--swatch:${r.colour}"><span>${n+1}</span>${r.name}<span class="link-arrow" aria-hidden="true"></span></button>`).join('')}</div>
       <p>Map boundaries are approximate.</p>`;
     side.querySelectorAll('button').forEach((button,n)=>{
       button.onclick = () => showCommittee(n);
@@ -188,7 +188,7 @@
        ${r.email?row('Contact',mail(r.email)+(r.slug==='wa'?'<br>For members to email the committee.':'')):''}
        ${r.slug==='canterbury'?row('Mailing list','<a href="https://mailchi.mp/ccb39f956f63/aanzpa-canterbury">Subscribe to Canterbury/Westland’s mailing list</a> for professional and personal development workshop updates.'):''}
       </dl>
-      <a class="area-more" href="https://aanzpa.org/about/regions/${r.slug}/">More information ↗</a>`;
+      <a class="area-more" href="https://aanzpa.org/about/regions/${r.slug}/">More information <span class="link-arrow" aria-hidden="true"></span></a>`;
     side.querySelector('button').onclick = () => showAreas(true);
     highlightArea(n);
     revealSide();
@@ -205,7 +205,7 @@
         <text class="pin-index" x="${lx+dir*26}" y="${ly+9}" text-anchor="middle">${n+1}</text>
       </g>`;
     }).join('');
-    card.innerHTML = `<button class="country-choice"><span>${country}</span><span aria-hidden="true">↗</span></button>
+    card.innerHTML = `<button class="country-choice"><span>${country}</span><span class="link-arrow" aria-hidden="true"></span></button>
       <div class="place-map" aria-hidden="true"><svg viewBox="0 0 600 400">${markers}</svg>${areaMap(committees[i])}</div>`;
     panels.append(card);
     card.querySelector('button').onclick = () => chooseCountry(i);
@@ -279,7 +279,7 @@
     const [,cities] = countries[countryIndex];
     cards[countryIndex].querySelector('.current')?.classList.remove('current');
     side.innerHTML = `<h3 tabindex="-1">${cities.length} cities</h3><div class="city-list">${cities.map(([name],n)=>
-      `<button><span>${String(n+1).padStart(2,'0')}</span>${name}<span aria-hidden="true">↗</span></button>`).join('')}</div>`;
+      `<button><span>${String(n+1).padStart(2,'0')}</span>${name}<span class="link-arrow" aria-hidden="true"></span></button>`).join('')}</div>`;
     side.querySelectorAll('button').forEach((button,n) => {
       const pin = cards[countryIndex].querySelectorAll('g')[n];
       button.onclick = () => showMembers(n);
