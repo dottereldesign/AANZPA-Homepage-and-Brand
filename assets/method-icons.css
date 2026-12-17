@@ -1,0 +1,133 @@
+/* The symbols inherit the active homepage palette through the SVG use element. */
+.v1-methods {
+  --mi-ink: var(--wine, #303129);
+  --mi-paper: var(--white, #fff8e7);
+  --mi-warm: var(--sky, #ff9976);
+}
+html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
+html[data-theme="pulse"] .v1-methods { --mi-ink: var(--flame) }
+.method-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: auto;
+  gap: 5px;
+}
+.method-icon-row .method-icon {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  width: clamp(44px, 3.8vw, 58px);
+  aspect-ratio: 1;
+  line-height: 1;
+}
+.method-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.method-picker {
+  display: flex;
+  align-items: center;
+  font: 560 13px/1.25 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  border-radius: 99px;
+}
+.method-sets {
+  width: fit-content;
+  margin: 28px auto 0;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  background: #0002;
+}
+.method-sets ~ .methods { margin-top: 32px }
+.method-sets::before {
+  content: "Icon set";
+  margin: 0 12px 0 16px;
+  font-size: 12px;
+  padding-right: 14px;
+  border-right: 1px solid #ffffff47;
+  opacity: .85;
+}
+.method-picker button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  border-radius: 50%;
+}
+.method-picker button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.method-picker button:first-child svg { transform: rotate(180deg) }
+.method-picker button:hover { background: #fff; color: #191b18 }
+.method-choice {
+  display: grid;
+  place-items: center;
+  position: relative;
+  text-align: center;
+  border-radius: 8px;
+  height: 36px;
+}
+.method-sets .method-choice {
+  width: 170px;
+  grid-template-columns: 1fr 12px;
+  padding-right: 8px;
+}
+.method-sets .method-choice::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.method-choice:hover { background: #ffffff18 }
+.method-choice select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+}
+.method-picker button:focus-visible, .method-choice:has(select:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.method-individual { font-size: 12px; background: #0002 }
+.method-individual .method-choice { width: 30px }
+.method-individual button { width: 34px; height: 34px }
+.method-individual button svg { width: 15px; height: 15px }
+.method-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .method:not(:hover,:focus-within) .method-individual { opacity: .72; background: transparent }
+}
+@media (min-width: 761px) and (max-width: 900px), (min-width: 441px) and (max-width: 470px) {
+  .method-individual button { width: 29px }
+  .method-individual .method-choice { width: 26px }
+}
+@media (max-width: 440px) {
+  .method-sets::before { display: none }
+  .method-individual button { width: 38px; height: 38px }
+}

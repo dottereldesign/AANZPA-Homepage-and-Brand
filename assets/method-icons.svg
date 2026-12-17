@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Encounter. Profiles, a group in a shared arc, a sociogram and a role exchange. -->
+  <symbol id="encounter-psychodrama" viewBox="0 0 64 64">
+    <path d="M25 58C11 54 4 44 4 31 4 17 13 7 27 5l-3 16 6 11-6 2v5q0 5-6 5h-1Z"/>
+    <path fill="var(--mi-paper)" d="M39 58C53 54 60 44 60 31 60 17 51 7 37 5l3 16-6 11 6 2v5q0 5 6 5h1Z"/>
+    <g fill="var(--mi-ink)"><circle cx="17" cy="25" r="2.6"/><circle cx="47" cy="25" r="2.6"/></g>
+  </symbol>
+  <symbol id="encounter-sociodrama" viewBox="0 0 64 64">
+    <circle cx="32" cy="12" r="7"/>
+    <path d="M16 40c1-11 6-17 16-17s15 6 16 17L32 51z"/>
+    <g fill="var(--mi-paper)">
+      <circle cx="10" cy="26" r="6"/><circle cx="54" cy="26" r="6"/>
+      <path stroke="var(--mi-ink)" stroke-width="3" d="M2 36q21-1 30 21Q6 60 2 36Zm60 0q-21-1-30 21 26 3 30-21Z"/>
+    </g>
+  </symbol>
+  <symbol id="encounter-sociometry" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.6">
+      <path d="M8 38C10 10 45 4 56 26M8 38c11 22 46 16 48-12"/>
+      <path d="M26 13q-1 25 13 38M8 38l48-12"/>
+    </g>
+    <circle cx="8" cy="38" r="5.5"/><circle cx="56" cy="26" r="5.5"/>
+    <g fill="var(--mi-paper)" stroke="var(--mi-ink)" stroke-width="2.7">
+      <circle cx="26" cy="13" r="7.3"/><circle cx="39" cy="51" r="7.3"/><circle cx="30" cy="32.5" r="6.6"/>
+    </g>
+  </symbol>
+  <symbol id="encounter-role" viewBox="0 0 64 64">
+    <path d="M6 43a12 12 0 1 1 24 0Z"/><circle cx="18" cy="21.5" r="6.5"/>
+    <g fill="var(--mi-paper)"><path d="M34 49a12 12 0 1 1 24 0Z"/><circle cx="46" cy="27.5" r="6.5"/></g>
+    <path fill="none" stroke="currentColor" stroke-width="3.8" d="M28 8Q43 4 55 16m-1-10 1 10-10-1M36 56Q21 60 9 48m1 10L9 48l10 1"/>
+  </symbol>
+
+  <!-- Linework. Two chairs, a conversation, choices and a second try. -->
+  <symbol id="linework-psychodrama" viewBox="0 0 64 64">
+    <g stroke="currentColor" fill="none" stroke-width="3.2">
+      <path d="m4 14 6 26h17v-3a4 4 0 0 0-4-4H9M12 41 9 54m14-13 3 13M60 14l-6 26H37v-3a4 4 0 0 1 4-4h14M52 41l3 13M41 41l-3 13"/>
+      <path d="M32 4v9m-12-5 5 7m19-7-5 7"/>
+    </g>
+  </symbol>
+  <symbol id="linework-sociodrama" viewBox="0 0 64 64">
+    <g stroke="currentColor" fill="none" stroke-width="3.2">
+      <path d="M14 33C5 31 2 23 6 16s15-8 22-3 8 11 5 16M9 30l-3 8 10-4"/>
+      <path d="M38 14c6-4 14-4 19 2s3 13-3 16l3 7-10-4"/>
+      <path d="M20 49C8 39 23 29 33 29c20 0 21 23 0 23h-4l-10 6z"/>
+    </g>
+    <circle cx="26" cy="40.5" r="1.9"/><circle cx="32" cy="40.5" r="1.9"/><circle cx="38" cy="40.5" r="1.9"/>
+  </symbol>
+  <symbol id="linework-sociometry" viewBox="0 0 64 64">
+    <g stroke="currentColor" fill="none" stroke-width="3.3">
+      <path d="m14 24 12-10m10 0 13 9M15 32l5 14m32-13-6 14M28 53h10m-13-6 5-9m6-1 6 10M30 18v9"/>
+      <g fill="var(--mi-ink)"><circle cx="31" cy="11" r="6.5"/><circle cx="11" cy="28" r="6"/><circle cx="53" cy="28" r="6"/><circle cx="22" cy="52" r="6"/><circle cx="44" cy="52" r="6"/></g>
+    </g>
+    <circle cx="31.5" cy="32" r="6.2"/>
+  </symbol>
+  <symbol id="linework-role" viewBox="0 0 64 64">
+    <g stroke="currentColor" fill="none" stroke-width="3.4">
+      <path d="M14 16a25 25 0 1 1-6 24M14 5v11h11"/>
+      <path d="M40 24H24a6 6 0 0 0-6 6v6a6 6 0 0 0 6 6h2v7l10-7h4a6 6 0 0 0 6-6v-6a6 6 0 0 0-6-6Z"/>
+      <path d="M26 33h12"/>
+    </g>
+  </symbol>
+
+  <!-- Cut paper. Asymmetric layers in three inks. -->
+  <symbol id="paper-psychodrama" viewBox="0 0 64 64">
+    <path fill="var(--mi-warm)" d="M17 37C13 20 22 3 40 5c13 2 13 13 15 18l6 10-8 3-2 9-15 1-1 10-18-5Z"/>
+    <path d="M8 57 12 44C-2 27 7 10 23 10c10 0 15 6 16 18l6 9-9 2-1 10-12 1-1 10Z"/>
+    <path fill="var(--mi-ink)" d="M20 26q7-7 13 1-8 6-13-1Z"/>
+    <path fill="var(--mi-paper)" d="m43 20 8-1-5 5Z"/>
+  </symbol>
+  <symbol id="paper-sociodrama" viewBox="0 0 64 64">
+    <path d="M13 33C5 11 40 0 52 25L32 24 21 42Z"/>
+    <path fill="var(--mi-paper)" d="M28 55C6 54 1 34 16 16l7 19 20 6Z"/>
+    <path fill="var(--mi-warm)" d="M52 19C66 38 51 59 26 55l14-16-2-16Z"/>
+    <path fill="var(--mi-ink)" d="m22 29 12-8 10 13-10 10-13-5Z"/>
+    <circle cx="31" cy="8" r="6"/><circle fill="var(--mi-paper)" cx="9" cy="48" r="6"/><circle fill="var(--mi-warm)" cx="54" cy="50" r="6"/>
+  </symbol>
+  <symbol id="paper-sociometry" viewBox="0 0 64 64">
+    <path d="M12 12q12 19 38 8L34 37Q21 33 12 12Z"/>
+    <path fill="var(--mi-warm)" d="M55 16Q31 35 45 54L29 40Q32 24 55 16Z"/>
+    <path fill="var(--mi-paper)" d="M19 52Q25 31 11 14q25 11 21 27Z"/>
+    <path d="M16 51q17-23 30 4-14-10-30-4Z"/>
+    <circle cx="12" cy="13" r="8"/><circle fill="var(--mi-warm)" cx="52" cy="17" r="8"/><circle fill="var(--mi-paper)" cx="17" cy="51" r="7"/><circle cx="46" cy="53" r="6"/>
+  </symbol>
+  <symbol id="paper-role" viewBox="0 0 64 64">
+    <path fill="var(--mi-warm)" d="M4 40C0 20 13 11 32 11l1-8 20 15-21 12v-8Q11 19 4 40Z"/>
+    <path d="M59 22c5 18-8 31-27 31l-1 8-21-14 21-13v8q20 3 28-20Z"/>
+    <path fill="var(--mi-paper)" d="m16 30 6-5 5 5-5 6Zm21 4 6-6 5 5-5 6Z"/>
+  </symbol>
+
+  <!-- Orbits. A focal point, a group, a web of relationships and a cycle. -->
+  <symbol id="orbits-psychodrama" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.8">
+      <circle cx="23" cy="32" r="19"/><circle cx="41" cy="32" r="19"/>
+    </g>
+    <circle cx="32" cy="28" r="4.8"/>
+    <path d="M25 40q7-11 14 0l-7 8Z"/>
+  </symbol>
+  <symbol id="orbits-sociodrama" viewBox="0 0 64 64">
+    <g stroke="currentColor" stroke-width="2.8" fill="none">
+      <circle cx="32" cy="22" r="16"/><circle cx="22" cy="39" r="16"/><circle cx="42" cy="39" r="16"/>
+    </g>
+    <circle cx="32" cy="15" r="4.2"/><circle cx="16" cy="42" r="4.2"/><circle cx="48" cy="42" r="4.2"/>
+  </symbol>
+  <symbol id="orbits-sociometry" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.8" transform="rotate(-35 32 32)">
+      <ellipse cx="32" cy="32" rx="29" ry="13"/><ellipse cx="32" cy="32" rx="13" ry="29"/>
+      <g fill="currentColor" stroke="var(--mi-ink)" stroke-width="2">
+        <circle cx="11" cy="23" r="5.6"/><circle cx="41" cy="10" r="5.6"/><circle cx="51" cy="42" r="5.6"/>
+      </g>
+    </g>
+    <circle cx="32" cy="32" r="5"/>
+  </symbol>
+  <symbol id="orbits-role" viewBox="0 0 64 64">
+    <g stroke="currentColor" stroke-width="3" fill="none">
+      <path d="M8 33a24 24 0 0 1 46-11l-10-4m10 4 1-11M56 31a24 24 0 0 1-46 11l10 4m-10-4L9 53"/>
+      <circle cx="32" cy="32" r="15"/>
+    </g>
+    <path d="m28 24 12 8-12 8Z"/>
+  </symbol>
+
+  <!-- Gesture. Broad strokes for action and posture. -->
+  <symbol id="gesture-psychodrama" viewBox="0 0 64 64">
+    <circle cx="24" cy="11" r="6.2"/>
+    <path d="M3 37Q13 18 27 20 42 24 54 7 52 21 35 29l3 9Q50 35 58 43q-16-2-26 4-9 11-27 11 19-9 21-20l-3-11Q14 28 3 37Z"/>
+    <path fill="var(--mi-paper)" d="M5 24q4-10 12-9Zm37 27q12-6 19 0Z"/>
+  </symbol>
+  <symbol id="gesture-sociodrama" viewBox="0 0 64 64">
+    <circle cx="32" cy="12" r="5.5"/><circle cx="10" cy="23" r="4.6"/><circle cx="54" cy="23" r="4.6"/>
+    <path d="M12 35Q19 20 32 20t20 15Q44 28 36 28l1 10 5 19-10-13-10 13 5-19 1-10q-8 0-16 7Z"/>
+    <path fill="var(--mi-paper)" d="M2 23q11 18 22 1l-8 15 3 13-7-6-6 8 2-17Zm60 0Q51 41 40 24l8 15-3 13 7-6 6 8-2-17Z"/>
+  </symbol>
+  <symbol id="gesture-sociometry" viewBox="0 0 64 64">
+    <g fill="none" stroke="var(--mi-paper)" stroke-width="3.1">
+      <path d="M14 15q13 4 18 17 12-3 18-17M14 49q12-4 18-17 12 4 18 17"/>
+    </g>
+    <circle cx="32" cy="32" r="6.5"/>
+    <path d="M5 25Q6 13 20 21 9 21 5 25Zm54 0Q58 13 44 21q11 0 15 4ZM5 39q1 12 15 4-11 0-15-4Zm54 0q-1 12-15 4 11 0 15-4Z"/>
+    <circle cx="14" cy="11" r="5"/><circle cx="50" cy="11" r="5"/><circle cx="14" cy="53" r="5"/><circle cx="50" cy="53" r="5"/>
+  </symbol>
+  <symbol id="gesture-role" viewBox="0 0 64 64">
+    <circle cx="15" cy="14" r="5.6"/><path d="M3 40Q6 19 18 22q6 1 12-14 3 11-9 21l2 9 5 18-11-13-12 13 8-21-1-6Z"/>
+    <g fill="var(--mi-paper)"><circle cx="49" cy="14" r="5.6"/><path d="M61 40Q58 19 46 22 40 23 34 8q-3 11 9 21l-2 9-5 18 11-13 12 13-8-21 1-6Z"/></g>
+  </symbol>
+
+  <!-- Mosaic. A modular grid with positive and negative space. -->
+  <symbol id="mosaic-psychodrama" viewBox="0 0 64 64">
+    <path d="M5 31A26 26 0 0 1 31 5v26Zm28 28V33h26A26 26 0 0 1 33 59Z"/>
+    <path fill="var(--mi-warm)" d="M33 5h26v26H33Zm-28 28h26v26H5Z"/>
+    <circle fill="var(--mi-ink)" cx="46" cy="18" r="9"/><circle fill="var(--mi-paper)" cx="18" cy="46" r="9"/>
+  </symbol>
+  <symbol id="mosaic-sociodrama" viewBox="0 0 64 64">
+    <path d="M5 31V18h13A13 13 0 0 1 31 31Zm54 2v13H46a13 13 0 0 1-13-13Z"/>
+    <path fill="var(--mi-paper)" d="M33 5h13v13a13 13 0 0 1-13 13ZM31 59H18V46a13 13 0 0 1 13-13Z"/>
+    <g fill="var(--mi-warm)"><circle cx="10.5" cy="10.5" r="5.5"/><circle cx="53.5" cy="10.5" r="5.5"/><circle cx="53.5" cy="53.5" r="5.5"/><circle cx="10.5" cy="53.5" r="5.5"/></g>
+  </symbol>
+  <symbol id="mosaic-sociometry" viewBox="0 0 64 64">
+    <path d="M5 5h16v16H5zm38 38h16v16H43zm-19-19h16v16H24z"/>
+    <path fill="var(--mi-paper)" d="M21 43H5a16 16 0 0 0 16 16Zm22-22h16A16 16 0 0 0 43 5Z"/>
+    <path stroke="currentColor" stroke-width="3.8" d="m13 13 38 38M13 51l38-38"/>
+    <g fill="var(--mi-warm)"><circle cx="13" cy="32" r="7.5"/><circle cx="51" cy="32" r="7.5"/><circle cx="32" cy="13" r="7.5"/><circle cx="32" cy="51" r="7.5"/></g>
+  </symbol>
+  <symbol id="mosaic-role" viewBox="0 0 64 64">
+    <path d="M5 42h16v16H5zm19-18h16v34H24z"/>
+    <path fill="var(--mi-warm)" d="M43 6h16v52H43Z"/>
+    <path fill="var(--mi-paper)" d="M5 6h24L5 30Z"/>
+  </symbol>
+
+  <!-- Dialogue. Speech as a space for people and relationships. -->
+  <symbol id="dialogue-psychodrama" viewBox="0 0 64 64">
+    <path d="M60 28c0 14-12 24-28 24l-5-.4L10 60l4-14C8 42 4 36 4 28 4 14 16 5 32 5s28 9 28 23Z"/>
+    <path fill="var(--mi-ink)" d="M19 41q3-6 1-11c-7-20 21-23 22-9l5 7-5 1v6l-8 1v5Z"/>
+    <circle cx="36" cy="23" r="2.3"/>
+  </symbol>
+  <symbol id="dialogue-sociodrama" viewBox="0 0 64 64">
+    <path fill="var(--mi-paper)" d="M3 20A16 16 0 0 1 19 4h16a16 16 0 0 1 0 32H19L5 45l3-13Q3 28 3 20Z"/>
+    <path stroke="var(--mi-ink)" stroke-width="3" d="M15 34a15 15 0 0 1 15-15h16a16 16 0 0 1 11 28l3 13-15-10H30a15 15 0 0 1-15-16Z"/>
+    <g fill="var(--mi-ink)"><circle cx="28" cy="35" r="3"/><circle cx="38" cy="35" r="3"/><circle cx="48" cy="35" r="3"/></g>
+  </symbol>
+  <symbol id="dialogue-sociometry" viewBox="0 0 64 64">
+    <path fill="none" stroke="var(--mi-paper)" stroke-width="3.4" d="M13 43 31 15l20 28H13Zm0 0 19-9 19 9M32 34V17"/>
+    <path d="M21 12a11 9 0 1 1 22 0c0 5-4 9-11 9h-1l-6 4 1-6q-5-2-5-7ZM3 46a11 9 0 1 1 22 0q0 9-11 9l-8 5 1-7q-4-2-4-7Zm36 0a11 9 0 1 1 22 0q0 5-5 7l1 7-7-5q-11 0-11-9Z"/>
+    <circle fill="var(--mi-warm)" cx="32" cy="34" r="5"/>
+  </symbol>
+  <symbol id="dialogue-role" viewBox="0 0 64 64">
+    <path d="M4 13a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H19L5 37V24q-1-1-1-5Z"/>
+    <path fill="var(--mi-paper)" d="M60 40a7 7 0 0 0-7-7H20a7 7 0 0 0-7 7v8a7 7 0 0 0 7 7h26l13 6V49q1-1 1-5Z"/>
+    <path fill="none" stroke="var(--mi-ink)" stroke-width="3.2" d="M17 17h21m-5-5 5 5-5 5m15 22H27m5-5-5 5 5 5"/>
+  </symbol>
+
+  <!-- Contours. Echoes, ripples and a change of direction. -->
+  <symbol id="contours-psychodrama" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3.2">
+      <path d="M13 57C14 44 5 39 5 25 5 4 36-3 49 15l10 16-8 3-2 11-13 2v10"/>
+      <path d="M21 57c1-15-8-19-8-32 0-14 21-19 29-6l5 9-4 2-2 8-13 2v17"/>
+      <path d="M25 33c-11-13 8-19 12-8l-2 6Z"/>
+    </g>
+  </symbol>
+  <symbol id="contours-sociodrama" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M17 20C17-2 47-2 47 20c21 4 15 35-6 30L32 60l-9-10C2 55-4 24 17 20Z"/>
+      <path d="M24 26c-3-19 19-19 16 0 18 0 14 20-2 16l-6 7-6-7C10 46 6 26 24 26Z"/>
+    </g>
+    <circle cx="32" cy="24" r="3.8"/><circle cx="25.5" cy="34.5" r="3.8"/><circle cx="38.5" cy="34.5" r="3.8"/>
+  </symbol>
+  <symbol id="contours-sociometry" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M5 41C11 12 31 32 39 12c7-13 25-7 20 13-5 21-21 8-31 26C21 65 2 58 5 41Z"/>
+      <path d="M12 41c4-12 19-6 27-16 4-5 4-12 10-12 9 0 4 17-6 20-13 3-16 8-21 15s-13 2-10-7Z"/>
+    </g>
+    <circle cx="15" cy="13" r="5.5"/><circle cx="49" cy="51" r="5.5"/>
+  </symbol>
+  <symbol id="contours-role" viewBox="0 0 64 64">
+    <g stroke="currentColor" stroke-width="3.3" fill="none">
+      <path d="M34 32c1-6-7-7-10-2-5 10 11 18 19 7 9-14-8-28-21-20C2 29 16 60 40 50q15-7 14-25"/>
+      <path d="M39 6C14 0-1 25 7 43q6 15 22 16M46 32l8-10 6 11"/>
+    </g>
+  </symbol>
+
+  <!-- Ribbons. Continuous folded strips. -->
+  <symbol id="ribbons-psychodrama" viewBox="0 0 64 64">
+    <path fill="var(--mi-warm)" d="m6 16 29-12 23 11-29 12Z"/>
+    <path fill="var(--mi-paper)" d="m6 16 23 11v33L6 48Z"/>
+    <path d="M58 15 29 27v33l29-13Z"/>
+    <path fill="var(--mi-ink)" d="M29 47q7-1 9-8l6-1-5-5q0-9-10-10Z"/>
+    <circle fill="var(--mi-ink)" cx="19" cy="34" r="4"/>
+  </symbol>
+  <symbol id="ribbons-sociodrama" viewBox="0 0 64 64">
+    <path d="m22 6 18 0 21 35-17-2Z"/>
+    <path fill="var(--mi-paper)" d="m61 41-10 15-41-1 10-14Z"/>
+    <path fill="var(--mi-warm)" d="M10 55 3 40 22 6l9 14Z"/>
+    <path fill="var(--mi-ink)" opacity=".24" d="M31 20 40 6H22ZM10 55l16-14h-6Zm51-14L44 39l6-16Z"/>
+  </symbol>
+  <symbol id="ribbons-sociometry" viewBox="0 0 64 64">
+    <path d="m4 36 16-25 17 25 8-11 13 10-21 23-16-24-9 12Z"/>
+    <path fill="var(--mi-paper)" d="M4 36 20 11l6 9-14 26Zm33 0 15-24 8 10-17 28Z"/>
+    <path fill="var(--mi-warm)" d="m20 34 6-14 12 18-7 11Z"/>
+    <g stroke="var(--mi-ink)" stroke-width="2.8"><circle cx="20" cy="11" r="6.7"/><circle cx="37" cy="53" r="6.7"/><circle cx="52" cy="12" r="6.7"/></g>
+  </symbol>
+  <symbol id="ribbons-role" viewBox="0 0 64 64">
+    <path fill="var(--mi-paper)" d="m6 17 14-13 30 39-12 13Z"/>
+    <path fill="var(--mi-warm)" d="M6 17h27l-9-12H20Zm44 26H20l10 13h8Z"/>
+    <path d="M5 44 36 12l-8-8h31v31l-9-9-31 32Z"/>
+  </symbol>
+
+  <!-- Stamps. Bold negative-space illustrations. -->
+  <symbol id="stamps-psychodrama" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29"/>
+    <g fill="var(--mi-ink)">
+      <path d="M14 48a18 18 0 0 1 36 0H39l-7-9-7 9Z"/>
+      <circle cx="32" cy="21" r="6.5"/>
+      <path d="M11 20q7 0 7-8 0 8 7 8-7 0-7 8 0-8-7-8Zm29 5q6 0 6-7 0 7 6 7-6 0-6 7 0-7-6-7Z"/>
+    </g>
+  </symbol>
+  <symbol id="stamps-sociodrama" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29"/>
+    <g fill="var(--mi-ink)">
+      <circle cx="32" cy="18" r="5.5"/><circle cx="17" cy="29" r="4.8"/><circle cx="47" cy="29" r="4.8"/>
+      <path d="M10 40q7-9 15 0l-3 9q-7-2-12-9Zm44 0q-7-9-15 0l3 9q7-2 12-9Z"/>
+      <path d="M23 30q9-9 18 0-9 6-9 19 0-13-9-19Z"/>
+    </g>
+  </symbol>
+  <symbol id="stamps-sociometry" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29"/>
+    <g fill="var(--mi-ink)">
+      <path stroke="var(--mi-ink)" stroke-width="3.4" d="m16 25 20-10-6 21 18-7-7 18-11-11-14-11" fill="none"/>
+      <circle cx="16" cy="25" r="5"/><circle cx="36" cy="15" r="5"/><circle cx="30" cy="36" r="6"/><circle cx="48" cy="29" r="4.5"/><circle cx="41" cy="47" r="4.5"/>
+    </g>
+  </symbol>
+  <symbol id="stamps-role" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29"/>
+    <g fill="none" stroke="var(--mi-ink)" stroke-width="4.5">
+      <path d="M16 33a16 16 0 1 1 6 11M12 26l4 8 8-4"/>
+    </g>
+    <path fill="var(--mi-ink)" d="M30 24 41 32 30 40Z"/>
+  </symbol>
+</svg>
