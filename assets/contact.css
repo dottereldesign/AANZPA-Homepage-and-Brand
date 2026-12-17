@@ -11,6 +11,7 @@
 #contact form>* {grid-column:1/-1}
 #contact form>:where(label:nth-of-type(-n+2)) {grid-column:auto}
 #contact label {display:block;margin:0;font:600 15px/1.4 Inter,sans-serif}
+#contact .required-mark {color:#f47220;font-weight:750}
 #contact :is(input,textarea) {
   display:block;width:100%;margin-top:9px;border-radius:0;border:none;border-bottom:1px solid var(--line);
   font:400 16px/1.45 Inter,sans-serif;color:inherit;background:transparent;padding:10px 0;resize:vertical
