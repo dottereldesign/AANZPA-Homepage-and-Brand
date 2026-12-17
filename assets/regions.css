@@ -2,8 +2,11 @@
   --ink:#24142a;--land:#ebdaca;--pin:#ba341c;--wash:#fffbf3;
   --edge:max(4vw,(100vw - 1440px)/2);
   background:var(--wash);color:var(--ink);padding:22px var(--edge) clamp(64px,6vw,104px);
-  overflow:clip;isolation:isolate;position:relative;overflow-anchor:none
+  overflow:clip;isolation:isolate;position:relative
 }
+/* Keep the section itself available as a stable scroll anchor. Its contents
+   change height at each step, as does the position of Research below it. */
+#regions > * {overflow-anchor:none}
 .city-tools {display:flex;width:fit-content;align-items:center;margin:0 auto 44px;background:white;color:#171819;box-shadow:0 2px 16px #0002;border-radius:40px;padding:4px}
 .city-tools :is(button,select) {border:0;background:none;color:inherit;cursor:pointer;font:600 13px Inter,sans-serif;height:38px}
 .city-tools button {width:38px;border-radius:50%;font-size:19px}
@@ -51,7 +54,7 @@
 .place-map g:is(:hover,.lit,.current) circle {r:7px}
 .place-map g:is(:hover,.lit,.current) text {fill:var(--pin);font-weight:800}
 .place-map g:is(:hover,.lit,.current) path {stroke:var(--pin);stroke-width:2.5}
-.place-side {align-self:center;scroll-margin-top:30px;padding-inline:3%;min-width:0}
+.place-side {padding:20px 3% 0;min-width:0}
 .place-side h3 {font-size:clamp(25px,2.6vw,42px);outline:none}
 .place-side p {font-size:14px;margin-top:10px}
 .back-city {margin-bottom:24px}
@@ -92,6 +95,7 @@
  .city-list span:last-child {display:none}
 }
 @media(max-width:380px){
+ .city-head h2 {font-size:min(34px,9.7vw)}
  .place-side ul,.city-list {grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){

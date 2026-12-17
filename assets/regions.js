@@ -100,7 +100,7 @@
       return t;
     });
   }
-  function reveal(stage,delay=0) {
+  function reveal(stage) {
     stopMotion();
     if (reduce.matches) return;
     if (mode) enter(step,0);
@@ -112,6 +112,7 @@
       return;
     }
     const detail = !!side.querySelector('.back-city');
+    const delay = stage === 'selection' && !detail ? (countryIndex ? 630 : 365) : 0;
     const card = cards[countryIndex];
     const times = mapReveal(card,delay,detail && stage!=='preview');
     const base = detail ? 80 : delay+50;
@@ -206,7 +207,7 @@
         button.addEventListener(event,()=>highlightArea(event==='pointerenter'||event==='focus'?n:-1));
       }
     });
-    revealSide(returning, returning);
+    revealSide(returning);
   }
   function showCommittee(n) {
     const r = committees[countryIndex][n];
@@ -226,7 +227,7 @@
       <a class="area-more" href="https://aanzpa.org/about/regions/${r.slug}/">More information ↗</a>`;
     side.querySelector('button').onclick = () => showAreas(true);
     highlightArea(n);
-    revealSide(true);
+    revealSide();
   }
   const cards = countries.map(([country,cities], i) => {
     const card = document.createElement('div');
@@ -282,16 +283,10 @@
     heading.textContent = text;
     reset.hidden = !mode;
   }
-  function revealSide(focus, returning = false) {
-    const h = side.querySelector('h3');
-    h.focus({preventScroll:true});
+  function revealSide(returning = false) {
+    side.querySelector('h3').focus({preventScroll:true});
     if (returning) stopMotion();
-    else reveal('selection',focus ? 0 : countryIndex ? 630 : 365);
-    const target = !focus && innerWidth <= 1100 ? panels : side;
-    const rect = target.getBoundingClientRect();
-    if (rect.top < 0 || rect.top > innerHeight * .55) {
-      target.scrollIntoView({block:'start',behavior:returning || reduce.matches?'instant':'smooth'});
-    }
+    else reveal('selection');
   }
   function chooseCountry(i) {
     const card = cards[i], other = cards[1-i];
@@ -328,7 +323,7 @@
         button.addEventListener(event,()=>pin.classList.toggle('lit',event==='pointerenter'||event==='focus'));
       }
     });
-    revealSide(returning, returning);
+    revealSide(returning);
   }
   // Mix fictional names locally, without collecting or displaying member records.
   const first = 'Alex Ruby Theo Mira Sam Isabel Nina Elliot Maya Owen Leah Finn Kai Lucy Ari Grace Noah Eva Luca Tessa Leo Ada Jon Lily Robin Cleo Anna Eli Rose Ben'.split(' ');
@@ -351,7 +346,7 @@
           <div>${a} ${b}<small>${email}</small></div></li>`;
       }).join('')}</ul>`;
     side.querySelector('button').onclick = () => showCities(true);
-    revealSide(true);
+    revealSide();
   }
   reset.onclick = () => {
     if (side.querySelector('.back-city')) {
@@ -379,7 +374,6 @@
     });
     stopMotion();
     cards[previous].querySelector('button').focus({preventScroll:true});
-    region.scrollIntoView({block:'start',behavior:'instant'});
   };
   motions.forEach(({name},i) => picker.add(new Option((i+1)+' / 10 · '+name,i+1)));
   function display(index, save = true) {
