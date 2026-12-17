@@ -22,6 +22,13 @@ const methods = submenu("Psychodrama", [
     .map(([label, slug]) => [label, "about-psychodrama/" + slug + "/"])
 ]);
 const localHome = location.pathname.split("/").pop();
+const searchToggle = document.body.classList.contains("wordmark")
+  ? `<summary aria-label="Search" title="Search">
+       <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+         <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+       </svg>
+     </summary>`
+  : "<summary>Search</summary>";
 header.innerHTML = `
   <div class="head-inner">
     <a class="mast-logo" href="${localHome}" aria-label="AANZPA home">
@@ -32,7 +39,7 @@ header.innerHTML = `
     <div class="nav-shell" id="header-navigation">
       <nav class="utility" aria-label="Member and contact links">
         ${link("Contact","contact/")} ${link("Member login","wp-login.php")}
-        <details class="search-nav"><summary>Search</summary>
+        <details class="search-nav">${searchToggle}
           <form class="nav-search" action="${site}" role="search">
             <input type="search" name="s" aria-label="Search AANZPA" placeholder="Search AANZPA" required>
             <button type="submit">Search</button>

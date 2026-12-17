@@ -23,6 +23,14 @@ body:has(.site-header) { justify-content:space-between; gap:clamp(50px,12vh,150p
 .nav-search input { background:white;color:#19231b;border:1px solid #888;border-radius:5px }
 .nav-search button { background:var(--ink);color:var(--surface);border-radius:5px }
 .primary [aria-current] { text-decoration:underline;text-underline-offset:5px }
+.wordmark .site-header .primary a:is(:hover,:focus-visible,[aria-current]),
+.wordmark .site-header .mast-logo:hover,
+.wordmark .site-header summary:hover,
+.wordmark .site-header .preview-logout:hover { text-decoration:none }
+.wordmark .site-header .primary > a:hover,
+.wordmark .site-header .subnav summary:hover { opacity:.8 }
+.wordmark .site-header .search-nav summary { width:34px;justify-content:center;border-radius:50% }
+.wordmark .site-header .search-nav summary:hover { background:#ffffff20 }
 .directory .site-header { --surface:#0a1015;--rule:#30373c }
 .directory .head-inner { display:grid;grid-template-columns:auto 1fr auto;gap:0 28px;padding-block:0 }
 .directory .mast-logo {padding-block:20px;font-size:30px}
