@@ -158,14 +158,15 @@
   ];
   const choices = region.querySelector('.finder-choices');
   let mode = '';
-  function startFinder(nextMode) {
+  function startFinder(nextMode, returning = false) {
     mode = nextMode;
     region.dataset.mode = mode;
     intro.hidden = !!mode;
     choices.hidden = !!mode;
     panels.hidden = !mode;
     title(1,mode ? 'Choose your location' : 'Regions');
-    reveal('intro');
+    if (returning) stopMotion();
+    else reveal('intro');
   }
   choices.querySelectorAll('button').forEach(button => {
     button.onclick = () => {
@@ -205,7 +206,7 @@
         button.addEventListener(event,()=>highlightArea(event==='pointerenter'||event==='focus'?n:-1));
       }
     });
-    revealSide(returning);
+    revealSide(returning, returning);
   }
   function showCommittee(n) {
     const r = committees[countryIndex][n];
@@ -281,14 +282,15 @@
     heading.textContent = text;
     reset.hidden = !mode;
   }
-  function revealSide(focus) {
+  function revealSide(focus, returning = false) {
     const h = side.querySelector('h3');
     h.focus({preventScroll:true});
-    reveal('selection',focus ? 0 : countryIndex ? 630 : 365);
+    if (returning) stopMotion();
+    else reveal('selection',focus ? 0 : countryIndex ? 630 : 365);
     const target = !focus && innerWidth <= 1100 ? panels : side;
     const rect = target.getBoundingClientRect();
     if (rect.top < 0 || rect.top > innerHeight * .55) {
-      target.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+      target.scrollIntoView({block:'start',behavior:returning || reduce.matches?'instant':'smooth'});
     }
   }
   function chooseCountry(i) {
@@ -326,7 +328,7 @@
         button.addEventListener(event,()=>pin.classList.toggle('lit',event==='pointerenter'||event==='focus'));
       }
     });
-    revealSide(returning);
+    revealSide(returning, returning);
   }
   // Mix fictional names locally, without collecting or displaying member records.
   const first = 'Alex Ruby Theo Mira Sam Isabel Nina Elliot Maya Owen Leah Finn Kai Lucy Ari Grace Noah Eva Luca Tessa Leo Ada Jon Lily Robin Cleo Anna Eli Rose Ben'.split(' ');
@@ -359,7 +361,7 @@
     }
     if (countryIndex === -1) {
       const previousMode = mode;
-      startFinder('');
+      startFinder('', true);
       choices.querySelector('[data-find="' + previousMode + '"]').focus({preventScroll:true});
       return;
     }
@@ -375,9 +377,9 @@
       card.querySelector('button').disabled = false;
       card.querySelectorAll('g').forEach(pin => pin.classList.remove('lit','current'));
     });
-    reveal('back');
+    stopMotion();
     cards[previous].querySelector('button').focus({preventScroll:true});
-    region.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+    region.scrollIntoView({block:'start',behavior:'instant'});
   };
   motions.forEach(({name},i) => picker.add(new Option((i+1)+' / 10 · '+name,i+1)));
   function display(index, save = true) {
