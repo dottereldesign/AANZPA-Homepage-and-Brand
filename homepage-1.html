@@ -42,6 +42,17 @@
   <script src="assets/method-icons.js" defer></script>
   <script>
     const paletteKey = 'aanzpa.homepage1.theme';
+    const spacingKey = 'aanzpa.homepage1.spacing';
+    const spacingSizes = [100, 120, 140, 160, 180, 200];
+    function setSpacing(size) {
+      document.documentElement.style.setProperty('--spacing-scale', size / 100);
+    }
+    let spacing = 140;
+    try {
+      const stored = Number(localStorage.getItem(spacingKey));
+      if (spacingSizes.includes(stored)) spacing = stored;
+    } catch {}
+    setSpacing(spacing);
     try {
       const saved = localStorage.getItem(paletteKey) ??
         (localStorage.getItem('aanzpa.homepage1.sunset') === 'true' ? 'sunset' : 'original');
@@ -565,6 +576,47 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const menu = document.querySelector('#switcher-pages');
+      if (menu) {
+        const controls = document.createElement('div');
+        controls.className = 'spacing-picker';
+        controls.innerHTML = `
+          <label for="section-spacing">Section spacing</label>
+          <output for="section-spacing"></output>
+          <button type="button" aria-label="Decrease section spacing">−</button>
+          <select id="section-spacing"></select>
+          <button type="button" aria-label="Increase section spacing">+</button>`;
+        const [, output, less, select, more] = controls.children;
+        for (const size of spacingSizes) {
+          select.add(new Option(size === 100 ? 'Original' : size + '%', size));
+        }
+        menu.append(controls);
+        const boundaries = document.querySelectorAll('main > section, footer');
+        function refreshSpacing() {
+          select.value = spacing;
+          output.value = Math.round(parseFloat(getComputedStyle(document.querySelector('#methods')).paddingTop)) + 'px';
+          less.setAttribute('aria-disabled', select.selectedIndex === 0);
+          more.setAttribute('aria-disabled', select.selectedIndex === select.length - 1);
+        }
+        function changeSpacing(size) {
+          if (!spacingSizes.includes(size)) return;
+          // Keep the nearest section boundary in view as the page changes height.
+          const centre = innerHeight / 2;
+          const anchor = Array.from(boundaries).reduce((a,b) =>
+            Math.abs(a.getBoundingClientRect().top - centre) < Math.abs(b.getBoundingClientRect().top - centre) ? a : b);
+          const before = anchor.getBoundingClientRect().top;
+          spacing = size;
+          setSpacing(size);
+          const after = anchor.getBoundingClientRect().top;
+          if (before < innerHeight) scrollBy({top:after - before, behavior:'instant'});
+          refreshSpacing();
+          try { localStorage.setItem(spacingKey, size); } catch {}
+        }
+        less.onclick = () => changeSpacing(spacingSizes[select.selectedIndex - 1]);
+        more.onclick = () => changeSpacing(spacingSizes[select.selectedIndex + 1]);
+        select.onchange = () => changeSpacing(Number(select.value));
+        window.addEventListener('resize', refreshSpacing);
+        refreshSpacing();
+      }
       const options = document.querySelector('footer .palette-options');
       if (menu) menu.append(options.cloneNode(true));
 
