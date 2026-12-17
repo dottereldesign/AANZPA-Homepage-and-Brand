@@ -1,0 +1,113 @@
+.event-tools {max-width:100%;margin-bottom:30px}
+.event-tools[hidden] {display:none}
+.event-tools button {padding:0;flex:none}
+.event-tools select {min-width:0;font-variant-numeric:tabular-nums}
+.event-tools :focus-visible {outline:2px solid var(--event-ink);outline-offset:2px}
+.event-cover b {font-weight:inherit}
+.events-grid {
+  --accent:var(--sky,#cdf781);
+  --tint:color-mix(in srgb,var(--accent) 40%,white);
+  --rule:color-mix(in srgb,var(--event-ink) 25%,transparent);
+}
+.events-grid .event-tile:focus-visible {outline:3px solid var(--event-ink);outline-offset:3px}
+
+/* 02 · Full photo */
+[data-cards="Full photo"] {
+  .event-tile {position:relative;isolation:isolate;color:white;background:#121c24}
+  .event-cover {position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
+  .event-cover::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent,#080d16dd 52%,#080d16 100%)}
+  .event-cover span {bottom:auto;top:var(--inset);color:var(--event-ink);z-index:1}
+  .event-tile h3 {margin-top:auto;padding-top:clamp(150px,13vw,210px)}
+  .event-tile p {opacity:1}
+  .event-more {margin-top:0;border-color:#ffffff60}
+}
+
+/* 03 · Ticket */
+[data-cards="Ticket"] {
+  .event-tile {border-radius:12px;box-shadow:none;position:relative}
+  .event-cover {aspect-ratio:auto;display:flex;flex-direction:column}
+  .event-cover img {aspect-ratio:2.45;height:auto}
+  .event-cover span {position:static;background:var(--tint);border-radius:0;padding:12px var(--inset);letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+  .event-more {border-top:2px dashed var(--rule);padding:0;height:56px}
+  .event-tile::after {content:"";position:absolute;bottom:46px;left:0;right:0;height:20px;background:radial-gradient(circle at left,var(--peach,#fffaf1) 9px,transparent 10px),radial-gradient(circle at right,var(--peach,#fffaf1) 9px,transparent 10px)}
+}
+
+/* 04 · Editorial */
+[data-cards="Editorial"] {
+  row-gap:44px;
+  .event-tile {--inset:0px;background:none;box-shadow:none;border-radius:0;border-top:2px solid}
+  .event-cover {display:contents}
+  .event-cover span {position:static;padding:14px 0;background:none;order:-1}
+  .event-cover img {order:1;height:auto;aspect-ratio:2.2;margin-top:auto}
+  .event-tile h3 {font-size:clamp(24px,2vw,33px)}
+  .event-more {order:2;margin:0;border:0}
+}
+
+/* 05 · Roundel */
+[data-cards="Roundel"] {
+  .event-tile {text-align:center;padding:26px 0 0;border-radius:30px}
+  .event-cover {aspect-ratio:auto}
+  .event-cover img {width:46%;aspect-ratio:1;height:auto;border-radius:50%;margin:auto}
+  .event-cover span {display:inline-block;position:static;background:var(--tint);margin-top:16px}
+  .event-more {justify-content:center;gap:10px}
+}
+
+/* 06 · Calendar */
+[data-cards="Calendar"] {
+  .event-tile {background:var(--event-ink);color:white;border-radius:14px}
+  .event-cover {display:contents}
+  .event-cover span {position:static;background:none;color:var(--tint);padding:var(--inset);font-size:16px}
+  .event-cover b {display:block;font-size:clamp(54px,5.2vw,78px);line-height:1;letter-spacing:-.07em;margin-bottom:6px}
+  .event-cover img {height:auto;aspect-ratio:3.5}
+  .event-more {border-color:#ffffff50}
+}
+
+/* 07 · Compact */
+[data-cards="Compact"] {
+  gap:1px;
+  background:var(--rule);
+  border:1px solid var(--rule);
+  border-radius:18px;
+  overflow:hidden;
+  .event-tile {border-radius:0;box-shadow:none}
+  .event-cover {display:flex;gap:14px;align-items:center;margin:var(--inset) var(--inset) 0;aspect-ratio:auto}
+  .event-cover img {width:32%;height:auto;aspect-ratio:1;border-radius:12px}
+  .event-cover span {position:static;padding:0;font-size:13px;background:none}
+  .event-cover b {display:block;font-size:28px;letter-spacing:-.06em}
+  .event-more {border:0;padding-top:0}
+  .event-tile:is(:hover,:focus-visible) {background:var(--tint);outline-offset:-4px}
+}
+
+/* 08 · Arch */
+[data-cards="Arch"] {
+  row-gap:36px;
+  .event-tile {background:none;box-shadow:none;text-align:center}
+  .event-cover {aspect-ratio:1.48;border-radius:50% 50% 0 0 / 74% 74% 0 0}
+  .event-cover span {left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--event-ink);color:white}
+  .event-more {border:1px solid currentColor;border-radius:30px;align-self:center;padding:9px 18px;gap:12px}
+}
+
+/* 09 · Print */
+[data-cards="Print"] {
+  gap:26px;
+  .event-tile {border-radius:3px;box-shadow:0 7px 20px #121c2414;--inset:18px}
+  .event-cover {margin:12px 12px 0;aspect-ratio:1.65}
+  .event-cover span {left:0;bottom:0;border-radius:0 8px 0 0;background:var(--tint);font-size:13px}
+  .event-tile h3 {margin-top:18px}
+  .event-more {border:0;justify-content:flex-start;gap:12px;padding-top:0}
+  .event-more span {order:-1;display:grid;place-items:center;background:var(--event-ink);color:white;width:32px;height:32px;border-radius:50%}
+}
+
+/* 10 · Colour block */
+[data-cards="Colour block"] {
+  .event-tile {background:var(--tint);border:1.5px solid var(--event-ink);box-shadow:4px 4px var(--event-ink)}
+  .event-tile:nth-child(3n+2) {background:color-mix(in srgb,var(--sun,#f47220) 50%,white)}
+  .event-tile:nth-child(3n) {background:color-mix(in srgb,var(--flame,#8d5aa7) 42%,white)}
+  .event-cover {display:contents}
+  .event-cover span {position:static;padding:var(--inset) var(--inset) 0;background:none}
+  .event-cover img {order:1;margin-top:auto;height:auto;aspect-ratio:2.7}
+  .event-tile h3 {font-size:clamp(23px,1.95vw,31px)}
+  .event-more {order:2;margin:0;background:var(--event-ink);color:white;padding-inline:var(--inset)}
+}
+[data-cards]:is([data-cards="Ticket"],[data-cards="Editorial"],[data-cards="Roundel"],
+  [data-cards="Calendar"],[data-cards="Compact"],[data-cards="Colour block"]) .event-cover img {transform:none}
