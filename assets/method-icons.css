@@ -5,6 +5,20 @@
   --mi-warm: var(--sky, #ff9976);
 }
 html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
+/* Extend the existing Explore link across the card, below the icon controls. */
+#methods .method { position: relative; isolation: isolate }
+#methods .method:is(:hover, :focus-within) { border-color: #ffca48 }
+#methods .method .text-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  z-index: 1;
+}
+#methods .method-individual { position: relative; z-index: 2 }
+@media (prefers-reduced-motion: no-preference) {
+  #methods .method { transition: border-color .18s ease }
+}
 .method-icon-row {
   display: flex;
   align-items: center;
@@ -36,39 +50,14 @@ html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
   font-variant-numeric: tabular-nums;
   border-radius: 99px;
 }
-.method-tools {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
-}
-.method-sets, .method-borders {
+.method-sets {
+  width: fit-content;
+  margin: 28px auto 0;
   padding: 3px;
   border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
   background: #0002;
 }
-.method-tools ~ .methods { margin-top: 32px }
-.method-borders {
-  padding-inline: 16px 6px;
-  font-size: 12px;
-}
-.method-borders button:first-child { margin-left: 8px }
-.method-borders button::before {
-  content: "";
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--swatch);
-}
-.method-borders button[aria-pressed="true"]::before {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-#methods .method:is(:hover, :focus-within) { border-color: var(--method-border, #43c1b8) }
-@media (prefers-reduced-motion: no-preference) {
-  #methods .method { transition: border-color .18s ease }
-}
+.method-sets ~ .methods { margin-top: 32px }
 .method-sets::before {
   content: "Icon set";
   margin: 0 12px 0 16px;
@@ -98,11 +87,6 @@ html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
 }
 .method-picker button:first-child svg { transform: rotate(180deg) }
 .method-picker button:hover { background: #fff; color: #191b18 }
-.method-borders button:hover { background: #ffffff24; color: inherit }
-@media (max-width: 370px) {
-  .method-borders button { width: 32px }
-  .method-borders { padding-inline: 9px 3px }
-}
 .method-choice {
   display: grid;
   place-items: center;
