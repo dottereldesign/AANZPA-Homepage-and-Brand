@@ -330,11 +330,11 @@ html[data-fonts]:not([data-fonts="1"]) {
   & :is(.site-header, .concept, footer, #contact label, #contact input, #contact textarea, .city-head .change-country, .place-map text) {
     font-family: var(--body-font);
   }
-  & :is(h1,h2,h3,.drop-lead,.finder-choices button,.country-choice) {
+  & :is(h1,h2,h3,.mast-logo,.drop-lead,.finder-choices button,.country-choice) {
     font-family: var(--heading-font);
     letter-spacing: var(--tracking, -.035em);
   }
-  & :is(.mast-logo,.giant) { font-family:Inter,Arial,sans-serif }
+  & .giant { font-family:Inter,Arial,sans-serif }
 }
 html:is([data-fonts="8"],[data-fonts="9"],[data-fonts="10"],[data-fonts="11"]) { --tracking:-.02em }
 .font-options {
