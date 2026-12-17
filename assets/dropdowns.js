@@ -35,6 +35,7 @@
     const grid = document.createElement("div");
     grid.className = "drop-grid";
     panel.classList.add("drop");
+    panel.classList.toggle("drop-psychodrama", title === "Psychodrama");
     panel.classList.toggle("drop-publications", title === "Publications");
     lead.className = "drop-lead";
     lead.insertAdjacentHTML("beforeend", '<span class="link-arrow" aria-hidden="true"></span>');

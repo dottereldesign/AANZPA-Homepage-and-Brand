@@ -33,13 +33,16 @@
   font-weight: 570;
   transition: background-color .17s, color .17s;
 }
+.drop-psychodrama { --lead-tint:#e2d6ed }
+.drop-publications { --lead-tint:#ffddc7 }
+[data-members] .drop { --lead-tint:#ffedb4 }
 .drop .drop-lead {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: 22px 18px;
   justify-content: space-between;
-  background: var(--tint);
+  background: var(--lead-tint, var(--tint));
   color: #141820;
   font-size: 21px;
   letter-spacing: -.045em;
