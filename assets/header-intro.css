@@ -12,7 +12,8 @@
   .mast-intro .mast-logo img { animation: mast-fade-in 250ms ease-out backwards }
   .mast-intro .mast-logo > span {
     display: block;
-    overflow: hidden;
+    /* Mask the vertical reveal only. Tight tracking lets the final A overhang. */
+    overflow: visible clip;
     padding: .08em;
     margin: -.08em;
   }
