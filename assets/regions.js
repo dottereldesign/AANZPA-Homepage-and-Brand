@@ -16,7 +16,9 @@
     ]]
   ];
   const panels = region.querySelector('.city-panels');
-  const heading = region.querySelector('h2');
+  const introHead = region.querySelector('.city-head');
+  const locationHead = region.querySelector('.location-head');
+  const heading = locationHead.querySelector('h2');
   const intro = region.querySelector('.regions-intro');
   const step = document.createElement('p');
   step.className = 'regions-step';
@@ -28,7 +30,7 @@
     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M20 12H4m7-7-7 7 7 7"/>
   </svg>Back`;
-  region.querySelector('.city-head').append(reset);
+  locationHead.append(reset);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   // One timeline per interaction. Cancel unfinished entrances on fast navigation.
   // Crossing brings each pair in from opposite sides.
@@ -68,7 +70,7 @@
     stopMotion();
     if (reduce.matches) return;
     if (mode) enter(step,0);
-    enter(heading,45);
+    enter(mode ? heading : introHead.querySelector('h2'),45);
     if (!mode) enter(intro,85);
     if (countryIndex < 0) {
       const items = mode ? cards : choices.querySelectorAll('button');
@@ -126,10 +128,10 @@
   function startFinder(nextMode, returning = false) {
     mode = nextMode;
     region.dataset.mode = mode;
-    intro.hidden = !!mode;
-    choices.hidden = !!mode;
-    panels.hidden = !mode;
-    title(1,mode ? 'Choose your location' : 'Regions');
+    introHead.inert = choices.inert = !!mode;
+    locationHead.inert = panels.inert = !mode;
+    region.setAttribute('aria-labelledby', mode ? 'location-heading' : 'regions-heading');
+    title(1,'Choose your location');
     if (returning) stopMotion();
     else reveal('intro');
   }
@@ -241,11 +243,9 @@
   side.className = 'place-side';
   panels.append(side);
   function title(n, text) {
-    step.hidden = !mode;
-    step.textContent = mode ? (mode === 'regions' ? 'Regional contacts' : 'Find a practitioner') +
-      '  /  Step ' + (n + 1) + ' of 4' : '';
+    step.textContent = (mode === 'regions' ? 'Regional contacts' : 'Find a practitioner') +
+      '  /  Step ' + (n + 1) + ' of 4';
     heading.textContent = text;
-    reset.hidden = !mode;
   }
   function revealSide(returning = false) {
     side.querySelector('h3').focus({preventScroll:true});

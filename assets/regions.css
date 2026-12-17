@@ -4,8 +4,12 @@
   background:var(--wash);color:var(--ink);padding:var(--section-space) var(--edge);
   overflow:clip;isolation:isolate;position:relative
 }
-/* Keep the section itself available as a stable scroll anchor. Its contents
-   change height at each step, as does the position of Research below it. */
+/* Both steps size the same grid tracks, including when headings wrap. */
+#regions {display:grid;grid-template-columns:minmax(0,1fr)}
+#regions .city-head {grid-area:1 / 1;align-content:start}
+#regions :is(.finder-choices,.city-panels) {grid-area:2 / 1}
+#regions > [inert] {visibility:hidden}
+#regions .finder-choices {grid-auto-rows:1fr}
 #regions > * {overflow-anchor:none}
 .city-tools {display:flex;width:fit-content;align-items:center;margin:0 auto 44px;background:white;color:#171819;box-shadow:0 2px 16px #0002;border-radius:40px;padding:4px}
 .city-tools :is(button,select) {border:0;background:none;color:inherit;cursor:pointer;font:600 13px Inter,sans-serif;height:38px}
