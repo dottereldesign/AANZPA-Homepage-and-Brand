@@ -12,9 +12,8 @@
 #regions {--rule:color-mix(in srgb,currentColor 22%,transparent);--soft:color-mix(in srgb,currentColor 6%,transparent)}
 .city-head {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:42px}
 .city-head .regions-step {width:100%;font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
-#regions[data-mode=""] .city-head h2 {width:100%}
+.city-head h2 {width:100%}
 .regions-intro {max-width:72ch;text-wrap:balance}
-.city-head h2 {margin-right:auto}
 .city-head a,.city-head button,.back-city {font-size:14px;font-weight:600;color:inherit;background:none;padding:12px 16px;border:1px solid var(--rule);border-radius:32px}
 .city-head button {order:1}
 .city-head a {order:2}
@@ -63,7 +62,6 @@
 }
 @media(max-width:760px){
  .city-head {margin-bottom:26px;gap:12px}
- .city-head h2 {width:100%}
  .city-head a,.city-head button {font-size:12px;padding:10px}
  .city-tools {margin-bottom:32px}
  .city-panels {grid-template-columns:1fr}

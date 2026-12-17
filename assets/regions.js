@@ -25,7 +25,8 @@
   heading.before(step);
   const reset = document.createElement('button');
   reset.className = 'change-country';
-  reset.textContent = '← Change country';
+  reset.type = 'button';
+  reset.textContent = '← Back';
   region.querySelector('.city-head').append(reset);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   // One timeline per interaction. Cancel unfinished entrances on fast navigation.
@@ -276,7 +277,6 @@
       '  /  Step ' + (n + 1) + ' of 4' : '';
     heading.textContent = text;
     reset.hidden = !mode;
-    reset.textContent = countryIndex < 0 ? '← Start again' : '← Change country';
   }
   function revealSide(focus) {
     const h = side.querySelector('h3');
@@ -347,6 +347,11 @@
     revealSide(true);
   }
   reset.onclick = () => {
+    if (side.querySelector('.back-city')) {
+      if (mode === 'regions') showAreas(true);
+      else showCities(true);
+      return;
+    }
     if (countryIndex === -1) {
       const previousMode = mode;
       startFinder('');
