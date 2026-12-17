@@ -160,7 +160,7 @@
     intro.hidden = !!mode;
     choices.hidden = !!mode;
     panels.hidden = !mode;
-    title(1,mode ? 'Choose your location' : 'Who are you looking for?');
+    title(1,mode ? 'Choose your location' : 'Regions');
     reveal('intro');
   }
   choices.querySelectorAll('button').forEach(button => {
