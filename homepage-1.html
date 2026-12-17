@@ -24,8 +24,7 @@
   <link rel="stylesheet" href="assets/join.css">
   <link rel="stylesheet" href="assets/regions.css">
   <link rel="stylesheet" href="assets/events-grid.css">
-  <link rel="stylesheet" href="assets/event-designs.css">
-  <script src="assets/event-designs.js" defer></script>
+  <script src="assets/events-slider.js" defer></script>
   <script src="assets/regions.js" defer></script>
   <link rel="stylesheet" href="assets/contact.css">
   <script src="assets/contact.js" defer></script>
@@ -384,11 +383,6 @@
     <div class="city-panels" hidden></div>
    </section>
    <section id="whats-on" class="section" aria-labelledby="events-heading">
-    <div class="city-tools event-tools" role="group" aria-label="Event date designs" hidden>
-     <button type="button" aria-label="Previous event date design">←</button>
-     <select aria-label="Event date design"></select>
-     <button type="button" aria-label="Next event date design">→</button>
-    </div>
     <div class="events-top">
      <div class="events-heading">
       <h2 id="events-heading">What’s On</h2>
@@ -403,7 +397,7 @@
       </a>
      </div>
     </div>
-    <div class="events-grid">
+    <div class="events-grid" id="events-track" tabindex="0" role="region" aria-label="Upcoming events">
      <a class="event-tile" href="https://aanzpa.org/event/introduction-to-psychodrama-2027/">
       <div class="event-cover">
        <img loading="lazy" src="assets/events-2027/intro.webp" alt="">
@@ -476,6 +470,14 @@
       <p>Point Chevalier Homestead</p>
       <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
      </a>
+    </div>
+    <div class="events-controls" role="group" aria-label="Event navigation" hidden>
+     <button type="button" aria-label="Previous event" aria-controls="events-track">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+     </button>
+     <button type="button" aria-label="Next event" aria-controls="events-track">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+     </button>
     </div>
    </section>
    <section id="research" aria-labelledby="research-heading">
