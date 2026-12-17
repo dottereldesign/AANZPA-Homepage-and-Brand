@@ -106,12 +106,49 @@ const studioPhotos = (() => {
   }
   const observer = new ResizeObserver(entries => entries.forEach(({target}) => resize(target)));
   function set(frame, image) {
-    if (frames.get(frame)?.image === image) return;
-    const photo = new Image();
-    frames.set(frame, {photo, image});
+    const previous = frames.get(frame);
+    if (previous?.image === image && frame.dataset.photoState !== "failed") return;
+    // Cancel superseded downloads when the arrow is held down.
+    previous?.cancel();
+    const state = {image};
+    frames.set(frame, state);
     observer.observe(frame);
-    photo.onload = () => resize(frame);
-    photo.src = image.url;
+    function mark(value) {
+      frame.dataset.photoState = value;
+      frame.dispatchEvent(new Event("studio-photo-state", {bubbles: true}));
+    }
+    function load(retry) {
+      const photo = new Image();
+      state.photo = photo;
+      const timer = setTimeout(failed, 6000);
+      function detach() {
+        clearTimeout(timer);
+        photo.onload = photo.onerror = null;
+      }
+      state.cancel = () => {
+        detach();
+        if (!photo.complete) photo.removeAttribute("src");
+      };
+      function failed() {
+        state.cancel();
+        if (retry) load(false);
+        else mark("failed");
+      }
+      photo.onload = () => {
+        detach();
+        resize(frame);
+        mark("ready");
+      };
+      photo.onerror = failed;
+      photo.src = image.url;
+    }
+    load(true);
+    mark("loading");
   }
+  window.addEventListener("online", () => {
+    for (const frame of document.querySelectorAll('[data-photo-state="failed"]')) {
+      set(frame, frames.get(frame).image);
+    }
+  });
   return {images, set};
 })();

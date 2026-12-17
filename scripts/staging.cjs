@@ -1,3 +1,4 @@
+const fs = require("node:fs");
 const path = require("node:path");
 const browser = require("browser-sync").create();
 const {source, prepareLibrary} = require("./hero-library.cjs");
@@ -29,6 +30,21 @@ browser.init({
       }).catch(error => console.warn("Hero library:", error.message));
     }, 350);
   }
-  browser.watch(source, {ignoreInitial: true, followSymlinks: false}).on("all", refresh);
-  refresh();
+  // Never ask a recursive watcher to resolve a missing folder via its parents.
+  // The optional desktop collection can be moved while staging stays open.
+  let watcher;
+  function syncFolder(stat) {
+    if (stat?.isDirectory() && !watcher) {
+      watcher = browser.watch(source, {ignoreInitial: true, followSymlinks: false});
+      watcher.on("all", refresh);
+      refresh();
+    } else if (!stat?.isDirectory() && watcher) {
+      watcher.close();
+      watcher = null;
+      refresh();
+    }
+  }
+  syncFolder(fs.statSync(source, {throwIfNoEntry: false}));
+  if (!watcher) refresh();
+  fs.watchFile(source, {interval: 5000, persistent: false}, syncFolder);
 });

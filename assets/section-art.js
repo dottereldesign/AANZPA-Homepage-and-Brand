@@ -194,8 +194,26 @@
   function currentImage(section) {
     if (section !== page) return section.images[section.target];
     const first = sections[0].images[0];
-    return (usesStudio(section) ? studioSections : sections).every(s => s.images[0] === first) ? first : null;
+    if (usesStudio(section)) {
+      return studioSections.every(s => s.images.every(image => image === first)) ? first : null;
+    }
+    return sections.every(s => s.images[0] === first) ? first : null;
   }
+
+  function updatePhotoStatus() {
+    if (!usesStudio(active)) return;
+    const image = currentImage(active);
+    const frames = active === page
+      ? studioSections.flatMap(s => s.artwork)
+      : [active.artwork[active.target]];
+    const failed = frames.some(({element}) => element.dataset.photoState === "failed");
+    const pending = frames.some(({element}) => element.dataset.photoState === "loading");
+    const slot = active.artwork?.length > 1 ? ["Left", "Centre", "Right"][active.target] + " · " : "";
+    const number = image ? Number(image.number) + "/" + studioPhotos.images.length : "Multiple";
+    status.value = failed ? "Load failed" : pending ? "Loading " + number : slot + number;
+    status.setAttribute("aria-label", active.name + ", " + status.value);
+  }
+  document.addEventListener("studio-photo-state", updatePhotoStatus);
 
   function activate(section) {
     active = section;
@@ -209,8 +227,7 @@
       const image = currentImage(section);
       style.value = image ? studioPhotos.images.indexOf(image) : "";
       style.title = image?.label || "Mixed";
-      status.value = image ? Number(image.number) + " / " + studioPhotos.images.length : "Multiple";
-      status.setAttribute("aria-label", section.name + ", " + style.title);
+      updatePhotoStatus();
       return;
     }
     delete style.dataset.source;
@@ -309,12 +326,19 @@
   }
 
   function chooseImage(scope, target, image) {
-    for (const section of scope === page ? (usesStudio(scope) ? studioSections : sections) : [scope]) {
+    const group = usesStudio(scope) ? studioSections : sections;
+    for (const section of scope === page ? group : [scope]) {
+      if (scope === page && usesStudio(scope)) {
+        section.images.fill(image);
+        render(section);
+        continue;
+      }
       section.images[target] = image;
       section.target = image ? target : Math.max(0, section.images.findIndex(Boolean));
       render(section);
     }
     if (scope !== page) {
+      active = scope;
       const frame = scope.artwork[target].element;
       const rect = frame.getBoundingClientRect();
       if (rect.bottom <= 0 || rect.top >= innerHeight || rect.left < 0 || rect.right > innerWidth) {

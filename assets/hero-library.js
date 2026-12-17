@@ -161,7 +161,7 @@ export function mountLibrary(toolbar, getImages, getSection, currentImage, apply
     dialog.querySelector("h2").textContent = usesStudio(scope) ? "AANZPA Photography" : "Photos and illustrations";
     dialog.querySelector(".library-context").textContent = scope.artwork
       ? document.title + "  /  " + scope.name
-      : document.title + (usesStudio(scope) ? "  /  First image in each section except hero" : "  /  First image in each section");
+      : document.title + (usesStudio(scope) ? "  /  All images except the hero" : "  /  First image in each section");
     position.replaceChildren();
     position.hidden = !scope.artwork || scope.artwork.length < 2;
     if (!position.hidden) {

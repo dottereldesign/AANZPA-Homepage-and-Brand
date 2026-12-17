@@ -421,6 +421,7 @@
 }
 
 /* Homepage 1 uses individually framed Studio photos outside the hero. */
+.art-picker.studio-active .art-style output { white-space:nowrap; left:0; right:0 }
 .art-picker.no-hero-library:not(.studio-active) .library-toggle { display:none }
 .wordmark .site-header[data-study="studio"] {
   background: linear-gradient(var(--veil),var(--veil)), var(--studio-photo, #111210);
