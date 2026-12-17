@@ -114,23 +114,6 @@ html[data-theme="arc"] .j-design { background: var(--flame); color: white }
 html[data-theme="arc"] .j-design a { background: var(--sky); color: var(--dark) }
 html[data-theme="arc"] footer h2 { color: var(--sun) }
 
-.spacing-picker {
-  display:grid;grid-template-columns:38px 1fr 38px;gap:6px 4px;
-  border-top:1px solid #ffffff29;margin-top:6px;padding:10px 4px 4px;
-}
-.spacing-picker label,.spacing-picker output {
-  margin:0;color:#ccd3e4;font:450 12px/1.6 Inter,sans-serif;
-}
-.spacing-picker label {grid-column:span 2;padding-left:6px}
-.spacing-picker output {text-align:right;font-variant-numeric:tabular-nums}
-.spacing-picker :is(button,select) {
-  min-width:0;height:38px;padding:0;border:0;border-radius:6px;
-  background:#ffffff12;color:white;cursor:pointer;font:inherit;text-align:center;
-}
-.spacing-picker option {background:#202638;color:white}
-.spacing-picker button {font-size:20px}
-.spacing-picker :is(button,select):hover {background:#ffffff25}
-.spacing-picker button[aria-disabled=true] {opacity:.4;cursor:default}
 .switcher-links .palette-options {
   display:grid;
   grid-template-columns:1fr;

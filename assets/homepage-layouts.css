@@ -9,7 +9,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .concept p {line-height:1.55}
 .concept em {font-family:inherit;font-style:normal;color:inherit;opacity:.74}
 .concept .section,.concept .hero {padding-inline:max(clamp(20px,4.4vw,76px),calc((100% - 1360px)/2))}
-.wordmark {--section-space:calc(clamp(48px,5vw,80px) * var(--spacing-scale,1.4))}
+.wordmark {--section-space:calc(clamp(48px,5vw,80px) * 1.4)}
 .concept .section {padding-block:var(--section-space,clamp(58px,7.5vw,118px))}
 .concept .kicker,.concept small {font-size:clamp(12px,1vw,15px);line-height:1.35}
 .concept .kicker {font-weight:620;margin-bottom:1.15rem}
