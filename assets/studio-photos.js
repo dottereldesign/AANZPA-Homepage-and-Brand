@@ -140,6 +140,10 @@ const studioPhotos = (() => {
       ["Early light", [23,17,75,71]],
       ["A new page", [28,30,72,77]],
     ],
+    Portraits: [
+      "Soft daylight", "Arc · Turquoise daylight", "Arc · Violet plaster",
+      "Arc · Apricot sun", "Arc · Midnight window", "Arc · Mural"
+    ].map(title => [title, [31, 9, 70, 61]]),
   };
   const assets = new URL(".", document.currentScript.src);
   for (const [folder, entries] of Object.entries(palettes)) {
@@ -309,5 +313,14 @@ const studioPhotos = (() => {
       set(frame, image, crop);
     }
   });
-  return {images, set, placement};
+  const aboutPortrait = 180;
+  function savedPhoto(section, index, number, catalogueSize) {
+    // Earlier saves included the old default, even when only another slot
+    // was edited. Keep Photo 100 available for deliberate later selections.
+    if (section.name === "About" && index === 2 && number === 100 && !catalogueSize) {
+      number = aboutPortrait;
+    }
+    return images[number - 1];
+  }
+  return {images, set, placement, aboutPortrait, savedPhoto};
 })();

@@ -40,7 +40,7 @@ function createPhotoFraming({toolbar, sections, hero, names, activate, render, g
     }
     return {
       version: 1, updatedAt: Date.now(), viewport: [innerWidth, innerHeight],
-      slots: choices, crops
+      slots: choices, crops, catalogueSize: studioPhotos.images.length
     };
   }
 
@@ -97,8 +97,9 @@ function createPhotoFraming({toolbar, sections, hero, names, activate, render, g
       if (!choice) continue;
       if (section === hero) {
         if (names[choice.choice]) hero.choice = choice.choice;
-      } else if (studioPhotos.images[choice.photo - 1]) {
-        section.images[index] = studioPhotos.images[choice.photo - 1];
+      } else {
+        const photo = studioPhotos.savedPhoto(section, index, choice.photo, data.catalogueSize);
+        if (photo) section.images[index] = photo;
       }
     }
     restoreLibrary();

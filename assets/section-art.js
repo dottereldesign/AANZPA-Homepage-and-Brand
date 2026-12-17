@@ -396,7 +396,7 @@
     try {
       if (layout === first) {
         sessionStorage.setItem(studioKey, JSON.stringify(studioSections.map(s => ({
-          target: s.target, ids: s.images.map(image => Number(image.number))
+          target: s.target, ids: s.images.map(image => Number(image.number)), catalogueSize: studioPhotos.images.length
         }))));
       }
       sessionStorage.setItem(storageKey, JSON.stringify(sections.map(section => section.choice)));
@@ -419,14 +419,15 @@
 
   // Start the first concept on Illustration while respecting saved picker choices.
   if (layout === first) {
-    const defaults = [[4], [4, 46, 100], [17], [14], [73]];
+    const defaults = [[4], [4, 46, studioPhotos.aboutPortrait], [17], [14], [73]];
     let stored;
     try { stored = savedSections(studioKey); } catch {}
     studioSections.forEach((section, i) => {
       const saved = stored?.[i];
       section.images = defaults[i].map((id, j) =>
-        studioPhotos.images[saved?.ids?.[j] - 1] || studioPhotos.images[id - 1]);
-      section.target = section.images[saved?.target] ? saved.target : 0;
+        studioPhotos.savedPhoto(section, j, saved?.ids?.[j], saved?.catalogueSize) || studioPhotos.images[id - 1]);
+      const initialTarget = section.name === "About" ? 2 : 0;
+      section.target = saved?.catalogueSize && section.images[saved.target] ? saved.target : initialTarget;
       render(section);
     });
     hero.choice = illustration;
