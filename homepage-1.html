@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="assets/section-art.css">
   <link rel="stylesheet" href="assets/encounter-hero.css">
   <link rel="stylesheet" href="assets/join.css">
+  <script src="assets/join.js" defer></script>
   <link rel="stylesheet" href="assets/regions.css">
   <link rel="stylesheet" href="assets/events-grid.css">
   <link rel="stylesheet" href="assets/event-designs.css">
@@ -510,9 +511,24 @@
     <p>The purpose of AANZPA is to promote spontaneity in the Members of the Association and through them the spontaneity, creativity.</p>
     <a class="pill" href="https://aanzpa.org/about/research/">Our Research <span aria-hidden="true">↗</span></a>
    </section>
-   <section id="join" aria-label="Join AANZPA">
+   <section id="join" aria-label="Join AANZPA" data-layout="poster">
     <div class="j-design">
-     <h2>Join <span class="j-art" aria-hidden="true"></span> AANZPA</h2><div class="j-row"><p>Get information about joining AANZPA</p><a href="https://aanzpa.org/membership-join/">Check eligibility <span aria-hidden="true">↗</span></a></div>
+     <div class="city-tools join-tools" role="group" aria-label="Join AANZPA layouts" hidden>
+      <button type="button" aria-label="Previous join layout">←</button>
+      <select aria-label="Join layout">
+       <option value="poster">01 / 05 · Poster</option>
+       <option value="centred">02 / 05 · Centred</option>
+       <option value="split">03 / 05 · Split</option>
+       <option value="banner">04 / 05 · Banner</option>
+       <option value="capsule">05 / 05 · Capsule</option>
+      </select>
+      <button type="button" aria-label="Next join layout">→</button>
+     </div>
+     <h2>Join <span class="j-art" aria-hidden="true"></span> AANZPA</h2>
+     <div class="j-row">
+      <p>Get information about joining AANZPA</p>
+      <a href="https://aanzpa.org/membership-join/">Check eligibility <span aria-hidden="true">↗</span></a>
+     </div>
     </div>
    </section>
    <section id="contact" aria-labelledby="contact-heading">
