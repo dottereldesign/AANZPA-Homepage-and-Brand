@@ -46,14 +46,20 @@
       logout.textContent = "Logout";
       logout.title = "Return to the logged-out preview";
       logout.onclick = () => setMember(false);
-      return {login, logout};
+      const utility = login.closest(".wordmark .site-header .utility");
+      return {login, logout, utility};
     });
     function setMember(active) {
       preview.setAttribute("aria-checked", String(active));
       preview.querySelector("span span").textContent = active ? "Logged in" : "Logged out";
-      accounts.forEach(({login, logout}) => {
-        if (active) login.replaceWith(logout);
-        else logout.replaceWith(login);
+      accounts.forEach(({login, logout, utility}) => {
+        if (active) {
+          login.replaceWith(logout);
+          utility?.prepend(logout);
+        } else {
+          logout.replaceWith(login);
+          if (utility) utility.insertBefore(login, utility.querySelector(".search-nav"));
+        }
       });
       try { sessionStorage.setItem(key, String(active)); } catch {}
     }
