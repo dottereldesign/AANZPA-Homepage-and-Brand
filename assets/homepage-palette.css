@@ -78,8 +78,10 @@ html[data-theme] .method .pill { background: var(--sky); color: var(--dark) }
 html[data-theme] #regions { --ink: var(--dark); --wash: var(--white); --pin: var(--wine) }
 html[data-theme] .finder-choices button:not(:hover,:focus-visible) { background: var(--sky) }
 html[data-theme] .finder-choices button + button:not(:hover,:focus-visible) { background: var(--sun) }
-html[data-theme] #regions:not([data-mode="regions"]) .place-card .place-map:before { background: var(--sky) }
-html[data-theme] #regions:not([data-mode="regions"]) .place-card:first-child .place-map:before { background: var(--sun) }
+html[data-theme] #regions .place-card:not(.chosen) .place-map:before,
+html[data-theme] #regions[data-mode="practitioner"] .chosen .place-map:before { background: var(--sky) }
+html[data-theme] #regions .place-card:first-child:not(.chosen) .place-map:before,
+html[data-theme] #regions[data-mode="practitioner"] .chosen:first-child .place-map:before { background: var(--sun) }
 html[data-theme] .j-design { background: var(--sun); color: var(--dark) }
 html[data-theme] .j-design a { background: var(--wine); color: white }
 html[data-theme] #contact {
