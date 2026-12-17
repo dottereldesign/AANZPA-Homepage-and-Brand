@@ -161,6 +161,19 @@ const studioPhotos = (() => {
     });
   }
 
+  // Share the transparent artwork, but give each background its own saved crop.
+  const cutout = "studio-palettes/methods/06";
+  for (const [title, background] of [["Transparent", "transparent"], ["Flat violet", "#8d5aa7"]]) {
+    const number = String(images.length + 1);
+    images.push({
+      number, label: "Photo " + number, title: "Arc · " + title, folder: "Methods",
+      box: [20, 1, 94, 65], background,
+      file: cutout + ".webp" + (background === "transparent" ? "" : "#violet"),
+      url: new URL(cutout + ".webp", assets).href,
+      thumb: new URL(cutout + "-thumb.webp", assets).href
+    });
+  }
+
   // For extreme aspect ratios fill only the unused edges with a soft colour wash.
   function wash(photo) {
     const canvas = document.createElement('canvas');
@@ -246,6 +259,11 @@ const studioPhotos = (() => {
     state.auto = rect;
     const {width, height, x, y} = place(frame, rect, state.crop);
     const layer = 'url("' + image.url + '") ' + x + 'px ' + y + 'px / ' + width + 'px ' + height + 'px no-repeat';
+    if (image.background) {
+      frame.classList.remove("studio-blend");
+      frame.style.setProperty("--studio-photo", layer + " " + image.background);
+      return;
+    }
     const edges = [x, y, w-width-x, h-height-y].map(gap => gap > .1);
     const extend = edges.some(Boolean);
     const backing = extend ? (state.wash ||= wash(photo)) + ' center / cover' : '';

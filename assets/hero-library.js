@@ -117,6 +117,7 @@ export function mountLibrary(toolbar, getImages, getSection, currentImage, apply
       photo.alt = "";
       photo.loading = "lazy";
       photo.src = image.thumb;
+      if (image.background) photo.style.backgroundColor = image.background;
       const number = document.createElement("span");
       number.textContent = image.number;
       const name = document.createElement("span");
