@@ -15,8 +15,7 @@
 .wordmark [data-framing],
 .wordmark .shape-strip:has([data-framing]) .photo,
 .wordmark .v1-hero:has(.hero-window[data-framing]) :is(.hero-type, .hero-type *),
-.wordmark .v1-hero:has(.hero-window[data-framing]),
-.wordmark .site-header[data-framing] * {
+.wordmark .v1-hero:has(.hero-window[data-framing]) {
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -127,7 +126,7 @@
   bottom: auto;
   left: 0;
 }
-.wordmark:has(#photo-framing:not([hidden])) [data-photo-state]:not(.site-header) {
+.wordmark:has(#photo-framing:not([hidden])) [data-photo-state] {
   touch-action: none;
   cursor: grab;
 }

@@ -7,7 +7,6 @@
     mosaic: "Mosaic", dream: "Dream"
   };
   const first = [
-    ["Header", ".site-header", {self: []}],
     ["Hero", ".v1-hero", {
       ".backdrop": ["stage", "threshold", "threads", "stage"]
     }],
@@ -125,7 +124,8 @@
   const folderFor = choice => folders[choice - original.length];
   const isWorkshop = choice => Object.hasOwn(workshop, folderFor(choice));
   const isMetaphor = choice => Object.hasOwn(metaphors, folderFor(choice));
-  const storageKey = "aanzpa-images:" + location.pathname;
+  const legacyKey = "aanzpa-images:" + location.pathname;
+  const storageKey = layout === first ? legacyKey + ":photos" : legacyKey;
   const scriptRoot = new URL("studies/", document.currentScript.src);
   const sections = layout.map(([name, selector, slots]) => {
     const container = document.querySelector(selector);
@@ -143,7 +143,7 @@
   });
 
   // Only the three companion illustration sets share the original Illustration hero.
-  const hero = sections[1];
+  const hero = sections.find(section => section.container.matches(".hero"));
   const allChoices = names.map((_, i) => i);
   const heroChoices = allChoices.filter(i => !Object.hasOwn(illustrations, folderFor(i)));
   const choicesFor = section => section === hero ? heroChoices : allChoices;
@@ -152,7 +152,7 @@
 
   const usesStudio = section => layout === first && section !== hero;
   const studioSections = sections.filter(usesStudio);
-  const studioKey = storageKey + ":studio79";
+  const studioKey = storageKey + ":studio";
   const toolbar = document.createElement("aside");
   toolbar.className = "art-picker";
   toolbar.setAttribute("aria-label", "Section imagery");
@@ -196,11 +196,12 @@
   }) : null;
   function currentImage(section) {
     if (section !== page) return section.images[section.target];
-    const first = sections[0].images[0];
     if (usesStudio(section)) {
-      return studioSections.every(s => s.images.every(image => image === first)) ? first : null;
+      const image = studioSections[0].images[0];
+      return studioSections.every(s => s.images.every(item => item === image)) ? image : null;
     }
-    return sections.every(s => s.images[0] === first) ? first : null;
+    const image = sections[0].images[0];
+    return sections.every(s => s.images[0] === image) ? image : null;
   }
 
   function updatePhotoStatus() {
@@ -226,11 +227,20 @@
     if (usesStudio(section)) {
       if (style.dataset.source !== "studio") {
         style.dataset.source = "studio";
-        style.replaceChildren(mixed, ...studioPhotos.images.map((item, i) => new Option(item.label, i)));
+        style.replaceChildren(mixed);
+        let group;
+        studioPhotos.images.forEach((item, i) => {
+          if (group?.label !== item.folder) {
+            group = document.createElement("optgroup");
+            group.label = item.folder;
+            style.append(group);
+          }
+          group.append(new Option(item.label, i));
+        });
       }
       const image = currentImage(section);
       style.value = image ? studioPhotos.images.indexOf(image) : "";
-      style.title = image?.label || "Mixed";
+      style.title = image?.title ? [image.label, image.folder, image.title].join(" · ") : image?.label || "Mixed";
       updatePhotoStatus();
       return;
     }
@@ -374,16 +384,19 @@
 
   function savedSections(key) {
     const saved = JSON.parse(sessionStorage.getItem(key));
-    // Keep choices aligned for sessions saved while the About strip was absent.
-    if (layout === first && Array.isArray(saved) && saved.length === 6) saved.splice(3, 0, null);
-    return saved;
+    if (layout !== first || saved) return saved;
+    // Earlier Homepage 1 sessions included a header before the hero.
+    // Studio photos are saved separately in the same section order.
+    if (key === studioKey) return JSON.parse(sessionStorage.getItem(legacyKey + ":studio79"))?.slice(1);
+    const oldKey = key === storageKey ? legacyKey : legacyKey + ":desktop";
+    return JSON.parse(sessionStorage.getItem(oldKey))?.slice(1);
   }
 
   // Start the first concept on Illustration while respecting saved picker choices.
   if (layout === first) {
-    const defaults = [[30], [4], [63, 12, 48], [37], [14], [73]];
+    const defaults = [[4], [63, 12, 48], [37], [14], [73]];
     let stored;
-    try { stored = JSON.parse(sessionStorage.getItem(studioKey)); } catch {}
+    try { stored = savedSections(studioKey); } catch {}
     studioSections.forEach((section, i) => {
       const saved = stored?.[i];
       section.images = defaults[i].map((id, j) =>
@@ -446,8 +459,8 @@
     next.focus({preventScroll:true});
   });
 
-  // Keep an explicit selection until the next scroll, including the small
-  // masthead and the calendar nested inside the first hero.
+  // Keep an explicit selection until the next scroll, including the calendar
+  // nested inside the first hero.
   function followScroll() {
     if (active === page || framing?.open) return;
     if (scrollY <= 1) return activate(hero);

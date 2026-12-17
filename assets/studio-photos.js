@@ -27,6 +27,132 @@ const studioPhotos = (() => {
       url: new URL(n + '.webp', root).href, thumb: new URL(n + '-thumb.webp', root).href};
   });
 
+  // Append in palette order. The original 79 paths and numbers are also
+  // identifiers for saved choices and crops. Keep both stable.
+  const palettes = {
+    Sunset: [
+      ["About to answer", [19,2,73,55]],
+      ["A held beat", [34,6,82,72]],
+      ["In their words", [29,15,67,54]],
+      ["The ripple we leave", [25,23,75,70]],
+      ["New inflection", [0,8,100,50]],
+      ["Saying no to a shift", [3,1,95,31]],
+      ["The pace of another", [10,34,90,89]],
+      ["Making room to disagree", [8,10,94,46]],
+      ["The unsent message", [7,12,94,62]],
+      ["A quiet repair", [26,7,72,49]],
+      ["Across the gap", [4,11,96,45]],
+      ["Rehearsing the toast", [8,10,95,51]],
+      ["The second attempt", [29,4,68,58]],
+      ["Room at the table", [24,2,70,76]],
+      ["A common rhythm", [20,6,79,66]],
+      ["Hand on the gate", [32,33,73,74]],
+      ["Before the weekend", [34,32,66,75]],
+      ["Paths into town", [3,40,97,79]],
+      ["Spoken cadence", [30,29,70,67]],
+      ["Convergence", [25,23,73,70]],
+    ],
+    Forest: [
+      ["An opening in the leaves", [26,7,67,49]],
+      ["Life of the group", [5,20,96,68]],
+      ["Considering the invitation", [0,14,100,58]],
+      ["Growing into a role", [30,6,77,60]],
+      ["Remembering the orchard", [26,7,82,53]],
+      ["Back at the school gate", [13,1,85,29]],
+      ["Setting down responsibility", [30,3,56,35]],
+      ["A day at the workshop", [7,6,96,36]],
+      ["A listening double", [30,1,81,30]],
+      ["Who comes with me", [27,1,68,35]],
+      ["Spanning the silence", [15,22,85,69]],
+      ["Two seats forward", [29,5,67,40]],
+      ["An old refrain", [38,13,63,59]],
+      ["Pull up a sleeve", [25,21,61,61]],
+      ["The invitation blooms", [24,1,76,55]],
+      ["The spare key", [45,10,74,64]],
+      ["After the rain", [9,23,97,67]],
+      ["Learning together", [0,10,100,55]],
+      ["Window across the garden", [30,26,68,73]],
+      ["Land and connection", [23,21,74,75]],
+    ],
+    Arc: [
+      ["The guide listens", [17,9,69,66]],
+      ["Two possible answers", [28,25,74,69]],
+      ["Learning by doing", [22,3,71,59]],
+      ["Emotional weather", [18,8,81,70]],
+      ["A change in direction", [21,17,85,58]],
+      ["From your position", [13,1,84,34]],
+      ["Marking out the scene", [0,0,100,53]],
+      ["Speaking to an absence", [14,8,93,37]],
+      ["When the hand remembers", [26,20,74,61]],
+      ["A family decision", [21,2,81,47]],
+      ["Reading the distance", [10,2,92,39]],
+      ["A slower answer", [15,6,64,52]],
+      ["Held between us", [4,7,95,56]],
+      ["Turn the dial", [26,14,76,72]],
+      ["A way in", [26,4,83,79]],
+      ["Joining two halves", [20,23,66,71]],
+      ["Evening gathering", [23,36,74,63]],
+      ["Between shores", [0,35,100,79]],
+      ["Listening in waves", [19,28,81,72]],
+      ["A connected field", [26,19,76,81]],
+    ],
+    Pulse: [
+      ["Permission to play", [24,15,74,70]],
+      ["Different frequencies", [18,29,81,65]],
+      ["The nod", [43,0,79,46]],
+      ["Palm to palm", [23,5,77,69]],
+      ["A new angle", [25,7,66,52]],
+      ["Changing the pattern", [12,3,71,39]],
+      ["Rehearsing the interview", [13,0,88,29]],
+      ["The weight in my throat", [22,18,59,56]],
+      ["How close is comfortable", [9,2,89,35]],
+      ["Two timings", [21,9,81,47]],
+      ["The echo after speaking", [38,13,58,49]],
+      ["A place at lunch", [21,0,85,47]],
+      ["Two worlds touch", [29,23,70,76]],
+      ["A place in the weave", [27,18,76,78]],
+      ["The empty speech bubble", [16,19,84,76]],
+      ["Making the first move", [14,22,69,81]],
+      ["Sociometry in motion", [3,26,98,64]],
+      ["At the evening class", [13,20,88,58]],
+      ["Low hum", [34,29,66,62]],
+      ["Colour in motion", [24,15,77,76]],
+    ],
+    Blush: [
+      ["A quiet yes", [30,3,70,47]],
+      ["The thread of a story", [25,22,72,72]],
+      ["Room to breathe", [26,5,63,42]],
+      ["What I inherited", [9,5,97,81]],
+      ["The moment of surprise", [24,13,68,58]],
+      ["Making a call", [14,10,82,35]],
+      ["Handing back the role", [47,0,77,24]],
+      ["Breaking the news", [12,2,84,29]],
+      ["What the body says", [19,24,72,69]],
+      ["A question between friends", [26,12,72,51]],
+      ["An unfinished sentence", [10,31,89,72]],
+      ["Holding a memory", [34,38,68,70]],
+      ["At the end of the day", [20,30,85,66]],
+      ["A token of trust", [24,11,76,78]],
+      ["The open seat", [31,5,72,83]],
+      ["Reaching out", [31,20,70,58]],
+      ["The communal table", [18,20,84,75]],
+      ["From near and far", [17,25,81,58]],
+      ["Early light", [23,17,75,71]],
+      ["A new page", [28,30,72,77]],
+    ],
+  };
+  const assets = new URL(".", document.currentScript.src);
+  for (const [folder, entries] of Object.entries(palettes)) {
+    entries.forEach(([title, box], index) => {
+      const n = images.length + 1;
+      const path = "studio-palettes/" + folder.toLowerCase() + "/" + String(index + 1).padStart(2, "0");
+      images.push({
+        box, number: String(n), label: "Photo " + n, title, folder, file: path + ".webp",
+        url: new URL(path + ".webp", assets).href, thumb: new URL(path + "-thumb.webp", assets).href
+      });
+    });
+  }
+
   // For extreme aspect ratios fill only the unused edges with a soft colour wash.
   function wash(photo) {
     const canvas = document.createElement('canvas');
@@ -115,9 +241,8 @@ const studioPhotos = (() => {
     const edges = [x, y, w-width-x, h-height-y].map(gap => gap > .1);
     const extend = edges.some(Boolean);
     const backing = extend ? (state.wash ||= wash(photo)) + ' center / cover' : '';
-    // Feather the photograph only along exposed edges. Keep the navigation
-    // overlay and the footer's existing text clip on their own background.
-    const blend = extend && !frame.matches('.site-header,.giant');
+    // Feather only the exposed edges. The footer uses a text clip.
+    const blend = extend && !frame.matches('.giant');
     frame.classList.toggle('studio-blend', blend);
     if (blend) {
       const [l,t,r,b] = edges;

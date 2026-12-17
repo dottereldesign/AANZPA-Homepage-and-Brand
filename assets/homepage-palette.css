@@ -55,7 +55,6 @@ html[data-theme="forest"], [data-palette="forest"] {
 .palette-sample i:nth-child(6) { background: var(--white) }
 
 html[data-theme] .site-header {
-  --surface: var(--wine);
   --ink: var(--white);
   --muted: var(--peach);
   --rule: #ffffff66;
@@ -98,7 +97,7 @@ html[data-theme] footer { background-color: var(--wine); color: white }
 html[data-theme] footer li a { color: var(--peach) }
 html[data-theme] footer .giant { color: var(--sky) }
 
-html[data-theme="forest"] .site-header { --surface: var(--dark); --ink: var(--peach) }
+html[data-theme="forest"] .site-header { --ink: var(--peach) }
 html[data-theme="forest"] .hero-type h1 { color: var(--peach) }
 html[data-theme="forest"] .v1-about em { color: var(--moss) }
 html[data-theme="forest"] .v1-methods { color: var(--peach) }

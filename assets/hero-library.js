@@ -112,7 +112,7 @@ export function mountLibrary(toolbar, getImages, getSection, currentImage, apply
     tiles = images.map(image => {
       const tile = document.createElement("button");
       tile.type = "button";
-      tile.title = image.file.split("/").pop();
+      tile.title = image.title ? image.folder + " · " + image.title : image.file.split("/").pop();
       const photo = new Image();
       photo.alt = "";
       photo.loading = "lazy";
@@ -120,7 +120,7 @@ export function mountLibrary(toolbar, getImages, getSection, currentImage, apply
       const number = document.createElement("span");
       number.textContent = image.number;
       const name = document.createElement("span");
-      name.textContent = image.label;
+      name.textContent = image.title || image.label;
       tile.append(photo, number, name);
       tile.addEventListener("click", () => pick(image));
       grid.append(tile);
@@ -133,7 +133,7 @@ export function mountLibrary(toolbar, getImages, getSection, currentImage, apply
     let count = 0;
     tiles.forEach((tile, i) => {
       const image = images[i];
-      const text = (image.number + " " + image.label + " " + image.file).toLowerCase();
+      const text = [image.number, image.label, image.title, image.folder, image.file].join(" ").toLowerCase();
       tile.hidden = (folder.value && folder.value !== image.folder) ||
         !words.every(word => text.includes(word));
       if (!tile.hidden) count++;
@@ -158,7 +158,8 @@ export function mountLibrary(toolbar, getImages, getSection, currentImage, apply
   open.addEventListener("click", () => {
     scope = getSection();
     populate(getImages(scope));
-    dialog.querySelector("h2").textContent = usesStudio(scope) ? "AANZPA Photography" : "Photos and illustrations";
+    dialog.querySelector("h2").textContent = usesStudio(scope) ? "AANZPA image library" : "Photos and illustrations";
+    folder.options[0].text = usesStudio(scope) ? "All images (" + images.length + ")" : "All folders";
     dialog.querySelector(".library-context").textContent = scope.artwork
       ? document.title + "  /  " + scope.name
       : document.title + (usesStudio(scope) ? "  /  All images except the hero" : "  /  First image in each section");
