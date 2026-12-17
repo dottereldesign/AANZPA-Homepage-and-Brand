@@ -116,46 +116,39 @@ html[data-theme="arc"] .j-design { background: var(--flame); color: white }
 html[data-theme="arc"] .j-design a { background: var(--sky); color: var(--dark) }
 html[data-theme="arc"] footer h2 { color: var(--sun) }
 
-html[data-theme="pulse"], [data-palette="pulse"] {
-  --flame: #3c57ff;
-  --wine: #000;
-  --sky: #64ffd0;
-  --sun: #ceff8a;
-  --peach: #be7bff;
-  --white: #fff;
-  --dark: var(--wine);
+.switcher-links .palette-options {
+  display:grid;
+  grid-template-columns:1fr;
+  margin:6px 0 0;
+  padding-top:10px;
+  gap:2px;
+  border-top:1px solid #ffffff29;
 }
-html[data-theme="pulse"] .site-header { --muted: var(--sky) }
-html[data-theme="pulse"] .hero-type h1 { color: var(--sun) }
-html[data-theme="pulse"] .v1-about { --intro-ink: #451067 }
-html[data-theme="pulse"] .v1-methods { background: var(--flame) }
-html[data-theme="pulse"] .method p { color: white }
-html[data-theme="pulse"] .method-icon { color: var(--sun) }
-html[data-theme="pulse"] #contact { --paper: var(--sky) }
-html[data-theme="pulse"] footer h2 { color: var(--sun) }
-html[data-theme="pulse"] footer .giant { color: var(--peach) }
-
-html[data-theme="blush"], [data-palette="blush"] {
-  --white: #fffcf1;
-  --peach: #f0cad2;
-  --sun: #e47d64;
-  --flame: #b93a2c;
-  --sky: #8ca9d4;
-  --wine: #302731;
-  --dark: var(--wine);
+.switcher-links .palette-options::before {
+  content:"Colour theme";
+  padding:0 10px 4px;
+  font:450 12px/1.6 Inter,sans-serif;
+  color:#ccd3e4;
 }
-[data-palette="blush"] .palette-sample { flex-direction: row-reverse }
-[data-palette="blush"] .palette-sample i:first-child { background: var(--wine) }
-[data-palette="blush"] .palette-sample i:nth-child(2) { background: var(--sky) }
-[data-palette="blush"] .palette-sample i:nth-child(3) { background: var(--flame) }
-html[data-theme="blush"] .hero-type h1 { color: var(--white) }
-html[data-theme="blush"] .hero-type .pill { background: var(--peach) }
-html[data-theme="blush"] .hero-type .pill:hover { background: var(--white) }
-html[data-theme="blush"] .agenda :is(h2,b,summary) { color: var(--flame) }
-html[data-theme="blush"] .v1-about { --intro-ink: var(--flame) }
-html[data-theme="blush"] .v1-methods { color: var(--white) }
-html[data-theme="blush"] .j-design { background: var(--flame); color: var(--white) }
-html[data-theme="blush"] .j-design a { background: var(--white); color: var(--wine) }
-html[data-theme="blush"] #contact { --paper: var(--white); --accent: var(--flame) }
-html[data-theme="blush"] footer h2 { color: var(--white) }
-html[data-theme="blush"] footer .giant { color: var(--peach) }
+.switcher-links .palette-button {
+  justify-content:flex-start;
+  padding:8px 10px;
+  gap:10px;
+  min-height:42px;
+  border:0;
+  border-radius:5px;
+  background:none;
+  box-shadow:none;
+}
+.switcher-links .palette-button:hover {background:#ffffff20}
+.switcher-links .palette-button[aria-pressed=true] {background:#ffffff12}
+.switcher-links .palette-button[aria-pressed=true]::after {margin-left:auto}
+.switcher-links .palette-sample {width:58px}
+.switcher-links .palette-sample i {width:13px;height:20px;border-radius:4px}
+.switcher-links [data-palette="original"]::before {
+  content:"";
+  width:58px;
+  height:20px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#27152a 25%,#303129 25% 50%,#cdf781 50% 75%,#fffaf1 75%);
+}

@@ -5,7 +5,6 @@
   --mi-warm: var(--sky, #ff9976);
 }
 html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
-html[data-theme="pulse"] .v1-methods { --mi-ink: var(--flame) }
 .method-icon-row {
   display: flex;
   align-items: center;

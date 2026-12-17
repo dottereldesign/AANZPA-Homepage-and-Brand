@@ -46,7 +46,7 @@
     try {
       const saved = localStorage.getItem(paletteKey) ??
         (localStorage.getItem('aanzpa.homepage1.sunset') === 'true' ? 'sunset' : 'original');
-      if (['sunset', 'forest', 'arc', 'pulse', 'blush'].includes(saved)) document.documentElement.dataset.theme = saved;
+      if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
     } catch {}
   </script>
 </head>
@@ -541,8 +541,6 @@
       <button class="palette-button" type="button" data-palette="sunset"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Sunset</button>
       <button class="palette-button" type="button" data-palette="forest"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Forest</button>
       <button class="palette-button" type="button" data-palette="arc"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Arc</button>
-      <button class="palette-button" type="button" data-palette="pulse"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Pulse</button>
-      <button class="palette-button" type="button" data-palette="blush"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Blush</button>
     </div>
     <div class="columns">      <nav aria-label="Association">
         <h2>Association</h2>
@@ -590,23 +588,29 @@
       </nav></div><div class="base"><a href="https://aanzpa.org/contact/">Contact AANZPA</a><small>© 2026 AANZPA Inc. All rights reserved.</small><a href="https://aanzpa.org/wp-login.php">Member login</a></div><div class="giant" aria-hidden="true">AANZPA</div>
   </div></footer>
   <script>
-    const paletteButtons = document.querySelectorAll('.palette-button');
-    function showSelectedPalette() {
-      const theme = document.documentElement.dataset.theme || 'original';
-      for (const button of paletteButtons) {
-        button.setAttribute('aria-pressed', button.dataset.palette === theme);
+    document.addEventListener('DOMContentLoaded', () => {
+      const menu = document.querySelector('#switcher-pages');
+      const options = document.querySelector('footer .palette-options');
+      if (menu) menu.append(options.cloneNode(true));
+
+      const paletteButtons = document.querySelectorAll('.palette-button');
+      function showSelectedPalette() {
+        const theme = document.documentElement.dataset.theme || 'original';
+        for (const button of paletteButtons) {
+          button.setAttribute('aria-pressed', button.dataset.palette === theme);
+        }
       }
-    }
-    showSelectedPalette();
-    for (const button of paletteButtons) {
-      button.addEventListener('click', () => {
-        const theme = button.dataset.palette;
-        if (theme === 'original') delete document.documentElement.dataset.theme;
-        else document.documentElement.dataset.theme = theme;
-        showSelectedPalette();
-        try { localStorage.setItem(paletteKey, theme); } catch {}
-      });
-    }
+      showSelectedPalette();
+      for (const button of paletteButtons) {
+        button.addEventListener('click', () => {
+          const theme = button.dataset.palette;
+          if (theme === 'original') delete document.documentElement.dataset.theme;
+          else document.documentElement.dataset.theme = theme;
+          showSelectedPalette();
+          try { localStorage.setItem(paletteKey, theme); } catch {}
+        });
+      }
+    });
   </script>
 </body>
 </html>
