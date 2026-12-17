@@ -65,6 +65,23 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .capsule {border-radius:999px}
 .mark-disc {background:#292c24;display:grid;place-items:center}
 .mark-disc img {width:58%;filter:brightness(0) invert(1)}
+#research {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:clamp(28px,5vw,84px);
+  padding:clamp(40px,5vw,80px) max(5vw,(100% - 1360px)/2);
+  color:var(--white,#fffaf1);
+  background:var(--wine,#303129);
+}
+#research h2 a {display:flex;gap:.36em;align-items:center}
+#research svg {width:1.15em;color:var(--sky,#cdf781)}
+#research p {font-size:clamp(16px,1.25vw,20px);text-wrap:pretty;max-width:52ch}
+#research .pill {background:var(--white,#fffaf1);color:var(--dark,#242422);gap:1.4em}
+#research .pill:hover {background:var(--sun,#cdf781)}
+@media(max-width:950px){
+  #research {grid-template-columns:1fr;justify-items:start;gap:20px;padding-inline:max(20px,5vw)}
+}
 .v1-methods {background:#303129;color:#f9f5e9;text-align:center}
 .methods {display:grid;grid-template-columns:1fr 1.85fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:46px;text-align:left}
 .method {border:1px solid #53544a;border-radius:18px;padding:clamp(18px,2.2vw,36px);display:flex;flex-direction:column;align-items:flex-start}
