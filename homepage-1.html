@@ -513,13 +513,15 @@
     </div>
    </section>
   </main>
-  <footer><div class="wrap">
+  <template id="homepage-themes">
     <div class="palette-options" role="group" aria-label="Homepage colour theme">
       <button class="palette-button" type="button" data-palette="original">Original</button>
       <button class="palette-button" type="button" data-palette="sunset"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Sunset</button>
       <button class="palette-button" type="button" data-palette="forest"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Forest</button>
       <button class="palette-button" type="button" data-palette="arc"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Arc</button>
     </div>
+  </template>
+  <footer><div class="wrap">
     <div class="columns">      <nav aria-label="Association">
         <h2>Association</h2>
         <ul>
@@ -570,8 +572,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const menu = document.querySelector('#switcher-pages');
-      const options = document.querySelector('footer .palette-options');
-      if (menu) menu.append(options.cloneNode(true));
+      if (menu) menu.append(document.querySelector('#homepage-themes').content);
 
       const paletteButtons = document.querySelectorAll('.palette-button');
       const colours = {
