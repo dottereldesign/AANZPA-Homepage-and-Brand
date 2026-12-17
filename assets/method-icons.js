@@ -125,7 +125,38 @@
   }
 
   const master = controls(null);
-  grid.before(master.group, status);
+  const tools = document.createElement("div");
+  tools.className = "method-tools";
+  const borders = document.createElement("div");
+  borders.className = "method-picker method-borders";
+  borders.setAttribute("role", "group");
+  borders.setAttribute("aria-label", "Card hover border colour");
+  borders.textContent = "Hover border";
+  const colours = {Teal:"#43c1b8", Orange:"#ff772c", Gold:"#ffca48", Lavender:"#d2a5ff", White:"#ffffff"};
+  const borderKey = "aanzpa.homepage1.methodBorder";
+  function setBorder(name) {
+    section.style.setProperty("--method-border", colours[name]);
+    for (const button of borders.children) {
+      button.setAttribute("aria-pressed", String(button.title === name));
+    }
+  }
+  for (const [name, colour] of Object.entries(colours)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.title = name;
+    button.setAttribute("aria-label", name);
+    button.style.setProperty("--swatch", colour);
+    button.addEventListener("click", () => {
+      setBorder(name);
+      try { localStorage.setItem(borderKey, name); } catch {}
+    });
+    borders.append(button);
+  }
+  let savedBorder;
+  try { savedBorder = localStorage.getItem(borderKey); } catch {}
+  setBorder(Object.hasOwn(colours, savedBorder) ? savedBorder : "Teal");
+  tools.append(master.group, borders);
+  grid.before(tools, status);
   cards.forEach((card, i) => {
     const row = document.createElement("div");
     row.className = "method-icon-row";

@@ -36,14 +36,39 @@ html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
   font-variant-numeric: tabular-nums;
   border-radius: 99px;
 }
-.method-sets {
-  width: fit-content;
-  margin: 28px auto 0;
+.method-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.method-sets, .method-borders {
   padding: 3px;
   border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
   background: #0002;
 }
-.method-sets ~ .methods { margin-top: 32px }
+.method-tools ~ .methods { margin-top: 32px }
+.method-borders {
+  padding-inline: 16px 6px;
+  font-size: 12px;
+}
+.method-borders button:first-child { margin-left: 8px }
+.method-borders button::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.method-borders button[aria-pressed="true"]::before {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#methods .method:is(:hover, :focus-within) { border-color: var(--method-border, #43c1b8) }
+@media (prefers-reduced-motion: no-preference) {
+  #methods .method { transition: border-color .18s ease }
+}
 .method-sets::before {
   content: "Icon set";
   margin: 0 12px 0 16px;
@@ -73,6 +98,11 @@ html[data-theme="arc"] .v1-methods { --mi-warm: var(--sun) }
 }
 .method-picker button:first-child svg { transform: rotate(180deg) }
 .method-picker button:hover { background: #fff; color: #191b18 }
+.method-borders button:hover { background: #ffffff24; color: inherit }
+@media (max-width: 370px) {
+  .method-borders button { width: 32px }
+  .method-borders { padding-inline: 9px 3px }
+}
 .method-choice {
   display: grid;
   place-items: center;
