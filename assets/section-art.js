@@ -13,8 +13,7 @@
     ["What’s on", ".agenda", {".agenda-photo": []}],
     ["About", ".v1-about", {".shape-strip .photo": []}],
     ["Methods", ".v1-methods", {".method-image": []}],
-    ["Join AANZPA", "#join", {".j-art": []}],
-    ["Footer", "footer", {".giant": []}]
+    ["Join AANZPA", "#join", {".j-art": []}]
   ];
 
   const second = [
@@ -196,6 +195,13 @@
   mixed.disabled = true;
   mixed.hidden = true;
   document.body.append(toolbar);
+  if (layout === first) {
+    // The wordmark has its own controls and no photo to frame.
+    const footerTools = document.querySelector('.wordmark-options');
+    if (footerTools) new IntersectionObserver(([entry]) => {
+      toolbar.classList.toggle('at-wordmark', entry.isIntersecting);
+    }).observe(footerTools);
+  }
 
   let active = hero;
   let scrollPosition = scrollY;
@@ -419,7 +425,7 @@
 
   // Start the first concept on Illustration while respecting saved picker choices.
   if (layout === first) {
-    const defaults = [[4], [4, 46, studioPhotos.aboutPortrait], [studioPhotos.methodsPoster], [14], [73]];
+    const defaults = [[4], [4, 46, studioPhotos.aboutPortrait], [studioPhotos.methodsPoster], [14]];
     let stored;
     try { stored = savedSections(studioKey); } catch {}
     studioSections.forEach((section, i) => {

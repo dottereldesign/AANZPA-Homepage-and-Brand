@@ -1,4 +1,5 @@
 /* The image picker sits opposite the existing Pages menu. */
+.art-picker.at-wordmark:not(:focus-within) {visibility:hidden}
 .art-picker {
   position: fixed;
   z-index: 99;
@@ -193,11 +194,6 @@
   background: #fffaf1 url("encounter-blue.svg") center / 66% auto no-repeat;
   transform: rotate(-12deg);
 }
-.wordmark footer[data-study] .giant {
-  background: var(--artwork) center 55% / cover;
-  background-clip: text;
-  color: transparent;
-}
 
 /* Keep the crossed arcs visible in the wordless Encounter series. */
 .wordmark .site-header[data-metaphor] {
@@ -222,12 +218,6 @@
   mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
 }
 .site-header[data-collection="between"] .head-inner::before { max-width: 660px }
-.wordmark footer[data-metaphor] .giant {
-  margin: 0 calc(50% - 50vw);
-  font-size: 0;
-  aspect-ratio: 3;
-  background: var(--artwork) center / cover no-repeat;
-}
 .v1-about[data-metaphor] .photo.round { background-size: 102% }
 .concept .v1-hero[data-metaphor] .backdrop {
   background:
@@ -447,11 +437,6 @@
 .wordmark .concept [data-study="studio"] .photo,
 .wordmark #join .j-art { background:var(--studio-photo, #292c24) }
 .wordmark .shape-strip .photo { cursor:pointer }
-.wordmark footer[data-study="studio"] .giant {
-  background:var(--studio-photo, #555652);
-  background-clip:text;
-  color:transparent;
-}
 .studio-blend { position:relative; overflow:clip }
 .studio-blend::before {
   content:"";

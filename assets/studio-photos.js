@@ -249,8 +249,8 @@ const studioPhotos = (() => {
     const edges = [x, y, w-width-x, h-height-y].map(gap => gap > .1);
     const extend = edges.some(Boolean);
     const backing = extend ? (state.wash ||= wash(photo)) + ' center / cover' : '';
-    // Feather only the exposed edges. The footer uses a text clip.
-    const blend = extend && !frame.matches('.giant');
+    // Feather only the exposed edges.
+    const blend = extend;
     frame.classList.toggle('studio-blend', blend);
     if (blend) {
       const [l,t,r,b] = edges;

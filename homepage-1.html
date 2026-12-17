@@ -582,7 +582,9 @@
           <li><a href="https://aanzpa.org/events/list/?eventDisplay=past">Past events</a></li>
           <li><a href="https://aanzpa.org/aanzpa-conferences/">Conferences</a></li>
         </ul>
-      </nav></div><div class="base"><a href="https://aanzpa.org/contact/">Contact AANZPA</a><small>© 2026 AANZPA Inc. All rights reserved.</small><a href="https://aanzpa.org/wp-login.php">Member login</a></div><div class="giant" aria-hidden="true">AANZPA</div>
+      </nav></div><div class="base"><a href="https://aanzpa.org/contact/">Contact AANZPA</a><small>© 2026 AANZPA Inc. All rights reserved.</small><a href="https://aanzpa.org/wp-login.php">Member login</a></div>
+    <div class="wordmark-options" role="group" aria-label="AANZPA lettering colour"><span>Lettering colour</span></div>
+    <div class="giant" aria-hidden="true">AANZPA</div>
   </div></footer>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -591,8 +593,52 @@
       if (menu) menu.append(options.cloneNode(true));
 
       const paletteButtons = document.querySelectorAll('.palette-button');
+      const colours = {
+        original: {Stone:'#777872', Lime:'#cdf781', Cream:'#fffaf1', Lavender:'#ba97d1', White:'#fff'},
+        sunset: {Sky:'var(--sky)', Gold:'var(--sun)', Peach:'var(--peach)', Apricot:'#ffb290', White:'var(--white)'},
+        forest: {Cream:'var(--peach)', Orange:'var(--flame)', Gold:'var(--sun)', Sage:'#adc39b', White:'var(--white)'},
+        arc: {Turquoise:'var(--sky)', Violet:'var(--flame)', Tangerine:'var(--sun)', Mint:'#acf0e8', White:'var(--white)'}
+      };
+      const swatches = document.querySelector('.wordmark-options');
+      const lettering = document.querySelector('footer .giant');
+      const buttons = Array.from({length:5}, () => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        swatches.append(button);
+        return button;
+      });
+      function updateLettering(theme) {
+        const choices = Object.entries(colours[theme]);
+        const key = paletteKey + '.lettering.' + theme;
+        let saved;
+        try { saved = localStorage.getItem(key); } catch {}
+        function choose(index) {
+          lettering.style.setProperty('--wordmark-colour', choices[index][1]);
+          buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+        }
+        buttons.forEach((button,i) => {
+          const [name, value] = choices[i];
+          button.title = name;
+          button.setAttribute('aria-label', name);
+          button.style.setProperty('--swatch',value);
+          button.onclick = () => {
+            choose(i);
+            try { localStorage.setItem(key,name); } catch {}
+          };
+        });
+        choose(Math.max(0,choices.findIndex(([name]) => name === saved)));
+      }
+      swatches.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const button = buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length];
+        button.focus({preventScroll:true});
+        button.click();
+      });
       function showSelectedPalette() {
         const theme = document.documentElement.dataset.theme || 'original';
+        updateLettering(theme);
         for (const button of paletteButtons) {
           button.setAttribute('aria-pressed', button.dataset.palette === theme);
         }
