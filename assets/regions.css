@@ -52,6 +52,9 @@
 .city-list span:first-child {font-size:12px;opacity:.74}
 .city-list span:last-child {margin-left:auto}
 .place-side li span {background:var(--soft);border-radius:50%;width:42px;height:42px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:650}
+.place-side li {padding-block:11px;line-height:1.3}
+.place-side li small {display:block;margin-top:2px;font-size:13px;font-weight:400;letter-spacing:0;opacity:.8;overflow-wrap:anywhere}
+@media(max-width:540px) { .place-side ul {grid-template-columns:1fr} }
 #regions .place-map:before {background:linear-gradient(110deg,#ffb68e,#ffe2bd 60%,#feb49f)}
 #regions .place-card:nth-child(2) .place-map:before {background:linear-gradient(45deg,#78bcb3,#c5e3cd)}
 @media(max-width:1100px){

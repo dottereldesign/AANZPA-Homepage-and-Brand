@@ -338,10 +338,12 @@
       pin.classList.toggle('current',n===j);
     });
     side.innerHTML = `<button class="back-city">← Change city</button>
-      <h3 tabindex="-1">${city}</h3><p>Fictional names for this preview</p>
+      <h3 tabindex="-1">${city}</h3><p>Example names and email addresses</p>
       <ul>${Array.from({length:6},(_,k)=>{
         const a = first[(offset+k)%first.length], b = last[((offset+k)*7)%last.length];
-        return `<li><span aria-hidden="true">${a[0]+b[0]}</span>${a} ${b}</li>`;
+        const email = `${a}.${b[0]}@example.com`.toLowerCase();
+        return `<li><span aria-hidden="true">${a[0]+b[0]}</span>
+          <div>${a} ${b}<small>${email}</small></div></li>`;
       }).join('')}</ul>`;
     side.querySelector('button').onclick = () => showCities(true);
     revealSide(true);
