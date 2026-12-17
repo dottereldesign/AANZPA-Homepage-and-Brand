@@ -49,7 +49,14 @@
       const utility = login.closest(".wordmark .site-header .utility");
       return {login, logout, utility};
     });
+    const members = document.querySelector(".site-header [data-members]");
+    const join = document.querySelector(".site-header .nav-join");
     function setMember(active) {
+      if (members && join) {
+        join.hidden = active;
+        members.hidden = !active;
+        if (!active) members.open = false;
+      }
       preview.setAttribute("aria-checked", String(active));
       preview.querySelector("span span").textContent = active ? "Logged in" : "Logged out";
       accounts.forEach(({login, logout, utility}) => {

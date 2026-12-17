@@ -8,6 +8,13 @@ body:has(.site-header) { justify-content:space-between; gap:clamp(50px,12vh,150p
 .utility,.primary { display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,1.8vw,30px) }
 .utility { font-size:13px;color:var(--muted);margin-bottom:10px }
 .primary { font-weight:530 }
+.site-header .primary > [hidden] { display:none }
+@media (min-width:981px) {
+  .site-header [data-members] .nav-panel {
+    left:auto;right:0;translate:none;min-width:240px;
+    max-height:calc(100dvh - 150px);overflow:auto;
+  }
+}
 .primary>a,.site-header summary { display:inline-flex;align-items:center;min-height:34px }
 .site-header summary { cursor:pointer;list-style:none;gap:8px }
 .site-header summary::-webkit-details-marker { display:none }

@@ -4,6 +4,16 @@
   const key = "aanzpa.homepage1.dropdown";
   const pickers = [];
   const resources = {
+    "About Membership": ["Membership categories", "M2 5h20v14H2zM8 8a2 2 0 1 0 .01 0M5 16q3-5 6 0m3-6h5m-5 4h4"],
+    "Currency": ["Practice requirements", "M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6"],
+    "Members List": ["Member directory", "M3 5h18v14H3zM8 9h1m-1 6h1m4-6h4m-4 6h4"],
+    "Community Network List": ["Network directory", "M12 3a3 3 0 1 0 .01 0M5 14a3 3 0 1 0 .01 0M19 14a3 3 0 1 0 .01 0M10 8l-4 6m8-6 4 6m-10 3h8"],
+    "Socio": ["Member resources", "M3 4h18v13H9l-6 4zM7 9h10M7 13h6"],
+    "Sponsor a Member": ["Member sponsorship", "M9 4a4 4 0 1 0 .01 0M2 21a7 7 0 0 1 14 0M19 8v6m-3-3h6"],
+    "Submit your Event": ["Add a calendar listing", "M4 6h16v15H4zM4 10h16M8 3v5m8-5v5m-4 5v5m-2.5-2.5h5"],
+    "Theses": ["Research archive", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
+    "Video": ["Watch recordings", "M3 5h18v14H3zM10 9l5 3-5 3z"],
+    "Logout": ["End your session", "M10 3H4v18h6M10 12h11m-5-5 5 5-5 5"],
     "Journal": ["AANZPA Journal", "M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 19a2 2 0 0 1 2-2h14M7 7h8M7 11h5"],
     "Monthly Letter": ["By Max Clayton", "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 7 9-7"],
     "Objects": ["Our purpose", "M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l9-9m-4 0v4h4"],

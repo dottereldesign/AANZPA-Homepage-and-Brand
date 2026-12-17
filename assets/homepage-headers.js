@@ -3,8 +3,8 @@ const site = "https://aanzpa.org/";
 const link = (label, path, cls = "") =>
   `<a class="${cls}" href="${site}${path}">${label}</a>`;
 
-function submenu(title, entries) {
-  return `<details class="subnav"><summary>${title}</summary><div class="nav-panel">
+function submenu(title, entries, membersOnly = false) {
+  return `<details class="subnav"${membersOnly ? ' data-members hidden' : ''}><summary>${title}</summary><div class="nav-panel">
     ${entries.map(([label, path]) => link(label, path)).join("\n")}
   </div></details>`;
 }
@@ -21,6 +21,20 @@ const methods = submenu("Psychodrama", [
   ...[["Psychodrama","psychodrama"],["Sociodrama","sociodrama"],["Sociometry","sociometry"],["Role Training","role-training"]]
     .map(([label, slug]) => [label, "about-psychodrama/" + slug + "/"])
 ]);
+const membersMenu = submenu("Members", [
+  ["AGM Minutes and Reports", "members/agm-reports/"],
+  ["About Membership", "about/membership/"],
+  ["Board of Examiners", "members/board-of-examiners/"],
+  ["Currency", "members/currency/"],
+  ["Members List", "members/member-list/"],
+  ["Community Network List", "community-network-list/"],
+  ["Socio", "members/socio/"],
+  ["Sponsor a Member", "members/sponsor/"],
+  ["Submit your Event", "submit-your-event/"],
+  ["Theses", "members/theses/"],
+  ["Video", "members/video/"],
+  ["Logout", "logout/"]
+], true);
 const localHome = location.pathname.split("/").pop();
 const publications = document.body.classList.contains("wordmark")
   ? submenu("Publications", [
@@ -58,6 +72,7 @@ header.innerHTML = `
         ${about} ${methods} ${link("Training","training/")}
         ${link("Conferences","aanzpa-conferences/")} ${publications}
         ${link("Join us","membership-join/","nav-join")}
+        ${membersMenu}
       </nav>
     </div>
   </div>`;
